@@ -1,0 +1,4 @@
+# Core sync (Meta Graph API + Meta JSON/ZIP export) uses Python 3 standard library only.
+# Optional local CLI fallback tools:
+instaloader>=4.13
+yt-dlp>=2024.12.0

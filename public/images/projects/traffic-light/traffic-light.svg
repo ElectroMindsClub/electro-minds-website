@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#050C17"/>
+  <g transform="translate(525, 195)">
+    <rect x="0" y="0" width="150" height="390" rx="28" fill="#0C1F38" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="75" cy="82" r="38" fill="#F43F5E" fill-opacity="0.88" stroke="#FDA4AF" stroke-width="3"/>
+    <circle cx="75" cy="195" r="38" fill="#F59E0B" fill-opacity="0.35" stroke="#F59E0B" stroke-width="2.5"/>
+    <circle cx="75" cy="308" r="38" fill="#10B981" fill-opacity="0.88" stroke="#6EE7B7" stroke-width="3"/>
+  </g>
+  <text x="100" y="96" font-family="monospace" font-size="15" fill="#22D3EE" letter-spacing="4">GITHUB // AUTOMATIC-TRAFFIC-LIGHT-SYSTEM-</text>
+  <text x="100" y="144" font-family="system-ui, sans-serif" font-size="38" fill="#F8FAFC" font-weight="800">AUTOMATIC TRAFFIC LIGHT CONTROLLER</text>
+</svg>

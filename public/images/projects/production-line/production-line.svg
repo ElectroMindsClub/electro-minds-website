@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#06101E"/>
+  <g transform="translate(120, 290)">
+    <rect x="0" y="120" width="960" height="54" rx="27" fill="#0D233E" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="48" cy="147" r="18" fill="#06101E" stroke="#22D3EE" stroke-width="3"/>
+    <circle cx="912" cy="147" r="18" fill="#06101E" stroke="#22D3EE" stroke-width="3"/>
+    <rect x="150" y="45" width="95" height="75" rx="8" fill="#133357" stroke="#38BDF8" stroke-width="2.5"/>
+    <rect x="430" y="45" width="95" height="75" rx="8" fill="#133357" stroke="#22D3EE" stroke-width="2.5"/>
+    <rect x="710" y="45" width="95" height="75" rx="8" fill="#133357" stroke="#F59E0B" stroke-width="2.5"/>
+    <!-- Sensor Gate -->
+    <rect x="405" y="-55" width="145" height="32" rx="6" fill="#0A1C33" stroke="#22D3EE" stroke-width="2"/>
+    <line x1="477" y1="-23" x2="477" y2="45" stroke="#22D3EE" stroke-width="2" stroke-dasharray="5 5"/>
+  </g>
+  <text x="120" y="96" font-family="monospace" font-size="15" fill="#22D3EE" letter-spacing="4">GITHUB // PRODUCTION-LINE-PROTOTYPE</text>
+  <text x="120" y="144" font-family="system-ui, sans-serif" font-size="38" fill="#F8FAFC" font-weight="800">AUTOMATED PRODUCTION LINE</text>
+</svg>

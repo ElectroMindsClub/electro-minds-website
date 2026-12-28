@@ -1,0 +1,1477 @@
+/* ==========================================================================
+   ELECTRO MINDS CLUB — ENGLISH PORTAL, 3 ENVIRONMENTS & ADMIN CONTENT MANAGER
+   Zero emojis — Crisp SVG icons only
+   ========================================================================== */
+
+const state = {
+  env: 'welcome',
+  data: null,
+  registrations: null,
+  adminPin: null,
+  charts: {},
+  lightboxList: [],
+  lightboxIndex: 0
+};
+
+const ICON = {
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+  award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+};
+
+const SOCIAL_ICONS = {
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V22h3.3z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5v10H3.6v-10h3.3zM5.2 3.5a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM20.4 12.8v5.7h-3.3v-5.3c0-1.3-.5-2.2-1.7-2.2-.9 0-1.5.6-1.7 1.2-.1.2-.1.5-.1.8v5.5h-3.3s.1-9 0-10h3.3v1.4c.4-.7 1.2-1.7 3-1.7 2.2 0 3.8 1.4 3.8 4.6z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15 2.5h-3v12.4a2.4 2.4 0 1 1-2.4-2.4c.3 0 .5 0 .8.1V9.5a5.5 5.5 0 1 0 4.6 5.4V8.5a7.3 7.3 0 0 0 4.3 1.4v-3a4.3 4.3 0 0 1-2.7-1.1z"/></svg>',
+  discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.4A16.5 16.5 0 0 0 15.2 4l-.2.4a12 12 0 0 1 3.1 1.5 13 13 0 0 0-12.2 0A12 12 0 0 1 9 4.4L8.8 4a16.5 16.5 0 0 0-4.1 1.4C2.1 9.3 1.4 13.1 1.7 16.8a16.7 16.7 0 0 0 5 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a11.7 11.7 0 0 0 11 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.8a16.7 16.7 0 0 0 5-2.6c.4-4.3-.7-8.1-3-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-5a8.5 8.5 0 1 1 16.5-4z"/><path d="M9.5 9.5c.3 1.5 2 3.2 3.5 3.5l1.2-1.2 2 .8-.5 1.8c-.5.3-2.5.4-4.8-1.9s-2.2-4.3-1.9-4.8l1.8-.5.8 2-1.1 1.3z"/></svg>',
+  default: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+};
+
+const tText = (obj) => {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj.en || obj.fr || obj.ar || '';
+};
+
+const esc = (s) =>
+  String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+function showToast(msg) {
+  const c = document.getElementById('toastContainer');
+  if (!c) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    el.style.transition = 'all 0.25s';
+    setTimeout(() => el.remove(), 260);
+  }, 3200);
+}
+
+// ==========================================================================
+// ENVIRONMENT ROUTER (WELCOME / ABOUT / REGISTRATIONS / RECRUITMENTS)
+// ==========================================================================
+const ABOUT_ANCHORS = new Set([
+  '#who-we-are',
+  '#statistics',
+  '#members',
+  '#socials',
+  '#scientific-trips',
+  '#bootcamps',
+  '#competitions',
+  '#events'
+]);
+
+function switchEnvironment(envName, anchorSelector = null) {
+  const valid = ['welcome', 'about', 'registrations', 'recruitments'];
+  const next = valid.includes(envName) ? envName : 'welcome';
+  state.env = next;
+  document.body.setAttribute('data-env', next);
+
+  valid.forEach((name) => {
+    const el = document.getElementById(`env-${name}`);
+    if (el) el.classList.toggle('active', name === next);
+  });
+
+  const navbar = document.getElementById('navbar');
+  if (navbar) navbar.classList.toggle('hidden', next === 'welcome');
+
+  document.querySelectorAll('.nav-env-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.switchEnv === next);
+  });
+
+  const navLinks = document.getElementById('navLinks');
+  if (navLinks) navLinks.classList.remove('open');
+
+  if (next === 'about') {
+    if (state.data) {
+      // Re-render charts after becoming visible so Chart.js sizes correctly
+      setTimeout(() => renderCharts(state.data.statistics), 60);
+    }
+    if (anchorSelector) {
+      setTimeout(() => {
+        const target = document.querySelector(anchorSelector);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function handleInitialRoute() {
+  const h = window.location.hash;
+  if (h === '#registrations') return switchEnvironment('registrations');
+  if (h === '#recruitments') return switchEnvironment('recruitments');
+  if (h === '#about') return switchEnvironment('about');
+  if (ABOUT_ANCHORS.has(h)) return switchEnvironment('about', h);
+  switchEnvironment('welcome');
+}
+
+// ==========================================================================
+// DATA FETCHING
+// ==========================================================================
+async function loadOverview() {
+  try {
+    const res = await fetch('/api/overview');
+    if (!res.ok) throw new Error('API Error');
+    state.data = await res.json();
+    renderAll();
+  } catch (err) {
+    console.error(err);
+    showToast('Error loading Electro Minds Club server data.');
+  }
+}
+
+async function loadRegistrations() {
+  if (!state.adminPin) return;
+  try {
+    const res = await fetch('/api/registrations', { headers: adminHeaders(false) });
+    if (!res.ok) return;
+    state.registrations = await res.json();
+    renderAdminPanels();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function renderAll() {
+  if (!state.data) return;
+  renderHero();
+  renderStatistics();
+  renderMembers();
+  renderSocials();
+  renderOutings();
+  renderBootcamps();
+  renderCompetitions();
+  renderEvents();
+  renderPortalLinks();
+  if (state.adminPin) renderAdminPanels();
+}
+
+// ==========================================================================
+// ADMIN-MANAGED LINKS & DESCRIPTIONS FOR REGISTRATIONS & RECRUITMENTS
+// ==========================================================================
+function renderPortalLinks() {
+  const pl = state.data?.portalLinks || {};
+  const regDesc = document.getElementById('regDynamicDesc');
+  if (regDesc && pl.registrationsDescription) regDesc.textContent = pl.registrationsDescription;
+  const recDesc = document.getElementById('recruitDynamicDesc');
+  if (recDesc && pl.recruitmentsDescription) recDesc.textContent = pl.recruitmentsDescription;
+
+  const fillBox = (boxId, heading, links) => {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    if (!links || !links.length) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <div class="portal-links-head">${esc(heading)}</div>
+      <div class="portal-links-grid">
+        ${links
+          .map(
+            (l) => `
+          <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="portal-link-card">
+            <div>
+              <strong>${esc(l.title)}</strong>
+              ${l.description ? `<p>${esc(l.description)}</p>` : ''}
+            </div>
+            <span class="portal-link-open">Open Link &rarr;</span>
+          </a>`
+          )
+          .join('')}
+      </div>
+    `;
+  };
+
+  fillBox('regPortalLinksBox', 'Official Registration Links & Resources', pl.registrationsLinks || []);
+  fillBox('recruitPortalLinksBox', 'Official Recruitment Links & Resources', pl.recruitmentsLinks || []);
+}
+
+// ==========================================================================
+// 01: WHO WE ARE (FOUNDING DUAL PHOTOS + FAMILY GRID)
+// ==========================================================================
+function renderHero() {
+  const { club } = state.data;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setText('heroUniversity', club.university);
+  setText('heroMotto', club.motto);
+  setText('clubLocation', club.location);
+  setText('clubEmail', club.email);
+  setText('clubPhone', club.phone);
+  const emailEl = document.getElementById('clubEmail');
+  if (emailEl) emailEl.href = `mailto:${club.email}`;
+  const phoneEl = document.getElementById('clubPhone');
+  if (phoneEl) phoneEl.href = `tel:${club.phone.replace(/\s+/g, '')}`;
+
+  const foundingTiles = document.querySelectorAll('#foundingDualGrid [data-founding-idx]');
+  if (foundingTiles.length) {
+    const foundingList = [
+      {
+        url: '/images/who-we-are/first-meeting.jpg',
+        title: 'First Meeting of Electro Minds Club (2021/2022)',
+        albumLabel: 'Who We Are',
+        date: '2021/2022',
+        caption: 'Founding team meeting at University of Bordj Bou Arreridj.',
+        credit: 'Electro Minds Club'
+      },
+      {
+        url: '/images/who-we-are/official-creation.jpg',
+        title: 'Official Creation Ceremony (2021/2022)',
+        albumLabel: 'Who We Are',
+        date: '2021/2022',
+        caption: 'Official creation launch of Electro Minds Club at University of Bordj Bou Arreridj.',
+        credit: 'Electro Minds Club'
+      }
+    ];
+    foundingTiles.forEach((tile) => {
+      tile.onclick = () => openLightboxFromList(foundingList, Number(tile.dataset.foundingIdx));
+    });
+  }
+
+  const familyItems = document.querySelectorAll('#heroFamilyGrid [data-family-idx]');
+  if (familyItems.length) {
+    const familyList = [
+      { url: '/images/who-we-are/family-1.jpg', title: 'Our New Electro Minds Family', albumLabel: 'Electro Minds Family', date: 'University of BBA', caption: 'Our New Electro Minds Family at University of Bordj Bou Arreridj.', credit: 'Electro Minds Club' },
+      { url: '/images/who-we-are/family-2.jpg', title: 'Our New Electro Minds Family', albumLabel: 'Electro Minds Family', date: 'University of BBA', caption: 'Electro Minds Club exhibition booth, hardware projects, awards, and certificates.', credit: 'Electro Minds Club' },
+      { url: '/images/who-we-are/family-3.jpg', title: 'Our New Electro Minds Family', albumLabel: 'Electro Minds Family', date: 'University of BBA', caption: 'Electro Minds Club members during campus electronics sessions.', credit: 'Electro Minds Club' },
+      { url: '/images/who-we-are/family-4.jpg', title: 'Our New Electro Minds Family', albumLabel: 'Electro Minds Family', date: 'University of BBA', caption: 'Electro Minds Club Arduino Bootcamp & community group portrait.', credit: 'Electro Minds Club' }
+    ];
+    familyItems.forEach((el) => {
+      el.onclick = () => openLightboxFromList(familyList, Number(el.dataset.familyIdx));
+    });
+  }
+}
+
+// ==========================================================================
+// 02: CLUB STATISTICS & CHARTS
+// ==========================================================================
+function renderStatistics() {
+  const { statistics } = state.data;
+  const k = statistics.kpis;
+  const live = statistics.liveSummary;
+  const compCount = (state.data.competitions || []).length || 11;
+
+  const kpiCards = [
+    { icon: ICON.users, val: `+${k.activeMembers}`, label: 'Active Members', sub: 'Electro Minds Community' },
+    { icon: ICON.award, val: `+${k.vipMembers || 23}`, label: 'VIP Members', sub: 'Core & Senior Contributors', href: '#members' },
+    { icon: ICON.award, val: `${k.clubOfTheYearAwards || 3}x`, label: 'Club of the Year', sub: 'University of BBA Distinction' },
+    { icon: ICON.layers, val: live.bootcampsCount, label: 'Bootcamps Run', sub: 'Multi-day Intensive Sprints' },
+    { icon: ICON.wrench, val: `+${live.workshopsCount}`, label: 'Weekly Workshops', sub: 'Hands-on Lab Sessions' },
+    { icon: ICON.compass, val: live.outingsCount, label: 'Scientific Trips', sub: 'Industrial & Academic' },
+    { icon: ICON.award, val: compCount, label: 'Competitions', sub: 'National Participation' },
+    { icon: ICON.cpu, val: live.projectsCount, label: 'Hardware Projects', sub: 'Student Engineering Builds' }
+  ];
+
+  const kpiGrid = document.getElementById('statsKpiGrid');
+  if (kpiGrid) {
+    kpiGrid.innerHTML = kpiCards
+      .map((c) => {
+        const inner = `
+          <div class="kpi-icon-box">${c.icon}</div>
+          <div class="kpi-value">${c.val}</div>
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-sub">${c.sub}</div>`;
+        return c.href ? `<a class="kpi-card" href="${c.href}">${inner}</a>` : `<div class="kpi-card">${inner}</div>`;
+      })
+      .join('');
+  }
+
+  const maxVal = Math.max(...statistics.socialMetrics.map((m) => m.value), 1);
+  const sumSocial = statistics.socialMetrics.reduce((s, m) => s + m.value, 0);
+  const chip = document.getElementById('socialReachTotalChip');
+  if (chip) chip.textContent = `${sumSocial.toLocaleString()} followers`;
+
+  const bars = document.getElementById('socialMetricsBars');
+  if (bars) {
+    bars.innerHTML = statistics.socialMetrics
+      .map((m) => {
+        const w = Math.round((m.value / maxVal) * 100);
+        return `
+          <div class="s-bar-row">
+            <div class="s-bar-head">
+              <span class="s-bar-name">${esc(m.platform)}</span>
+              <span class="s-bar-stats"><strong>${m.value.toLocaleString()}</strong><span class="s-bar-growth">${esc(m.growth)}</span></span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${w}%"></div></div>
+          </div>`;
+      })
+      .join('');
+  }
+
+  if (state.env === 'about') renderCharts(statistics);
+}
+
+function renderCharts(statistics) {
+  if (typeof Chart === 'undefined' || !statistics) return;
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const textColor = isLight ? '#425a75' : '#93b0ce';
+  const gridColor = isLight ? 'rgba(13,78,150,0.08)' : 'rgba(56,189,248,0.1)';
+
+  Object.values(state.charts).forEach((ch) => ch && ch.destroy());
+  state.charts = {};
+
+  const growthCtx = document.getElementById('growthChart');
+  if (growthCtx) {
+    state.charts.growth = new Chart(growthCtx, {
+      type: 'line',
+      data: {
+        labels: statistics.yearlyGrowth.map((g) => g.year),
+        datasets: [
+          { label: 'Cumulative Participants', data: statistics.yearlyGrowth.map((g) => g.participants), borderColor: '#22d3ee', backgroundColor: 'rgba(34,211,238,0.14)', fill: true, tension: 0.35, borderWidth: 2.5, yAxisID: 'y' },
+          { label: 'Active Members', data: statistics.yearlyGrowth.map((g) => g.members), borderColor: '#f59e0b', fill: false, tension: 0.35, borderWidth: 2.5, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { ticks: { color: textColor }, grid: { color: gridColor } },
+          y: { position: 'left', ticks: { color: textColor }, grid: { color: gridColor } },
+          y1: { position: 'right', ticks: { color: '#f59e0b' }, grid: { drawOnChartArea: false } }
+        }
+      }
+    });
+  }
+
+  const actCtx = document.getElementById('activitiesChart');
+  if (actCtx) {
+    state.charts.activities = new Chart(actCtx, {
+      type: 'bar',
+      data: {
+        labels: statistics.activityDistribution.map((a) => a.label),
+        datasets: [{ data: statistics.activityDistribution.map((a) => a.count), backgroundColor: statistics.activityDistribution.map((a) => a.color), borderRadius: 8 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: textColor }, grid: { display: false } },
+          y: { ticks: { color: textColor }, grid: { color: gridColor } }
+        }
+      }
+    });
+  }
+
+  const deptCtx = document.getElementById('departmentsChart');
+  if (deptCtx) {
+    state.charts.departments = new Chart(deptCtx, {
+      type: 'doughnut',
+      data: {
+        labels: statistics.departmentBreakdown.map((d) => d.label),
+        datasets: [{ data: statistics.departmentBreakdown.map((d) => d.count), backgroundColor: statistics.departmentBreakdown.map((d) => d.color), borderWidth: 0 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '66%',
+        plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 11, padding: 10 } } }
+      }
+    });
+  }
+}
+
+// ==========================================================================
+// 03: STAFF & VIP MEMBERS
+// ==========================================================================
+function renderMembers() {
+  const board = state.data.boardMembers || [];
+  const vips = state.data.vipMembers || [];
+  const vipStat = state.data.statistics?.kpis?.vipMembers || 23;
+
+  const vipCountEl = document.getElementById('vipRosterCount');
+  if (vipCountEl) vipCountEl.textContent = `+${vipStat} VIP Members`;
+
+  const boardGrid = document.getElementById('boardMembersGrid');
+  if (boardGrid) {
+    boardGrid.innerHTML = board
+      .map((b) => `
+        <div class="board-item">
+          <div class="board-role">${esc(b.role)}</div>
+          <div class="board-name">${esc(b.name)}</div>
+          <div class="board-dept">${esc(b.department)}</div>
+        </div>
+      `)
+      .join('');
+  }
+
+  const vipGrid = document.getElementById('vipMembersGrid');
+  if (vipGrid) {
+    vipGrid.innerHTML = vips
+      .map((v, idx) => `
+        <div class="vip-item">
+          <span class="vip-index">VIP ${String(idx + 1).padStart(2, '0')}</span>
+          <span class="vip-name">${esc(v.name)}</span>
+        </div>
+      `)
+      .join('');
+  }
+}
+
+// ==========================================================================
+// 04: OFFICIAL NETWORKS & CHANNELS
+// ==========================================================================
+function renderSocials() {
+  const { socials, statistics } = state.data;
+  const reachEl = document.getElementById('socialsTotalReach');
+  if (reachEl) reachEl.textContent = `${(statistics.kpis.totalSocialReach / 1000).toFixed(1)}K+ Community`;
+
+  const grid = document.getElementById('socialsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = socials
+    .filter((s) => s.active !== false)
+    .map((s) => {
+      const iconSvg = SOCIAL_ICONS[s.icon] || SOCIAL_ICONS.default;
+      return `
+        <article class="social-card" style="--accent:${esc(s.accent || '#38bdf8')}">
+          <div class="social-top">
+            <div class="social-icon-wrap">${iconSvg}</div>
+            <div class="social-metric">
+              <strong>${esc(s.followers)}</strong>
+              <span>${esc(tText(s.metricLabel))}</span>
+            </div>
+          </div>
+          <div>
+            <div class="social-name">${esc(s.platform)}</div>
+            <div class="social-handle">${esc(s.handle)}</div>
+          </div>
+          <p class="social-desc">${esc(tText(s.description))}</p>
+          <div class="social-actions">
+            <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open</a>
+            <button type="button" class="btn btn-secondary btn-sm copy-link-btn" data-url="${esc(s.url)}">Copy Link</button>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  grid.querySelectorAll('.copy-link-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(btn.dataset.url);
+      showToast('Link copied to clipboard.');
+    });
+  });
+}
+
+// ==========================================================================
+// 05: SCIENTIFIC TRIPS
+// ==========================================================================
+function renderOutings() {
+  const items = state.data.outings || [];
+  const grid = document.getElementById('scientificTripsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = items
+    .map((o) => {
+      const photos = o.photos || [];
+      let mediaHtml = '';
+      if (photos.length > 1) {
+        mediaHtml = `
+          <div class="sf-media" style="aspect-ratio:16/10;">
+            ${photos
+              .map((src, i) => `<div class="sf-slide ${i === 0 ? 'active' : ''}" data-trip-zoom="${esc(o.id)}" data-zoom-start="${i}" style="cursor:pointer;"><img src="${esc(src)}" alt="${esc(o.company)}" loading="lazy" /></div>`)
+              .join('')}
+            <button type="button" class="sf-carousel-btn sf-carousel-prev" data-slide-dir="-1" aria-label="Previous">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="sf-carousel-btn sf-carousel-next" data-slide-dir="1" aria-label="Next">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="sf-carousel-dots">${photos.map((_, i) => `<span class="sf-dot ${i === 0 ? 'active' : ''}" data-slide-to="${i}"></span>`).join('')}</div>
+          </div>`;
+      } else if (photos.length === 1) {
+        mediaHtml = `
+          <div class="activity-media" style="aspect-ratio:16/10;" data-trip-zoom="${esc(o.id)}" data-zoom-start="0">
+            <img src="${esc(photos[0])}" alt="${esc(o.company)}" loading="lazy" />
+          </div>`;
+      } else {
+        mediaHtml = `<div class="trip-no-photo-banner"><div class="trip-monogram">${esc(o.company || tText(o.title))}</div></div>`;
+      }
+
+      return `
+        <article class="activity-card trip-card">
+          ${mediaHtml}
+          <div class="activity-body" style="padding:1.1rem 1.2rem; gap:0.5rem;">
+            <div class="activity-meta-row">
+              <span class="meta-chip">${ICON.pin} ${esc(o.location || o.city || '')}</span>
+            </div>
+            <h3 class="activity-title">${esc(tText(o.title) || o.company)}</h3>
+            ${o.highlights?.length ? `<ul class="highlights-list">${o.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : `<p class="activity-summary">${esc(tText(o.summary))}</p>`}
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  bindCardCarousels(grid, '.trip-card');
+  grid.querySelectorAll('[data-trip-zoom]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const trip = items.find((x) => x.id === el.dataset.tripZoom);
+      if (!trip || !trip.photos?.length) return;
+      const list = trip.photos.map((url) => ({
+        url,
+        title: trip.company || tText(trip.title),
+        albumLabel: 'Scientific Trips',
+        date: trip.location || '',
+        caption: tText(trip.summary),
+        credit: 'Electro Minds Club'
+      }));
+      openLightboxFromList(list, Number(el.dataset.zoomStart || 0));
+    });
+  });
+}
+
+// ==========================================================================
+// 06: BOOTCAMPS
+// ==========================================================================
+function renderBootcamps() {
+  const items = state.data.bootcamps || [];
+  const badge = document.getElementById('bootcampsCountBadge');
+  if (badge) badge.textContent = `${items.length} Bootcamps`;
+  const grid = document.getElementById('bootcampsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = items
+    .map((b) => {
+      const photos = b.photos || [];
+      let mediaHtml = '';
+      if (photos.length > 1) {
+        mediaHtml = `
+          <div class="sf-media" style="aspect-ratio:16/10;">
+            ${photos
+              .map((src, i) => `<div class="sf-slide ${i === 0 ? 'active' : ''}" data-bc-zoom="${esc(b.id)}" data-zoom-start="${i}" style="cursor:pointer;"><img src="${esc(src)}" alt="${esc(tText(b.title))}" loading="lazy" /></div>`)
+              .join('')}
+            <button type="button" class="sf-carousel-btn sf-carousel-prev" data-slide-dir="-1" aria-label="Previous">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="sf-carousel-btn sf-carousel-next" data-slide-dir="1" aria-label="Next">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>`;
+      } else if (photos.length === 1) {
+        mediaHtml = `
+          <div class="activity-media" style="aspect-ratio:16/10;" data-bc-zoom="${esc(b.id)}" data-zoom-start="0">
+            <img src="${esc(photos[0])}" alt="${esc(tText(b.title))}" loading="lazy" />
+          </div>`;
+      } else {
+        mediaHtml = `<div class="trip-no-photo-banner"><div class="trip-monogram">${esc(b.edition || tText(b.title))}</div></div>`;
+      }
+
+      return `
+        <article class="activity-card bc-card">
+          ${mediaHtml}
+          <div class="activity-body" style="padding:1.15rem 1.25rem; gap:0.55rem;">
+            <div class="activity-meta-row">
+              <span class="meta-chip">${ICON.pin} ${esc(b.location)}</span>
+              ${b.duration ? `<span class="meta-chip">${ICON.clock} ${esc(b.duration)}</span>` : ''}
+            </div>
+            <h3 class="activity-title">${esc(tText(b.title))}</h3>
+            ${b.highlights?.length ? `<ul class="highlights-list">${b.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+            ${photos.length ? `<div class="activity-footer" style="margin-top:0.4rem;"><button type="button" class="btn btn-secondary btn-sm" data-detail-type="bootcamps" data-detail-id="${esc(b.id)}">Gallery</button></div>` : ''}
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  bindCardCarousels(grid, '.bc-card');
+  grid.querySelectorAll('[data-bc-zoom]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const bc = items.find((x) => x.id === el.dataset.bcZoom);
+      if (!bc || !bc.photos?.length) return;
+      const list = bc.photos.map((url) => ({
+        url,
+        title: tText(bc.title),
+        albumLabel: 'Bootcamps',
+        date: bc.location,
+        caption: tText(bc.summary),
+        credit: 'Electro Minds Club'
+      }));
+      openLightboxFromList(list, Number(el.dataset.zoomStart || 0));
+    });
+  });
+  bindDetailTriggers(grid);
+}
+
+// ==========================================================================
+// 07: NATIONAL COMPETITIONS
+// ==========================================================================
+function renderCompetitions() {
+  const items = state.data.competitions || [];
+  const badge = document.getElementById('competitionsCountBadge');
+  if (badge) badge.textContent = `${items.length} National Competitions`;
+
+  const roster = document.getElementById('competitionsRoster');
+  if (roster) {
+    roster.innerHTML = items
+      .map((c) => {
+        const hasPhotos = (c.photos || []).length > 0;
+        return `
+          <div class="comp-row ${hasPhotos ? 'has-photos' : ''}" ${hasPhotos ? `data-detail-type="competitions" data-detail-id="${esc(c.id)}"` : ''}>
+            <span class="comp-num">${esc(c.number)}</span>
+            <span class="comp-wilaya">${esc(c.wilaya)}</span>
+            <span class="comp-thematic">${esc(c.thematic)}</span>
+          </div>
+        `;
+      })
+      .join('');
+    bindDetailTriggers(roster);
+  }
+
+  const featuredGrid = document.getElementById('competitionsFeaturedGrid');
+  if (!featuredGrid) return;
+  const featured = items.filter((c) => (c.photos || []).length > 0);
+
+  featuredGrid.innerHTML = featured
+    .map((c) => {
+      const photos = c.photos || [];
+      return `
+        <article class="activity-card comp-card">
+          <div class="sf-media" style="aspect-ratio:16/10;">
+            ${photos
+              .map((src, i) => `<div class="sf-slide ${i === 0 ? 'active' : ''}" data-comp-zoom="${esc(c.id)}" data-zoom-start="${i}" style="cursor:pointer;"><img src="${esc(src)}" alt="${esc(c.thematic)}" loading="lazy" /></div>`)
+              .join('')}
+            <button type="button" class="sf-carousel-btn sf-carousel-prev" data-slide-dir="-1" aria-label="Previous">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="sf-carousel-btn sf-carousel-next" data-slide-dir="1" aria-label="Next">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="activity-body" style="padding:1.15rem 1.25rem; gap:0.55rem;">
+            <div class="activity-meta-row">
+              <span class="meta-chip">${ICON.pin} ${esc(c.wilaya)}</span>
+              ${c.date ? `<span class="meta-chip">${ICON.calendar} ${esc(c.date)}</span>` : ''}
+            </div>
+            <h3 class="activity-title">${esc(c.number)} — ${esc(c.thematic)}</h3>
+            <p class="activity-summary">${esc(tText(c.summary))}</p>
+            <div class="activity-footer" style="margin-top:0.35rem;">
+              <button type="button" class="btn btn-secondary btn-sm" data-detail-type="competitions" data-detail-id="${esc(c.id)}">Gallery</button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  bindCardCarousels(featuredGrid, '.comp-card');
+  featuredGrid.querySelectorAll('[data-comp-zoom]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const comp = featured.find((x) => x.id === el.dataset.compZoom);
+      if (!comp || !comp.photos?.length) return;
+      const list = comp.photos.map((url) => ({
+        url,
+        title: `${comp.thematic} — ${comp.wilaya}`,
+        albumLabel: 'Competitions',
+        date: comp.date || '',
+        caption: tText(comp.summary),
+        credit: 'Electro Minds Club'
+      }));
+      openLightboxFromList(list, Number(el.dataset.zoomStart || 0));
+    });
+  });
+  bindDetailTriggers(featuredGrid);
+}
+
+// ==========================================================================
+// 08: EVENTS (LAST SECTION — CLEAN ORGANIZED TITLE-FREE PHOTO MOSAIC)
+// ==========================================================================
+function renderEvents() {
+  const groups = state.data.events || [];
+  const allPhotos = [];
+  groups.forEach((g) => {
+    const photos = g.photos && g.photos.length ? g.photos : (g.cover ? [g.cover] : []);
+    photos.forEach((url) => {
+      allPhotos.push({
+        url,
+        albumLabel: 'Events',
+        date: g.year || '2026',
+        title: '',
+        caption: '',
+        credit: 'Electro Minds Club'
+      });
+    });
+  });
+
+  const grid = document.getElementById('eventsGrid');
+  if (!grid) return;
+  if (!allPhotos.length) {
+    grid.innerHTML = `<div class="empty-state">No event photos yet.</div>`;
+    return;
+  }
+
+  grid.innerHTML = allPhotos
+    .map(
+      (p, idx) => `
+      <figure class="event-photo-tile" data-ev-zoom="${idx}">
+        <img src="${esc(p.url)}" alt="Electro Minds Club Event" loading="lazy" />
+      </figure>
+    `
+    )
+    .join('');
+
+  grid.querySelectorAll('[data-ev-zoom]').forEach((tile) => {
+    tile.addEventListener('click', () => openLightboxFromList(allPhotos, Number(tile.dataset.evZoom)));
+  });
+}
+
+// ==========================================================================
+// SHARED CAROUSEL, DETAIL MODAL & LIGHTBOX
+// ==========================================================================
+function bindCardCarousels(container, cardSelector) {
+  container.querySelectorAll(cardSelector).forEach((card) => {
+    const slides = card.querySelectorAll('.sf-slide');
+    if (slides.length <= 1) return;
+    let idx = 0;
+    const dots = card.querySelectorAll('.sf-dot');
+    const show = (next) => {
+      idx = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
+    card.querySelectorAll('[data-slide-dir]').forEach((btn) => {
+      btn.addEventListener('click', (e) => { e.stopPropagation(); show(idx + Number(btn.dataset.slideDir)); });
+    });
+    dots.forEach((d) => {
+      d.addEventListener('click', (e) => { e.stopPropagation(); show(Number(d.dataset.slideTo)); });
+    });
+  });
+}
+
+function bindDetailTriggers(container) {
+  container.querySelectorAll('[data-detail-id]').forEach((el) => {
+    el.addEventListener('click', () => openDetailModal(el.dataset.detailType, el.dataset.detailId));
+  });
+}
+
+function openDetailModal(collection, id) {
+  const list = state.data[collection] || [];
+  const item = list.find((x) => x.id === id);
+  if (!item) return;
+
+  const title = item.name || tText(item.title);
+  const desc = tText(item.description || item.summary);
+  const photos = item.photos && item.photos.length ? item.photos : [item.cover || item.photo].filter(Boolean);
+
+  const box = document.getElementById('detailModalContent');
+  box.innerHTML = `
+    <div style="display:grid; gap:1.15rem;">
+      <div>
+        <h3 style="font-family:var(--font-serif); font-size:1.5rem; line-height:1.2;">${esc(title)}</h3>
+        <div class="activity-meta-row" style="margin-top:0.5rem;">
+          ${item.date ? `<span class="meta-chip">${ICON.calendar} ${esc(item.date)}</span>` : ''}
+          ${item.location || item.wilaya ? `<span class="meta-chip">${ICON.pin} ${esc(item.location || item.wilaya)}</span>` : ''}
+        </div>
+      </div>
+      ${desc ? `<p style="color:var(--text-muted); font-size:0.92rem;">${esc(desc)}</p>` : ''}
+      ${
+        item.highlights?.length
+          ? `<div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:0.95rem;">
+               <ul class="highlights-list">${item.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+             </div>`
+          : ''
+      }
+      <div class="detail-gallery">
+        ${photos.map((url, idx) => `<img src="${esc(url)}" alt="${esc(title)}" data-zoom-idx="${idx}" />`).join('')}
+      </div>
+    </div>
+  `;
+
+  box.querySelectorAll('[data-zoom-idx]').forEach((img) => {
+    img.addEventListener('click', () => {
+      const photoObjects = photos.map((url) => ({
+        url,
+        title,
+        albumLabel: collection,
+        date: item.date || '',
+        caption: desc,
+        credit: 'Electro Minds Club'
+      }));
+      openLightboxFromList(photoObjects, Number(img.dataset.zoomIdx));
+    });
+  });
+
+  openModal('detailModal');
+}
+
+function openLightboxFromList(list, index) {
+  if (!list.length) return;
+  state.lightboxList = list;
+  state.lightboxIndex = (index + list.length) % list.length;
+  renderLightboxCurrent();
+  document.getElementById('lightboxModal').classList.add('open');
+}
+
+function renderLightboxCurrent() {
+  const p = state.lightboxList[state.lightboxIndex];
+  if (!p) return;
+  document.getElementById('lightboxImg').src = p.url;
+  document.getElementById('lightboxImg').alt = p.title || 'Electro Minds Club';
+  document.getElementById('lightboxAlbum').textContent = p.albumLabel || '';
+  document.getElementById('lightboxDate').textContent = p.date || '';
+  document.getElementById('lightboxPath').textContent = '';
+  document.getElementById('lightboxTitle').textContent = p.title || '';
+  document.getElementById('lightboxCaption').textContent = p.caption || '';
+  document.getElementById('lightboxCredit').textContent = `Source: ${p.credit || 'Electro Minds Club'}`;
+  document.getElementById('lightboxDownload').href = p.url;
+  const igBtn = document.getElementById('lightboxIgLink');
+  if (igBtn) igBtn.classList.add('hidden');
+}
+
+function stepLightbox(delta) {
+  if (!state.lightboxList.length) return;
+  state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxList.length) % state.lightboxList.length;
+  renderLightboxCurrent();
+}
+
+function closeLightbox() {
+  document.getElementById('lightboxModal').classList.remove('open');
+}
+
+// ==========================================================================
+// ENVIRONMENT 2: REGISTRATIONS (AUTO-ORGANIZED CSV SHEET)
+// ==========================================================================
+function renderRegistrationsSheet() {
+  const data = state.registrations;
+  if (!data) return;
+
+  const badge = document.getElementById('regTotalBadge');
+  if (badge) badge.textContent = `${data.total} Registered`;
+
+  const pills = document.getElementById('regSummaryPills');
+  if (pills) {
+    const entries = Object.entries(data.byYear || {});
+    pills.innerHTML = entries
+      .map(([yr, cnt]) => `<span class="meta-chip">${esc(yr)}: ${cnt}</span>`)
+      .join('');
+  }
+
+  const tbody = document.getElementById('regSheetBody');
+  if (!tbody) return;
+  if (!data.items?.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:1.5rem; color:var(--text-muted);">No registrations yet. Submit the form to populate the organized CSV sheet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.items
+    .map(
+      (r, idx) => `
+      <tr>
+        <td class="mono">${idx + 1}</td>
+        <td>${esc(r.fullName)}</td>
+        <td>${esc(r.studyYear)}</td>
+        <td>${esc(r.specialty)}</td>
+        <td>${esc((r.softSkills || []).join(', ') || '—')}</td>
+      </tr>
+    `
+    )
+    .join('');
+}
+
+// ==========================================================================
+// ADMIN CONTENT MANAGER (FULL TABLE OF CONTENTS)
+// ==========================================================================
+function openModal(id) { document.getElementById(id)?.classList.add('open'); }
+function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
+
+function adminHeaders(isJson = true) {
+  const h = { 'x-admin-pin': state.adminPin || '' };
+  if (isJson) h['Content-Type'] = 'application/json';
+  return h;
+}
+
+function renderAdminPanels() {
+  if (!state.adminPin || !state.data) return;
+
+  // 1. Who We Are
+  const c = state.data.club || {};
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  setVal('adminClubName', c.name);
+  setVal('adminClubMotto', c.motto);
+  setVal('adminClubUniversity', c.university);
+  setVal('adminClubLocation', c.location);
+  setVal('adminClubEmail', c.email);
+  setVal('adminClubPhone', c.phone);
+
+  // 2. Stats
+  const k = state.data.statistics?.kpis || {};
+  const statFields = [
+    ['activeMembers', 'Active Members'],
+    ['vipMembers', 'VIP Members'],
+    ['clubOfTheYearAwards', 'Club of the Year Awards'],
+    ['bootcampsRun', 'Bootcamps Run'],
+    ['workshopsDelivered', 'Weekly Workshops'],
+    ['outingsOrganized', 'Scientific Trips'],
+    ['hardwareProjects', 'Hardware Projects'],
+    ['totalSocialReach', 'Total Social Reach']
+  ];
+  document.getElementById('adminStatsInputs').innerHTML = statFields
+    .map(
+      ([key, label]) => `
+      <div class="form-group">
+        <label>${label}</label>
+        <input type="number" name="${key}" value="${k[key] ?? 0}" required />
+      </div>`
+    )
+    .join('');
+
+  // 3. Members (Board + VIP)
+  const boardList = document.getElementById('adminBoardList');
+  boardList.innerHTML = (state.data.boardMembers || [])
+    .map(
+      (b, i) => `
+      <div class="admin-row">
+        <div><strong>${esc(b.role)}:</strong> ${esc(b.name)} <span class="mono" style="color:var(--text-dim);">(${esc(b.department)})</span></div>
+        <button type="button" class="btn-danger-sm" data-del-board="${i}">Delete</button>
+      </div>`
+    )
+    .join('');
+  boardList.querySelectorAll('[data-del-board]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await fetch(`/api/board/${btn.dataset.delBoard}`, { method: 'DELETE', headers: adminHeaders(false) });
+      if (res.ok) { showToast('Board member removed.'); await loadOverview(); }
+    });
+  });
+
+  const vipList = document.getElementById('adminVipList');
+  vipList.innerHTML = (state.data.vipMembers || [])
+    .map(
+      (v, i) => `
+      <div class="admin-row">
+        <div><span class="mono" style="color:var(--cyan);">VIP ${String(i + 1).padStart(2, '0')}</span> ${esc(v.name)}</div>
+        <button type="button" class="btn-danger-sm" data-del-vip="${i}">Delete</button>
+      </div>`
+    )
+    .join('');
+  vipList.querySelectorAll('[data-del-vip]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await fetch(`/api/vips/${btn.dataset.delVip}`, { method: 'DELETE', headers: adminHeaders(false) });
+      if (res.ok) { showToast('VIP member removed.'); await loadOverview(); }
+    });
+  });
+
+  // 4. Socials
+  const socList = document.getElementById('adminSocialsList');
+  socList.innerHTML = (state.data.socials || [])
+    .map(
+      (s) => `
+      <div class="admin-row">
+        <div><strong>${esc(s.platform)}</strong> — ${esc(s.handle)} (${esc(s.followers)})</div>
+        <button type="button" class="btn-danger-sm" data-del-social="${esc(s.id)}">Delete</button>
+      </div>`
+    )
+    .join('');
+  socList.querySelectorAll('[data-del-social]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await fetch(`/api/socials/${btn.dataset.delSocial}`, { method: 'DELETE', headers: adminHeaders(false) });
+      if (res.ok) { showToast('Network removed.'); await loadOverview(); }
+    });
+  });
+
+  // 5. Trips
+  const tripsList = document.getElementById('adminTripsList');
+  tripsList.innerHTML = (state.data.outings || [])
+    .map(
+      (o) => `
+      <div class="admin-row">
+        <div><strong>${esc(o.company || tText(o.title))}</strong> — ${esc(o.location || o.city || '')}</div>
+        <button type="button" class="btn-danger-sm" data-del-trip="${esc(o.id)}">Delete</button>
+      </div>`
+    )
+    .join('');
+  tripsList.querySelectorAll('[data-del-trip]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await fetch(`/api/outings/${btn.dataset.delTrip}`, { method: 'DELETE', headers: adminHeaders(false) });
+      if (res.ok) { showToast('Trip removed.'); await loadOverview(); }
+    });
+  });
+
+  // 6. Bootcamps
+  const bcList = document.getElementById('adminBootcampsList');
+  bcList.innerHTML = (state.data.bootcamps || [])
+    .map(
+      (b) => `
+      <div class="admin-row">
+        <div><strong>${esc(tText(b.title))}</strong> — ${esc(b.location)}</div>
+        <button type="button" class="btn-danger-sm" data-del-bc="${esc(b.id)}">Delete</button>
+      </div>`
+    )
+    .join('');
+  bcList.querySelectorAll('[data-del-bc]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await fetch(`/api/bootcamps/${btn.dataset.delBc}`, { method: 'DELETE', headers: adminHeaders(false) });
+      if (res.ok) { showToast('Bootcamp removed.'); await loadOverview(); }
+    });
+  });
+
+  // 7. Competitions
+  const compList = document.getElementById('adminCompetitionsList');
+  compList.innerHTML = (state.data.competitions || [])
+    .map(
+      (c) => `
+      <div class="admin-row">
+        <div><span class="mono" style="color:var(--cyan);">${esc(c.number)}</span> <strong>${esc(c.wilaya)}</strong> — ${esc(c.thematic)}</div>
+        <button type="button" class="btn-danger-sm" data-del-comp="${esc(c.id)}">Delete</button>
+      </div>`
+    )
+    .join('');
+  compList.querySelectorAll('[data-del-comp]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await fetch(`/api/competitions/${btn.dataset.delComp}`, { method: 'DELETE', headers: adminHeaders(false) });
+      if (res.ok) { showToast('Competition removed.'); await loadOverview(); }
+    });
+  });
+
+  // 8. Events
+  const evList = document.getElementById('adminEventsList');
+  evList.innerHTML = (state.data.events || [])
+    .map(
+      (e) => `
+      <div class="admin-row">
+        <div><strong>${esc(tText(e.title))}</strong> <span class="mono" style="color:var(--text-dim);">(${(e.photos || []).length} items)</span></div>
+        <button type="button" class="btn-danger-sm" data-del-ev="${esc(e.id)}">Delete</button>
+      </div>`
+    )
+    .join('');
+  evList.querySelectorAll('[data-del-ev]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await fetch(`/api/events/${btn.dataset.delEv}`, { method: 'DELETE', headers: adminHeaders(false) });
+      if (res.ok) { showToast('Event group removed.'); await loadOverview(); }
+    });
+  });
+
+  // 8B. Links & Descriptions (Registrations & Recruitments — Admin Only)
+  const pl = state.data.portalLinks || {};
+  const regDescIn = document.getElementById('adminRegDescInput');
+  if (regDescIn) regDescIn.value = pl.registrationsDescription || '';
+  const recDescIn = document.getElementById('adminRecruitDescInput');
+  if (recDescIn) recDescIn.value = pl.recruitmentsDescription || '';
+
+  const renderAdminLinkList = (elId, section, links) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = links.length
+      ? links
+          .map(
+            (l) => `
+          <div class="admin-row">
+            <div>
+              <strong>${esc(l.title)}</strong>
+              ${l.description ? `<div style="font-size:0.74rem; color:var(--text-muted);">${esc(l.description)}</div>` : ''}
+              <div class="mono" style="font-size:0.68rem; color:var(--cyan); word-break:break-all;">${esc(l.url)}</div>
+            </div>
+            <button type="button" class="btn-danger-sm" data-del-plink-sec="${section}" data-del-plink-id="${esc(l.id)}">Delete</button>
+          </div>`
+          )
+          .join('')
+      : `<div class="empty-state" style="padding:0.9rem;">No links added yet.</div>`;
+
+    el.querySelectorAll('[data-del-plink-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const res = await fetch(`/api/portal-links/${btn.dataset.delPlinkSec}/${btn.dataset.delPlinkId}`, {
+          method: 'DELETE',
+          headers: adminHeaders(false)
+        });
+        if (res.ok) { showToast('Link deleted.'); await loadOverview(); }
+      });
+    });
+  };
+
+  renderAdminLinkList('adminRegLinksList', 'registrations', pl.registrationsLinks || []);
+  renderAdminLinkList('adminRecruitLinksList', 'recruitments', pl.recruitmentsLinks || []);
+
+  // 9. Registrations CSV (Admin Only — Full Organized Club Sheet)
+  const regs = state.registrations?.items || [];
+  const byYear = state.registrations?.byYear || {};
+  const regSum = document.getElementById('adminRegSummary');
+  if (regSum) regSum.textContent = `${regs.length} Registered — Auto-sorted by Year of Study -> Specialty -> Full Name`;
+
+  const csvBtn = document.getElementById('adminCsvDownloadBtn');
+  if (csvBtn) csvBtn.href = `/api/registrations/export.csv?pin=${encodeURIComponent(state.adminPin || '')}`;
+
+  const pills = document.getElementById('adminRegSummaryPills');
+  if (pills) {
+    pills.innerHTML = Object.entries(byYear)
+      .map(([yr, cnt]) => `<span class="meta-chip">${esc(yr)}: ${cnt}</span>`)
+      .join('');
+  }
+
+  const tbody = document.getElementById('adminRegistrationsBody');
+  if (tbody) {
+    tbody.innerHTML = regs.length
+      ? regs
+          .map(
+            (r, idx) => `
+            <tr>
+              <td class="mono">${idx + 1}</td>
+              <td>${esc(r.fullName)}</td>
+              <td>${esc(r.studyYear)}</td>
+              <td>${esc(r.specialty)}</td>
+              <td>${esc((r.softSkills || []).join(', ') || '—')}</td>
+              <td class="mono" style="font-size:0.72rem;">${esc([r.email, r.phone].filter(Boolean).join(' / ') || '—')}</td>
+              <td><button type="button" class="btn-danger-sm" data-del-reg="${esc(r.id)}">Delete</button></td>
+            </tr>`
+          )
+          .join('')
+      : `<tr><td colspan="7" style="text-align:center; padding:1.2rem; color:var(--text-muted);">No registrations yet.</td></tr>`;
+
+    tbody.querySelectorAll('[data-del-reg]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const res = await fetch(`/api/registrations/${btn.dataset.delReg}`, { method: 'DELETE', headers: adminHeaders(false) });
+        if (res.ok) { showToast('Registration removed & CSV updated.'); await loadRegistrations(); }
+      });
+    });
+  }
+}
+
+// ==========================================================================
+// ANIMATED CIRCUIT CANVAS (FOR BOTH WELCOME & HERO)
+// ==========================================================================
+function initCircuitCanvas(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, nodes = [];
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth || window.innerWidth;
+    h = canvas.height = canvas.offsetHeight || window.innerHeight;
+    nodes = Array.from({ length: Math.min(44, Math.floor((w * h) / 26000) + 18) }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.9 + 1.1
+    }));
+  }
+
+  function frame() {
+    if (canvas.offsetWidth > 0 && canvas.offsetHeight > 0) {
+      if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) resize();
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < 155) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 155) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  frame();
+}
+
+// ==========================================================================
+// INIT & EVENT LISTENERS
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  initCircuitCanvas('welcomeCanvas');
+  initCircuitCanvas('circuitCanvas');
+  handleInitialRoute();
+  loadOverview();
+
+  // Environment switchers
+  document.querySelectorAll('[data-switch-env]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.switchEnv;
+      history.replaceState(null, '', target === 'welcome' ? '#welcome' : `#${target}`);
+      switchEnvironment(target);
+    });
+  });
+
+  // Theme toggles (welcome + navbar)
+  const toggleTheme = () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    if (state.data && state.env === 'about') renderCharts(state.data.statistics);
+  };
+  document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('welcomeThemeToggle')?.addEventListener('click', toggleTheme);
+
+  // Mobile nav
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+    document.getElementById('navLinks')?.classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach((a) => {
+    a.addEventListener('click', () => document.getElementById('navLinks')?.classList.remove('open'));
+  });
+
+  // Lightbox
+  document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev')?.addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lightboxNext')?.addEventListener('click', () => stepLightbox(1));
+  document.getElementById('lightboxModal')?.addEventListener('click', (e) => { if (e.target.id === 'lightboxModal') closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!document.getElementById('lightboxModal')?.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+
+  // Modals close
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+    bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); });
+  });
+
+  // Soft Skills toggle chips in Registration Form
+  document.querySelectorAll('#regSoftSkillChips .skill-chip').forEach((chip) => {
+    chip.addEventListener('click', () => chip.classList.toggle('selected'));
+  });
+
+  // Member Registration Form Submit -> auto-updates organized CSV sheet
+  document.getElementById('memberRegistrationForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const selectedSkills = Array.from(document.querySelectorAll('#regSoftSkillChips .skill-chip.selected')).map((c) => c.dataset.skill);
+    const customRaw = (document.getElementById('regCustomSkills')?.value || '').trim();
+    if (customRaw) {
+      customRaw.split(',').map((s) => s.trim()).filter(Boolean).forEach((s) => selectedSkills.push(s));
+    }
+
+    const payload = {
+      fullName: form.fullName.value.trim(),
+      studyYear: form.studyYear.value.trim(),
+      specialty: form.specialty.value.trim(),
+      softSkills: selectedSkills,
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim()
+    };
+
+    try {
+      const res = await fetch('/api/registrations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Registration error');
+      showToast('Registration submitted successfully.');
+      form.reset();
+      document.querySelectorAll('#regSoftSkillChips .skill-chip.selected').forEach((c) => c.classList.remove('selected'));
+      const banner = document.getElementById('regSuccessBanner');
+      if (banner) banner.classList.remove('hidden');
+      if (state.adminPin) await loadRegistrations();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  // Admin Content Manager open buttons
+  document.querySelectorAll('[data-open-admin]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openModal('adminModal');
+      if (state.adminPin) {
+        loadRegistrations();
+        renderAdminPanels();
+      }
+    });
+  });
+
+  // Admin PIN unlock
+  document.getElementById('adminPinForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pin = document.getElementById('adminPinInput').value.trim();
+    const res = await fetch('/api/admin/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin })
+    });
+    if (!res.ok) return showToast('Incorrect PIN (default: 2022).');
+    state.adminPin = pin;
+    document.getElementById('adminAuthGate').classList.add('hidden');
+    document.getElementById('adminWorkspace').classList.remove('hidden');
+    await loadRegistrations();
+    renderAdminPanels();
+    showToast('Admin Content Manager unlocked.');
+  });
+
+  // Admin Tabs
+  document.querySelectorAll('.admin-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab').forEach((t) => t.classList.remove('active'));
+      document.querySelectorAll('.admin-panel').forEach((p) => p.classList.remove('active'));
+      tab.classList.add('active');
+      const map = {
+        club: 'adminPanelClub',
+        stats: 'adminPanelStats',
+        members: 'adminPanelMembers',
+        socials: 'adminPanelSocials',
+        trips: 'adminPanelTrips',
+        bootcamps: 'adminPanelBootcamps',
+        competitions: 'adminPanelCompetitions',
+        events: 'adminPanelEvents',
+        portalLinks: 'adminPanelPortalLinks',
+        registrations: 'adminPanelRegistrations'
+      };
+      document.getElementById(map[tab.dataset.adminTab])?.classList.add('active');
+    });
+  });
+
+  // Admin Form 1: Who We Are
+  document.getElementById('adminClubForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/club', { method: 'PUT', headers: adminHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) return showToast('Error saving club info.');
+    showToast('Who We Are info updated.');
+    await loadOverview();
+  });
+
+  // Admin Form 2: Stats
+  document.getElementById('adminStatsForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const kpis = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/statistics', { method: 'PUT', headers: adminHeaders(), body: JSON.stringify({ kpis }) });
+    if (!res.ok) return showToast('Error updating statistics.');
+    showToast('Club statistics updated.');
+    await loadOverview();
+  });
+
+  // Admin Form 3A: Add Board Member
+  document.getElementById('adminBoardForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/board', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) return showToast('Error adding board member.');
+    showToast('Board member added.');
+    e.target.reset();
+    await loadOverview();
+  });
+
+  // Admin Form 3B: Add VIP Member
+  document.getElementById('adminVipForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/vips', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) return showToast('Error adding VIP member.');
+    showToast('VIP member added.');
+    e.target.reset();
+    await loadOverview();
+  });
+
+  // Admin Form 4: Add Social
+  document.getElementById('adminSocialForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/socials', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) return showToast('Error adding network.');
+    showToast('Official network added.');
+    e.target.reset();
+    await loadOverview();
+  });
+
+  // Admin Form 5: Add Trip
+  document.getElementById('adminTripForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/outings', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) return showToast('Error adding scientific trip.');
+    showToast('Scientific trip added.');
+    e.target.reset();
+    await loadOverview();
+  });
+
+  // Admin Form 6: Add Bootcamp
+  document.getElementById('adminBootcampForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/bootcamps', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) return showToast('Error adding bootcamp.');
+    showToast('Bootcamp added.');
+    e.target.reset();
+    await loadOverview();
+  });
+
+  // Admin Form 7: Add Competition
+  document.getElementById('adminCompetitionForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/competitions', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
+    if (!res.ok) return showToast('Error adding competition.');
+    showToast('Competition added.');
+    e.target.reset();
+    await loadOverview();
+  });
+
+  // Admin Form 8: Upload Event Photos
+  document.getElementById('adminEventUploadForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const res = await fetch('/api/photos/upload', { method: 'POST', body: formData });
+    if (!res.ok) return showToast('Error uploading event photos.');
+    showToast('Event photos uploaded.');
+    e.target.reset();
+    await loadOverview();
+  });
+
+  // Admin Form 8B-1: Save Registrations & Recruitments Descriptions
+  document.getElementById('adminPortalDescForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/portal-links/descriptions', {
+      method: 'PUT',
+      headers: adminHeaders(),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) return showToast('Error saving descriptions.');
+    showToast('Registrations & Recruitments descriptions updated.');
+    await loadOverview();
+  });
+
+  // Admin Form 8B-2: Add Link to Registrations or Recruitments
+  document.getElementById('adminPortalLinkForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    const res = await fetch('/api/portal-links', {
+      method: 'POST',
+      headers: adminHeaders(),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) return showToast('Error adding link.');
+    showToast('Link added successfully.');
+    e.target.reset();
+    await loadOverview();
+  });
+});

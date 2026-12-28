@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" fill="#050F1C"/>
+  <g transform="translate(130, 210)">
+    <rect x="0" y="0" width="940" height="350" rx="22" fill="#0B1E36" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="2"/>
+    <g font-family="monospace">
+      <rect x="40" y="45" width="265" height="115" rx="14" fill="#071527" stroke="#38BDF8" stroke-opacity="0.4"/>
+      <text x="65" y="84" font-size="13" fill="#94A3B8">SOIL MOISTURE</text>
+      <text x="65" y="128" font-size="32" fill="#22D3EE" font-weight="bold">68.4%</text>
+      <rect x="338" y="45" width="265" height="115" rx="14" fill="#071527" stroke="#38BDF8" stroke-opacity="0.4"/>
+      <text x="363" y="84" font-size="13" fill="#94A3B8">TEMPERATURE</text>
+      <text x="363" y="128" font-size="32" fill="#38BDF8" font-weight="bold">24.2 C</text>
+      <rect x="636" y="45" width="265" height="115" rx="14" fill="#071527" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="661" y="84" font-size="13" fill="#94A3B8">IRRIGATION PUMP</text>
+      <text x="661" y="128" font-size="30" fill="#10B981" font-weight="bold">AUTO ON</text>
+    </g>
+    <path d="M 45 270 Q 180 210 320 255 T 610 230 T 895 245" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+  </g>
+  <text x="130" y="96" font-family="monospace" font-size="15" fill="#22D3EE" letter-spacing="4">GITHUB // SMART-FARM</text>
+  <text x="130" y="144" font-family="system-ui, sans-serif" font-size="38" fill="#F8FAFC" font-weight="800">IOT SMART FARM AUTOMATION</text>
+</svg>

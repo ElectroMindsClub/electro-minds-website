@@ -1,0 +1,25 @@
+{
+  "name": "electro-minds-club-server",
+  "version": "1.0.0",
+  "description": "Full-stack web server and interactive portal for Electro Minds Club (Univ-BBA) — Social Networks, Events, Bootcamps, Workshops, Statistics & Organized Photo Gallery",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "sync:social": "python scripts/sync_social.py --mode auto",
+    "sync:graph": "python scripts/sync_social.py --mode graph_api",
+    "sync:export": "python scripts/sync_social.py --mode meta_export",
+    "sync:instaloader": "python scripts/sync_social.py --mode instaloader",
+    "import:instagram": "node scripts/import-instagram-export.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "node-cron": "^4.6.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electro Minds Club — University of Bordj Bou Arreridj</title>
+  <meta name="description" content="Official portal of Electro Minds Club at University Mohamed El Bachir El Ibrahimi — Bordj Bou Arreridj: About Our Club, Statistics, Members, Scientific Trips, Bootcamps, Competitions, Events, Registrations & Recruitments." />
+  <link rel="icon" type="image/png" href="/images/club-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body data-env="welcome">
+
+  <!-- ======================================================================
+       ENVIRONMENT 0: ANIMATED WELCOME PORTAL
+       ====================================================================== -->
+  <section class="welcome-screen env-view active" id="env-welcome" aria-label="Welcome to Electro Minds Club">
+    <canvas id="welcomeCanvas" class="circuit-canvas" aria-hidden="true"></canvas>
+    <div class="welcome-orb welcome-orb-1" aria-hidden="true"></div>
+    <div class="welcome-orb welcome-orb-2" aria-hidden="true"></div>
+
+    <div class="welcome-topbar container">
+      <div class="brand">
+        <img src="/images/club-logo.png" alt="Electro Minds Club Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Electro Minds Club</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="welcomeThemeToggle" title="Switch Theme" aria-label="Switch Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="btn btn-admin" data-open-admin>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container welcome-center">
+      <div class="welcome-crests welcome-anim-1" aria-label="Official Institutional Emblems">
+        <div class="crest-item">
+          <div class="crest-circle crest-light">
+            <img src="/images/logos/univ-bba-logo.png" alt="University Mohamed El Bachir El Ibrahimi — Bordj Bou Arreridj" />
+          </div>
+          <span>University of BBA</span>
+        </div>
+        <div class="crest-item crest-center">
+          <div class="crest-circle crest-club">
+            <img src="/images/club-logo.png" alt="Electro Minds Club Logo" />
+          </div>
+          <span>Electro Minds Club</span>
+        </div>
+        <div class="crest-item">
+          <div class="crest-circle crest-light">
+            <img src="/images/logos/iet-bba-logo.jpg" alt="Institute of Electronics and Telecommunications — IET BBA" />
+          </div>
+          <span>IET Institute</span>
+        </div>
+      </div>
+
+      <div class="welcome-badge welcome-anim-1">
+        <span class="pulse-dot"></span>
+        <span>University Mohamed El Bachir El Ibrahimi — Institute of Electronics &amp; Telecommunications</span>
+      </div>
+
+      <h1 class="welcome-headline welcome-anim-2">
+        Welcome to <span class="gradient-text">Electro Minds Club</span>
+      </h1>
+
+      <p class="welcome-sub welcome-anim-3">
+        Electronics, IoT, Robotics &amp; AI community at BBA University. Choose your space below to explore our club, register as a new member, or discover our recruitment &amp; VIP pathway.
+      </p>
+
+      <div class="welcome-motto mono welcome-anim-3">#we_learn_together</div>
+
+      <div class="welcome-choices welcome-anim-4">
+        <button type="button" class="welcome-choice-card" data-switch-env="about">
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </div>
+          <div class="choice-body">
+            <h3>About Our Club</h3>
+            <p>Who we are, live statistics, Executive Board &amp; VIP members, networks, scientific trips, bootcamps, competitions, and events.</p>
+          </div>
+          <span class="choice-arrow">Enter Space &rarr;</span>
+        </button>
+
+        <button type="button" class="welcome-choice-card" data-switch-env="registrations">
+          <div class="choice-icon choice-icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          </div>
+          <div class="choice-body">
+            <h3>Registrations</h3>
+            <p>Register with your Full Name, Year of Study, Specialty, and Soft Skills — automatically organized in our club CSV sheet.</p>
+          </div>
+          <span class="choice-arrow">Register Now &rarr;</span>
+        </button>
+
+        <button type="button" class="welcome-choice-card" data-switch-env="recruitments">
+          <div class="choice-icon choice-icon-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div class="choice-body">
+            <h3>Recruitments</h3>
+            <p>Soft Skills Staff status and the official step-by-step procedure to upgrade from Active Member to VIP Member.</p>
+          </div>
+          <span class="choice-arrow">View Pathway &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SHARED STICKY NAVBAR (SHOWN INSIDE ABOUT / REGISTRATIONS / RECRUITMENTS)
+       ====================================================================== -->
+  <header class="navbar hidden" id="navbar">
+    <div class="container nav-inner">
+      <button type="button" class="brand brand-btn" data-switch-env="welcome" title="Back to Welcome">
+        <img src="/images/club-logo.png" alt="Electro Minds Club Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Electro Minds</span>
+        </div>
+      </button>
+
+      <!-- Section links (shown ONLY inside About Our Club environment) -->
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#who-we-are" class="about-only-link">Who We Are</a>
+        <a href="#statistics" class="about-only-link">Stats</a>
+        <a href="#members" class="about-only-link">Members</a>
+        <a href="#socials" class="about-only-link">Socials</a>
+        <a href="#scientific-trips" class="about-only-link">Trips</a>
+        <a href="#bootcamps" class="about-only-link">Bootcamps</a>
+        <a href="#competitions" class="about-only-link">Competitions</a>
+        <a href="#events" class="about-only-link">Events</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" title="Switch Theme" aria-label="Switch Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="btn btn-admin" id="openAdminBtn" data-open-admin>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Admin</span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       ENVIRONMENT 1: ABOUT OUR CLUB
+       Order: Who We Are -> Stats -> Members -> Socials -> Trips -> Bootcamps -> Competitions -> Events
+       ====================================================================== -->
+  <main class="env-view" id="env-about">
+    <!-- 01: WHO WE ARE -->
+    <section class="hero" id="who-we-are">
+      <canvas id="circuitCanvas" class="circuit-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid hero-who-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span id="heroUniversity">University Mohamed El Bachir El Ibrahimi — Bordj Bou Arreridj</span>
+          </div>
+
+          <h1 class="hero-title hero-title-who">
+            What is <span class="gradient-text">Electro Minds Club</span>?
+          </h1>
+
+          <p class="hero-desc hero-who-intro">
+            An electronics-oriented student scientific club founded in 2021/2022 at the University of Bordj Bou Arreridj, uniting +500 passionate engineering students to learn, teach, and build impactful hardware and intelligent systems.
+          </p>
+
+          <ul class="who-points">
+            <li>
+              <span class="who-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              </span>
+              <div>
+                <strong>Electronics-Oriented Club</strong>
+                <span>Hands-on electrical and electronic engineering, circuit design, PCB fabrication, and embedded prototyping.</span>
+              </div>
+            </li>
+            <li>
+              <span class="who-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <div>
+                <strong>Created in 2021/2022 at BBA University</strong>
+                <span>Founded during the 2021/2022 academic year at University Mohamed El Bachir El Ibrahimi in Bordj Bou Arreridj.</span>
+              </div>
+            </li>
+            <li>
+              <span class="who-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+              </span>
+              <div>
+                <strong>Focus on Electronics, IoT &amp; AI</strong>
+                <span>Connecting hardware and intelligence across Arduino, ESP32, robotics, smart automation, IoT networks, and AI.</span>
+              </div>
+            </li>
+            <li>
+              <span class="who-icon who-icon-gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+              <div>
+                <strong>Named Club of the Year 3 Times</strong>
+                <span>Awarded Club of the Year three times for technical excellence and active student community impact.</span>
+              </div>
+            </li>
+            <li>
+              <span class="who-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div>
+                <strong>Teaching Students &amp; Creating Projects</strong>
+                <span>Living our motto <code>#we_learn_together</code> through practical workshops, bootcamps, and real hardware projects.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Side: Clean Founding Photos (Logo Removed, Full-Bleed Photos) + Family Grid -->
+        <aside class="hero-photo-stage">
+          <div class="founding-showcase-card">
+            <div class="founding-card-top">
+              <div class="telemetry-sub family-title">First Meeting &amp; Official Creation</div>
+            </div>
+
+            <div class="founding-dual-grid" id="foundingDualGrid">
+              <div class="founding-photo-tile" data-founding-idx="0">
+                <img src="/images/who-we-are/first-meeting.jpg" alt="First Meeting of Electro Minds Club" />
+                <span class="founding-caption">First Meeting</span>
+              </div>
+              <div class="founding-photo-tile" data-founding-idx="1">
+                <img src="/images/who-we-are/official-creation.jpg" alt="Official Creation of Electro Minds Club" />
+                <span class="founding-caption">Official Creation</span>
+              </div>
+            </div>
+
+            <div class="founding-card-footer mono" style="justify-content:flex-end;">
+              <span id="heroMotto">#we_learn_together</span>
+            </div>
+          </div>
+
+          <div class="family-showcase-card">
+            <div class="founding-card-top">
+              <div class="telemetry-sub family-title">Our New Electro Minds Family</div>
+            </div>
+            <div class="family-grid" id="heroFamilyGrid">
+              <div class="family-photo-item" data-family-idx="0"><img src="/images/who-we-are/family-1.jpg" alt="Electro Minds Family 1" loading="lazy" /></div>
+              <div class="family-photo-item" data-family-idx="1"><img src="/images/who-we-are/family-2.jpg" alt="Electro Minds Family 2" loading="lazy" /></div>
+              <div class="family-photo-item" data-family-idx="2"><img src="/images/who-we-are/family-3.jpg" alt="Electro Minds Family 3" loading="lazy" /></div>
+              <div class="family-photo-item" data-family-idx="3"><img src="/images/who-we-are/family-4.jpg" alt="Electro Minds Family 4" loading="lazy" /></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02: CLUB STATISTICS -->
+    <section class="section section-alt" id="statistics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Club Statistics</h2>
+            <p class="section-subtitle">
+              Growth metrics (+500 active members, +23 VIP members, 3x Club of the Year), technical departments, and social reach.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-kpi-grid" id="statsKpiGrid"></div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-kicker mono">GROWTH</span>
+                <h3>Members &amp; Participants (2022–2026)</h3>
+              </div>
+              <span class="chart-badge mono">+500 Members</span>
+            </div>
+            <div class="chart-wrap"><canvas id="growthChart"></canvas></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-kicker mono">PROGRAMS</span>
+                <h3>Activities Distribution</h3>
+              </div>
+            </div>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="activitiesChart"></canvas></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-kicker mono">TECHNICAL CELLS</span>
+                <h3>Members by Engineering Pole</h3>
+              </div>
+            </div>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="departmentsChart"></canvas></div>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="chart-kicker mono">COMMUNITY REACH</span>
+                <h3>Audience &amp; Growth by Platform</h3>
+              </div>
+              <span class="chart-badge mono" id="socialReachTotalChip">9,470</span>
+            </div>
+            <div class="social-bars" id="socialMetricsBars"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: STAFF OF ELECTRO MINDS CLUB (MOVED RIGHT AFTER STATS) -->
+    <section class="section" id="members">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Staff of Electro Minds Club</h2>
+            <p class="section-subtitle">
+              Official Executive Board structure and VIP Members roster of Electro Minds Club.
+            </p>
+          </div>
+        </div>
+
+        <div class="board-block" style="margin-top:0;">
+          <div class="board-head">
+            <h3>Executive Board</h3>
+          </div>
+          <div class="board-grid" id="boardMembersGrid"></div>
+        </div>
+
+        <div class="board-block" id="vipMembersBlock">
+          <div class="board-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem;">
+            <div>
+              <h3>VIP Members of Electro Minds Club</h3>
+            </div>
+            <span class="pill-count mono" id="vipRosterCount">+23 VIP Members</span>
+          </div>
+          <div class="vip-grid" id="vipMembersGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: OFFICIAL NETWORKS & CHANNELS -->
+    <section class="section section-alt" id="socials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Official Networks &amp; Channels</h2>
+            <p class="section-subtitle">
+              All official Electro Minds Club accounts and direct contact links in one place.
+            </p>
+          </div>
+          <span class="pill-count mono" id="socialsTotalReach">9.4K+ Community</span>
+        </div>
+
+        <div class="socials-grid" id="socialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 05: SCIENTIFIC TRIPS -->
+    <section class="section" id="scientific-trips">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Scientific Trips</h2>
+          </div>
+        </div>
+
+        <div class="cards-grid trips-grid" id="scientificTripsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 06: BOOTCAMPS -->
+    <section class="section section-alt" id="bootcamps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Bootcamps</h2>
+          </div>
+          <span class="pill-count mono" id="bootcampsCountBadge">4 Bootcamps</span>
+        </div>
+
+        <div class="cards-grid bootcamps-grid" id="bootcampsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 07: NATIONAL COMPETITIONS -->
+    <section class="section" id="competitions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Competitions</h2>
+          </div>
+          <span class="pill-count mono" id="competitionsCountBadge">11 National Competitions</span>
+        </div>
+
+        <div class="competitions-table-card">
+          <div class="competitions-table-head">
+            <span>#</span>
+            <span>Wilaya</span>
+            <span>Thematic</span>
+          </div>
+          <div class="competitions-table-body" id="competitionsRoster"></div>
+        </div>
+
+        <div class="cards-grid competitions-featured-grid" id="competitionsFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- 08: EVENTS (LAST SECTION — CLEAN ORGANIZED PHOTO MOSAIC) -->
+    <section class="section section-alt" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Events</h2>
+          </div>
+        </div>
+
+        <div class="events-mosaic" id="eventsGrid"></div>
+
+        <!-- CLUB LOCATION, OFFICIAL EMAIL & PHONE (AFTER EVENTS) -->
+        <div class="hq-strip" style="margin-top:2.5rem;">
+          <div class="hq-item">
+            <span class="hq-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <span class="hq-label mono">CLUB LOCATION</span>
+              <span class="hq-value" id="clubLocation"></span>
+            </div>
+          </div>
+          <div class="hq-item">
+            <span class="hq-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <div>
+              <span class="hq-label mono">OFFICIAL EMAIL</span>
+              <a class="hq-value" id="clubEmail" href="mailto:electro.minds@univ-bba.dz"></a>
+            </div>
+          </div>
+          <div class="hq-item">
+            <span class="hq-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <span class="hq-label mono">PHONE</span>
+              <a class="hq-value" id="clubPhone" href="tel:+213780462740"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-grid" style="grid-template-columns: 1.4fr 1fr;">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="/images/club-logo.png" alt="Electro Minds Logo" class="brand-logo" />
+            <div class="brand-text">
+              <span class="brand-name">Electro Minds Club</span>
+              <span class="brand-tag">UNIVERSITY MOHAMED EL BACHIR EL IBRAHIMI — BBA</span>
+            </div>
+          </div>
+          <p class="footer-copy">
+            Official portal of Electro Minds Club at University Mohamed El Bachir El Ibrahimi — Bordj Bou Arreridj.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="mono">SECTIONS</h4>
+          <a href="#who-we-are">Who We Are</a>
+          <a href="#statistics">Club Statistics</a>
+          <a href="#members">Staff &amp; VIP Members</a>
+          <a href="#socials">Official Networks</a>
+          <a href="#scientific-trips">Scientific Trips</a>
+          <a href="#bootcamps">Bootcamps</a>
+          <a href="#competitions">Competitions</a>
+          <a href="#events">Events</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span class="mono">2021-2026 Electro Minds Club — Bordj Bou Arreridj, Algeria</span>
+        <span class="mono">#we_learn_together</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       ENVIRONMENT 2: REGISTRATIONS (PRIVATE FORM — CSV VISIBLE TO ADMIN ONLY)
+       ====================================================================== -->
+  <section class="env-view dedicated-env" id="env-registrations" aria-label="Member Registrations">
+    <div class="container">
+      <div class="env-header-bar">
+        <button type="button" class="btn btn-secondary btn-sm" data-switch-env="welcome">&larr; Back to Welcome</button>
+      </div>
+
+      <div class="reg-solo-wrap">
+        <div class="section-head" style="margin-bottom:1.75rem;">
+          <div>
+            <h2 class="section-title">Member Registration</h2>
+            <p class="section-subtitle" id="regDynamicDesc">
+              Fill in your details below to join Electro Minds Club. Your registration is securely recorded and organized for the club administration.
+            </p>
+          </div>
+        </div>
+
+        <div id="regPortalLinksBox" class="portal-links-box hidden"></div>
+
+        <div class="reg-card">
+          <h3 class="reg-card-title">New Member Form</h3>
+          <form id="memberRegistrationForm" class="form-stack">
+            <div class="form-group">
+              <label for="regFullName">Full Name *</label>
+              <input type="text" id="regFullName" name="fullName" required placeholder="e.g. Mohamed Benali" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regStudyYear">Year of Study *</label>
+                <select id="regStudyYear" name="studyYear" required>
+                  <option value="">Select year...</option>
+                  <option value="1st Year (L1)">1st Year (L1)</option>
+                  <option value="2nd Year (L2)">2nd Year (L2)</option>
+                  <option value="3rd Year (L3)">3rd Year (L3)</option>
+                  <option value="Master 1 (M1)">Master 1 (M1)</option>
+                  <option value="Master 2 (M2)">Master 2 (M2)</option>
+                  <option value="1st Year Engineer">1st Year Engineer</option>
+                  <option value="2nd Year Engineer">2nd Year Engineer</option>
+                  <option value="3rd Year Engineer">3rd Year Engineer</option>
+                  <option value="4th Year Engineer">4th Year Engineer</option>
+                  <option value="5th Year Engineer">5th Year Engineer</option>
+                  <option value="PhD / Doctorate">PhD / Doctorate</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="regSpecialty">Specialty *</label>
+                <input type="text" id="regSpecialty" name="specialty" list="specialtySuggestions" required placeholder="e.g. Electronics, Embedded Systems..." />
+                <datalist id="specialtySuggestions">
+                  <option value="Electronics"></option>
+                  <option value="Embedded Systems"></option>
+                  <option value="Telecommunications"></option>
+                  <option value="Electrotechnics"></option>
+                  <option value="Automation"></option>
+                  <option value="Computer Science"></option>
+                  <option value="Artificial Intelligence"></option>
+                  <option value="Renewable Energy"></option>
+                  <option value="Mechanical Engineering"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Soft Skills (select all that apply)</label>
+              <div class="skill-chips" id="regSoftSkillChips">
+                <button type="button" class="skill-chip" data-skill="Teamwork">Teamwork</button>
+                <button type="button" class="skill-chip" data-skill="Communication">Communication</button>
+                <button type="button" class="skill-chip" data-skill="Leadership">Leadership</button>
+                <button type="button" class="skill-chip" data-skill="Public Speaking">Public Speaking</button>
+                <button type="button" class="skill-chip" data-skill="Problem Solving">Problem Solving</button>
+                <button type="button" class="skill-chip" data-skill="Project Management">Project Management</button>
+                <button type="button" class="skill-chip" data-skill="Event Organization">Event Organization</button>
+                <button type="button" class="skill-chip" data-skill="Design &amp; Media">Design &amp; Media</button>
+              </div>
+              <input type="text" id="regCustomSkills" placeholder="Other soft skills (comma separated, optional)" style="margin-top:0.55rem;" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regEmail">Email (optional)</label>
+                <input type="email" id="regEmail" name="email" placeholder="student@univ-bba.dz" />
+              </div>
+              <div class="form-group">
+                <label for="regPhone">Phone (optional)</label>
+                <input type="tel" id="regPhone" name="phone" placeholder="+213 ..." />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Submit Registration</button>
+          </form>
+
+          <div id="regSuccessBanner" class="reg-success-box hidden">
+            <strong>Registration Confirmed</strong>
+            <p>Thank you for registering with Electro Minds Club. Your details have been safely recorded for our HR &amp; Executive Board team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       ENVIRONMENT 3: RECRUITMENTS (SOFT SKILLS STAFF + VIP UPGRADE PROCEDURE)
+       ====================================================================== -->
+  <section class="env-view dedicated-env" id="env-recruitments" aria-label="Recruitments and VIP Upgrade Procedure">
+    <div class="container">
+      <div class="env-header-bar">
+        <button type="button" class="btn btn-secondary btn-sm" data-switch-env="welcome">&larr; Back to Welcome</button>
+      </div>
+
+      <div class="section-head" style="margin-bottom:2rem;">
+        <div>
+          <h2 class="section-title">Recruitments &amp; VIP Member Pathway</h2>
+          <p class="section-subtitle" id="recruitDynamicDesc">
+            Learn about our recruited Soft Skills Staff and the official procedure to upgrade from Active Member to VIP Member.
+          </p>
+        </div>
+      </div>
+
+      <div id="recruitPortalLinksBox" class="portal-links-box hidden"></div>
+
+      <!-- Card 1: Soft Skills Staff Already Recruited -->
+      <div class="recruit-banner-card">
+        <div class="recruit-status-pill mono">SOFT SKILLS STAFF — RECRUITED &amp; ACTIVE</div>
+        <h3>Dedicated Soft Skills Staff Already On Board</h3>
+        <p>
+          Electro Minds Club has already recruited a dedicated <strong>Soft Skills Staff</strong> to support all members alongside our technical poles. This team leads communication workshops, public speaking coaching, teamwork &amp; leadership mentoring, HR onboarding, event coordination, and club culture.
+        </p>
+        <div class="recruit-pillars">
+          <div class="recruit-pillar">
+            <strong>Communication &amp; Public Speaking</strong>
+            <span>Training students to pitch projects confidently in competitions and conferences.</span>
+          </div>
+          <div class="recruit-pillar">
+            <strong>Teamwork &amp; Leadership</strong>
+            <span>Guiding project teams during bootcamps, hackathons, and university events.</span>
+          </div>
+          <div class="recruit-pillar">
+            <strong>HR Onboarding &amp; Coaching</strong>
+            <span>Welcoming new members and tracking their growth toward VIP status.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: VIP Member Upgrade Procedure in Points -->
+      <div class="vip-procedure-card">
+        <div class="vip-procedure-head">
+          <span class="section-kicker mono">OFFICIAL UPGRADE PROCEDURE</span>
+          <h3>How an Active Member Upgrades to a VIP Member</h3>
+          <p>Every Active Member can earn official <strong>VIP Member</strong> status by completing the following clear steps:</p>
+        </div>
+
+        <ol class="vip-steps-list">
+          <li>
+            <span class="vip-step-num">01</span>
+            <div>
+              <strong>Register &amp; Maintain Active Attendance</strong>
+              <p>Join Electro Minds Club as an Active Member and attend club meetings, training sessions, and general assemblies regularly.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vip-step-num">02</span>
+            <div>
+              <strong>Participate in Bootcamps &amp; Build Projects</strong>
+              <p>Take part in club bootcamps, complete hands-on electronics/IoT/AI tracks, and contribute to real club prototypes or mentoring under <code>#we_learn_together</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vip-step-num">03</span>
+            <div>
+              <strong>Contribute to Club Events &amp; National Competitions</strong>
+              <p>Help organize campus events, workshops, and exhibitions, or represent Electro Minds Club during scientific trips and national competitions.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vip-step-num">04</span>
+            <div>
+              <strong>Demonstrate Soft Skills, Discipline &amp; Teamwork</strong>
+              <p>Show reliability, positive teamwork, leadership initiative, and respect for club values while collaborating with our Soft Skills Staff and technical poles.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vip-step-num">05</span>
+            <div>
+              <strong>HR &amp; Executive Board Evaluation</strong>
+              <p>At the end of the evaluation cycle, the HR Manager and Executive Board review active contributions and formally validate qualified members for VIP promotion.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vip-step-num">06</span>
+            <div>
+              <strong>Official VIP Member Status &amp; Privileges</strong>
+              <p>Upgraded members join the official VIP roster, gain mentorship responsibilities, receive priority access to national delegations &amp; bootcamps, and become eligible for Executive Board roles.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: ITEM DETAIL & MULTI-PHOTO VIEWER -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PHOTO LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-meta">
+        <div>
+          <span class="badge-tag mono" id="lightboxAlbum"></span>
+          <span class="mono lightbox-date" id="lightboxDate"></span>
+          <span class="mono lightbox-path" id="lightboxPath"></span>
+          <h4 id="lightboxTitle"></h4>
+          <p id="lightboxCaption"></p>
+          <span class="mono lightbox-credit" id="lightboxCredit"></span>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a id="lightboxIgLink" class="btn btn-ghost btn-sm hidden" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a id="lightboxDownload" class="btn btn-secondary btn-sm" download>Download</a>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- MODAL: ADMIN CONTENT MANAGER (FULL TABLE OF CONTENTS) -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="adminModal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-header">
+        <span class="section-kicker mono">ELECTRO MINDS // ADMIN CONTENT MANAGER</span>
+        <h3>Manage Club Table of Contents &amp; Registrations</h3>
+      </div>
+
+      <div id="adminAuthGate" class="admin-gate">
+        <p>Enter the administrator PIN to edit Who We Are, Stats, Members, Socials, Trips, Bootcamps, Competitions, Events, and download Registrations CSV.</p>
+        <p class="mono hint-pin">Default PIN: <strong>2022</strong></p>
+        <form id="adminPinForm" class="pin-row">
+          <input type="password" id="adminPinInput" placeholder="Admin PIN (2022)" required />
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </form>
+      </div>
+
+      <div id="adminWorkspace" class="hidden">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-admin-tab="club">Who We Are</button>
+          <button type="button" class="admin-tab" data-admin-tab="stats">Stats</button>
+          <button type="button" class="admin-tab" data-admin-tab="members">Members</button>
+          <button type="button" class="admin-tab" data-admin-tab="socials">Socials</button>
+          <button type="button" class="admin-tab" data-admin-tab="trips">Trips</button>
+          <button type="button" class="admin-tab" data-admin-tab="bootcamps">Bootcamps</button>
+          <button type="button" class="admin-tab" data-admin-tab="competitions">Competitions</button>
+          <button type="button" class="admin-tab" data-admin-tab="events">Events</button>
+          <button type="button" class="admin-tab" data-admin-tab="portalLinks">Links &amp; Descriptions</button>
+          <button type="button" class="admin-tab" data-admin-tab="registrations">Registrations CSV</button>
+        </div>
+
+        <!-- 1. WHO WE ARE -->
+        <div class="admin-panel active" id="adminPanelClub">
+          <form id="adminClubForm" class="form-stack">
+            <div class="form-row">
+              <div class="form-group"><label>Club Name</label><input type="text" name="name" id="adminClubName" required /></div>
+              <div class="form-group"><label>Motto</label><input type="text" name="motto" id="adminClubMotto" /></div>
+            </div>
+            <div class="form-group"><label>University</label><input type="text" name="university" id="adminClubUniversity" /></div>
+            <div class="form-group"><label>Club Location</label><input type="text" name="location" id="adminClubLocation" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Official Email</label><input type="email" name="email" id="adminClubEmail" /></div>
+              <div class="form-group"><label>Phone</label><input type="text" name="phone" id="adminClubPhone" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Who We Are Info</button>
+          </form>
+        </div>
+
+        <!-- 2. STATS -->
+        <div class="admin-panel" id="adminPanelStats">
+          <form id="adminStatsForm" class="form-stack">
+            <div class="stats-edit-grid" id="adminStatsInputs"></div>
+            <button type="submit" class="btn btn-primary">Update Club Statistics</button>
+          </form>
+        </div>
+
+        <!-- 3. MEMBERS (EXECUTIVE BOARD + VIP) -->
+        <div class="admin-panel" id="adminPanelMembers">
+          <h4 class="mono" style="margin-bottom:8px;">EXECUTIVE BOARD</h4>
+          <div id="adminBoardList" class="admin-list"></div>
+          <form id="adminBoardForm" class="form-stack" style="margin-top:0.85rem;">
+            <div class="form-row">
+              <div class="form-group"><label>Role *</label><input type="text" name="role" required placeholder="e.g. Media Manager" /></div>
+              <div class="form-group"><label>Full Name *</label><input type="text" name="name" required placeholder="Full Name" /></div>
+              <div class="form-group"><label>Department</label><input type="text" name="department" placeholder="Executive Board" /></div>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-sm">Add Board Member</button>
+          </form>
+
+          <hr class="divider" />
+          <h4 class="mono" style="margin-bottom:8px;">VIP MEMBERS</h4>
+          <div id="adminVipList" class="admin-list"></div>
+          <form id="adminVipForm" class="form-row" style="margin-top:0.85rem; align-items:flex-end;">
+            <div class="form-group"><label>VIP Member Full Name *</label><input type="text" name="name" required placeholder="Full Name" /></div>
+            <button type="submit" class="btn btn-primary btn-sm">Add VIP Member</button>
+          </form>
+        </div>
+
+        <!-- 4. SOCIALS -->
+        <div class="admin-panel" id="adminPanelSocials">
+          <div id="adminSocialsList" class="admin-list"></div>
+          <hr class="divider" />
+          <h4 class="mono" style="margin-bottom:10px;">ADD OFFICIAL NETWORK</h4>
+          <form id="adminSocialForm" class="form-stack">
+            <div class="form-row">
+              <div class="form-group"><label>Platform *</label><input type="text" name="platform" required placeholder="Telegram, GitHub..." /></div>
+              <div class="form-group"><label>Handle</label><input type="text" name="handle" placeholder="@electrominds" /></div>
+              <div class="form-group"><label>Followers</label><input type="text" name="followers" placeholder="500+" /></div>
+            </div>
+            <div class="form-group"><label>URL *</label><input type="url" name="url" required placeholder="https://..." /></div>
+            <button type="submit" class="btn btn-primary">Add Network</button>
+          </form>
+        </div>
+
+        <!-- 5. SCIENTIFIC TRIPS -->
+        <div class="admin-panel" id="adminPanelTrips">
+          <div id="adminTripsList" class="admin-list"></div>
+          <hr class="divider" />
+          <h4 class="mono" style="margin-bottom:10px;">ADD SCIENTIFIC TRIP</h4>
+          <form id="adminTripForm" class="form-stack">
+            <div class="form-row">
+              <div class="form-group"><label>Company / Institution *</label><input type="text" name="title" required placeholder="e.g. Sonatrach" /></div>
+              <div class="form-group"><label>Location *</label><input type="text" name="city" required placeholder="e.g. Skikda" /></div>
+              <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-05-01" /></div>
+            </div>
+            <div class="form-group"><label>Highlights (comma separated)</label><input type="text" name="highlights" placeholder="Point 1, Point 2, Point 3" /></div>
+            <button type="submit" class="btn btn-primary">Add Scientific Trip</button>
+          </form>
+        </div>
+
+        <!-- 6. BOOTCAMPS -->
+        <div class="admin-panel" id="adminPanelBootcamps">
+          <div id="adminBootcampsList" class="admin-list"></div>
+          <hr class="divider" />
+          <h4 class="mono" style="margin-bottom:10px;">ADD BOOTCAMP</h4>
+          <form id="adminBootcampForm" class="form-stack">
+            <div class="form-row">
+              <div class="form-group"><label>Bootcamp Title *</label><input type="text" name="title" required placeholder="Bootcamp 05 — ..." /></div>
+              <div class="form-group"><label>Location *</label><input type="text" name="location" required placeholder="University of BBA" /></div>
+              <div class="form-group"><label>Duration</label><input type="text" name="duration" value="3 Days" /></div>
+            </div>
+            <div class="form-group"><label>Highlights (comma separated)</label><input type="text" name="highlights" placeholder="Point 1, Point 2, Point 3" /></div>
+            <input type="hidden" name="date" value="2026-12-01" />
+            <button type="submit" class="btn btn-primary">Add Bootcamp</button>
+          </form>
+        </div>
+
+        <!-- 7. COMPETITIONS -->
+        <div class="admin-panel" id="adminPanelCompetitions">
+          <div id="adminCompetitionsList" class="admin-list"></div>
+          <hr class="divider" />
+          <h4 class="mono" style="margin-bottom:10px;">ADD NATIONAL COMPETITION</h4>
+          <form id="adminCompetitionForm" class="form-stack">
+            <div class="form-row">
+              <div class="form-group"><label>Number</label><input type="text" name="number" placeholder="12" /></div>
+              <div class="form-group"><label>Wilaya *</label><input type="text" name="wilaya" required placeholder="e.g. Oran" /></div>
+              <div class="form-group"><label>Thematic *</label><input type="text" name="thematic" required placeholder="e.g. Robotics Challenge" /></div>
+            </div>
+            <div class="form-group"><label>Short Description</label><input type="text" name="summary" placeholder="Optional details" /></div>
+            <button type="submit" class="btn btn-primary">Add Competition</button>
+          </form>
+        </div>
+
+        <!-- 8. EVENTS -->
+        <div class="admin-panel" id="adminPanelEvents">
+          <div id="adminEventsList" class="admin-list"></div>
+          <hr class="divider" />
+          <h4 class="mono" style="margin-bottom:10px;">UPLOAD NEW EVENT PHOTOS</h4>
+          <form id="adminEventUploadForm" class="form-stack">
+            <div class="form-row">
+              <div class="form-group"><label>Event Group Name *</label><input type="text" name="title" required placeholder="e.g. Spring Showcase 2026" /></div>
+              <div class="form-group"><label>Photos (select 1 or more) *</label><input type="file" name="photos" accept="image/*" multiple required /></div>
+            </div>
+            <input type="hidden" name="album" value="events" />
+            <input type="hidden" name="createPost" value="true" />
+            <button type="submit" class="btn btn-primary">Upload to Events Gallery</button>
+          </form>
+        </div>
+
+        <!-- 8B. ADMIN-ONLY LINKS & DESCRIPTIONS FOR REGISTRATIONS & RECRUITMENTS -->
+        <div class="admin-panel" id="adminPanelPortalLinks">
+          <h4 class="mono" style="margin-bottom:10px;">EDIT SECTION DESCRIPTIONS</h4>
+          <form id="adminPortalDescForm" class="form-stack">
+            <div class="form-group">
+              <label for="adminRegDescInput">Registrations Section Description</label>
+              <textarea id="adminRegDescInput" name="registrationsDescription" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="adminRecruitDescInput">Recruitments Section Description</label>
+              <textarea id="adminRecruitDescInput" name="recruitmentsDescription" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Descriptions</button>
+          </form>
+
+          <hr class="divider" />
+          <h4 class="mono" style="margin-bottom:10px;">ADD LINK TO REGISTRATIONS OR RECRUITMENTS</h4>
+          <form id="adminPortalLinkForm" class="form-stack">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Target Section *</label>
+                <select name="section" required>
+                  <option value="registrations">Registrations</option>
+                  <option value="recruitments">Recruitments</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Link Title *</label><input type="text" name="title" required placeholder="e.g. Official Registration Form / Interview Schedule" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>URL *</label><input type="url" name="url" required placeholder="https://..." /></div>
+              <div class="form-group"><label>Short Description</label><input type="text" name="description" placeholder="Optional note for students" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Add Link</button>
+          </form>
+
+          <hr class="divider" />
+          <div class="form-row" style="align-items:start;">
+            <div>
+              <h4 class="mono" style="margin-bottom:8px;">REGISTRATIONS LINKS</h4>
+              <div id="adminRegLinksList" class="admin-list"></div>
+            </div>
+            <div>
+              <h4 class="mono" style="margin-bottom:8px;">RECRUITMENTS LINKS</h4>
+              <div id="adminRecruitLinksList" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. REGISTRATIONS CSV (ADMIN ONLY) -->
+        <div class="admin-panel" id="adminPanelRegistrations">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
+            <div>
+              <h4 style="font-family:var(--font-serif); font-size:1.2rem; margin:0;">Organized Club Sheet</h4>
+              <span class="mono" style="font-size:0.74rem; color:var(--cyan);" id="adminRegSummary">0 registered members — Auto-sorted by Year of Study &rarr; Specialty &rarr; Full Name</span>
+            </div>
+            <a id="adminCsvDownloadBtn" href="#" class="btn btn-primary btn-sm" download="electro-minds-registrations.csv">Download Organized CSV Sheet</a>
+          </div>
+          <div class="reg-summary-pills" id="adminRegSummaryPills"></div>
+          <div class="reg-sheet-wrap">
+            <table class="reg-sheet-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Full Name</th>
+                  <th>Year of Study</th>
+                  <th>Specialty</th>
+                  <th>Soft Skills</th>
+                  <th>Contact</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="adminRegistrationsBody">
+                <tr><td colspan="7" style="text-align:center; padding:1.2rem; color:var(--text-muted);">No registrations yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

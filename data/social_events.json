@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "lastSyncedAt": "2026-12-26T22:32:45.908723+00:00",
+    "lastSyncMode": "graph_api",
+    "lastSyncStatus": "error",
+    "totalPosts": 0,
+    "instagramAccount": "https://www.instagram.com/electro_minds_club/",
+    "facebookPage": "https://www.facebook.com/share/1C7txz6Txc/"
+  },
+  "categoryOverrides": {},
+  "syncLogs": [
+    {
+      "id": "sync-1798324365",
+      "timestamp": "2026-12-26T22:32:45.908723+00:00",
+      "mode": "graph_api",
+      "enginesUsed": [],
+      "status": "error",
+      "fetched": 0,
+      "added": 0,
+      "updated": 0,
+      "merged": 0,
+      "skipped": 0,
+      "errors": [
+        "Meta Graph API tokens are not configured in .env (set IG_USER_ID + IG_ACCESS_TOKEN and/or FB_PAGE_ID + FB_ACCESS_TOKEN)."
+      ]
+    },
+    {
+      "id": "sync-1798324363",
+      "timestamp": "2026-12-26T22:32:43.565734+00:00",
+      "mode": "graph_api",
+      "enginesUsed": [],
+      "status": "error",
+      "fetched": 0,
+      "added": 0,
+      "updated": 0,
+      "merged": 0,
+      "skipped": 0,
+      "errors": [
+        "Meta Graph API tokens are not configured in .env (set IG_USER_ID + IG_ACCESS_TOKEN and/or FB_PAGE_ID + FB_ACCESS_TOKEN)."
+      ]
+    },
+    {
+      "id": "sync-1798324357",
+      "timestamp": "2026-12-26T22:32:37.826408+00:00",
+      "mode": "instaloader",
+      "enginesUsed": [
+        "instaloader"
+      ],
+      "status": "error",
+      "fetched": 0,
+      "added": 0,
+      "updated": 0,
+      "merged": 0,
+      "skipped": 0,
+      "errors": [
+        "instaloader CLI is not installed. Run: pip install -r scripts/requirements.txt"
+      ]
+    },
+    {
+      "id": "sync-1798322300",
+      "timestamp": "2026-12-26T21:58:20.638266+00:00",
+      "mode": "auto",
+      "enginesUsed": [
+        "meta_export"
+      ],
+      "status": "success",
+      "fetched": 0,
+      "added": 0,
+      "updated": 0,
+      "merged": 0,
+      "skipped": 0,
+      "errors": []
+    }
+  ],
+  "posts": []
+}

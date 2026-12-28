@@ -1,0 +1,11 @@
+node_modules/
+.env
+.github/
+data/registrations.json
+data/electro-minds-registrations.csv
+data/social-export/*
+!data/social-export/.gitkeep
+public/uploads/social/tmp/
+__pycache__/
+*.pyc
+*.log

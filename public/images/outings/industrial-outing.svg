@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="obg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06101E"/><stop offset="100%" stop-color="#0B223D"/></linearGradient>
+    <pattern id="ogrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#obg)"/><rect width="1200" height="675" fill="url(#ogrid)"/>
+  <g transform="translate(120, 220)" fill="none" stroke="#38BDF8" stroke-width="2.5">
+    <path d="M 0 310 L 0 140 L 140 90 L 140 160 L 280 90 L 280 160 L 420 90 L 420 310 Z" fill="#0B1E36" stroke="#38BDF8"/>
+    <rect x="460" y="120" width="210" height="190" rx="10" fill="#0D2542" stroke="#22D3EE"/>
+    <line x1="485" y1="165" x2="645" y2="165" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <line x1="485" y1="205" x2="645" y2="205" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <line x1="485" y1="245" x2="645" y2="245" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <!-- Route Path -->
+    <path d="M 730 280 C 780 180, 880 250, 940 130" stroke="#22D3EE" stroke-width="3.5" stroke-dasharray="10 8"/>
+    <circle cx="730" cy="280" r="10" fill="#06101E" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="940" cy="130" r="12" fill="#22D3EE" stroke="#F0F9FF" stroke-width="3"/>
+  </g>
+  <text x="120" y="106" font-family="monospace" font-size="15" fill="#22D3EE" letter-spacing="4">SCIENTIFIC &amp; INDUSTRIAL TRIPS // BBA</text>
+  <text x="120" y="156" font-family="system-ui, sans-serif" font-size="42" fill="#F8FAFC" font-weight="800">CLUB OUTINGS &amp; FIELD VISITS</text>
+  <text x="120" y="196" font-family="monospace" font-size="15" fill="#94A3B8">CONNECTING CAMPUS THEORY WITH ALGERIA'S ELECTRONICS INDUSTRY</text>
+</svg>
