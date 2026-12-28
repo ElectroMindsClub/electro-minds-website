@@ -5,6 +5,7 @@
 
 const state = {
   env: 'welcome',
+  envHistory: [],
   data: null,
   registrations: null,
   adminPin: null,
@@ -79,9 +80,12 @@ const ABOUT_ANCHORS = new Set([
   '#events'
 ]);
 
-function switchEnvironment(envName, anchorSelector = null) {
+function switchEnvironment(envName, anchorSelector = null, pushHistory = true) {
   const valid = ['welcome', 'about', 'registrations', 'recruitments'];
   const next = valid.includes(envName) ? envName : 'welcome';
+  if (pushHistory && state.env && state.env !== next) {
+    state.envHistory.push(state.env);
+  }
   state.env = next;
   document.body.setAttribute('data-env', next);
 
@@ -118,13 +122,19 @@ function switchEnvironment(envName, anchorSelector = null) {
   }
 }
 
+function goBackEnvironment() {
+  const prev = state.envHistory.pop() || 'welcome';
+  history.replaceState(null, '', prev === 'welcome' ? '#welcome' : `#${prev}`);
+  switchEnvironment(prev, null, false);
+}
+
 function handleInitialRoute() {
   const h = window.location.hash;
-  if (h === '#registrations') return switchEnvironment('registrations');
-  if (h === '#recruitments') return switchEnvironment('recruitments');
-  if (h === '#about') return switchEnvironment('about');
-  if (ABOUT_ANCHORS.has(h)) return switchEnvironment('about', h);
-  switchEnvironment('welcome');
+  if (h === '#registrations') return switchEnvironment('registrations', null, false);
+  if (h === '#recruitments') return switchEnvironment('recruitments', null, false);
+  if (h === '#about') return switchEnvironment('about', null, false);
+  if (ABOUT_ANCHORS.has(h)) return switchEnvironment('about', h, false);
+  switchEnvironment('welcome', null, false);
 }
 
 // ==========================================================================
@@ -868,9 +878,6 @@ function renderLightboxCurrent() {
   document.getElementById('lightboxTitle').textContent = p.title || '';
   document.getElementById('lightboxCaption').textContent = p.caption || '';
   document.getElementById('lightboxCredit').textContent = `Source: ${p.credit || 'Electro Minds Club'}`;
-  document.getElementById('lightboxDownload').href = p.url;
-  const igBtn = document.getElementById('lightboxIgLink');
-  if (igBtn) igBtn.classList.add('hidden');
 }
 
 function stepLightbox(delta) {
@@ -1141,9 +1148,6 @@ function renderAdminPanels() {
   const regSum = document.getElementById('adminRegSummary');
   if (regSum) regSum.textContent = `${regs.length} Registered — Auto-sorted by Year of Study -> Specialty -> Full Name`;
 
-  const csvBtn = document.getElementById('adminCsvDownloadBtn');
-  if (csvBtn) csvBtn.href = `/api/registrations/export.csv?pin=${encodeURIComponent(state.adminPin || '')}`;
-
   const pills = document.getElementById('adminRegSummaryPills');
   if (pills) {
     pills.innerHTML = Object.entries(byYear)
@@ -1239,13 +1243,19 @@ document.addEventListener('DOMContentLoaded', () => {
   handleInitialRoute();
   loadOverview();
 
-  // Environment switchers
+  // Environment switchers & Back arrow
   document.querySelectorAll('[data-switch-env]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.switchEnv;
-      history.replaceState(null, '', target === 'welcome' ? '#welcome' : `#${target}`);
+      history.pushState({ env: target }, '', target === 'welcome' ? '#welcome' : `#${target}`);
       switchEnvironment(target);
     });
+  });
+
+  document.getElementById('navBackBtn')?.addEventListener('click', goBackEnvironment);
+
+  window.addEventListener('popstate', () => {
+    handleInitialRoute();
   });
 
   // Theme toggles (welcome + navbar)
@@ -1339,22 +1349,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Admin PIN unlock
+  // Admin password unlock
   document.getElementById('adminPinForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const pin = document.getElementById('adminPinInput').value.trim();
+    const inputEl = document.getElementById('adminPinInput');
+    const password = inputEl.value.trim();
     const res = await fetch('/api/admin/verify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pin })
+      body: JSON.stringify({ password })
     });
-    if (!res.ok) return showToast('Incorrect PIN (default: 2022).');
-    state.adminPin = pin;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return showToast(data.error || 'Incorrect administrator password.');
+    state.adminPin = password;
+    inputEl.value = '';
     document.getElementById('adminAuthGate').classList.add('hidden');
     document.getElementById('adminWorkspace').classList.remove('hidden');
     await loadRegistrations();
     renderAdminPanels();
     showToast('Admin Content Manager unlocked.');
+  });
+
+  // Admin Lock / Sign Out
+  document.getElementById('adminLockBtn')?.addEventListener('click', () => {
+    state.adminPin = null;
+    state.registrations = null;
+    document.getElementById('adminWorkspace').classList.add('hidden');
+    document.getElementById('adminAuthGate').classList.remove('hidden');
+    showToast('Admin panel locked.');
+  });
+
+  // Admin CSV Download via Authenticated Header (never puts password in URL)
+  document.getElementById('adminCsvDownloadBtn')?.addEventListener('click', async () => {
+    if (!state.adminPin) return showToast('Please unlock Admin first.');
+    try {
+      const res = await fetch('/api/registrations/export.csv', { headers: adminHeaders(false) });
+      if (!res.ok) throw new Error('Authorization failed.');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'electro-minds-registrations.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Organized CSV sheet downloaded.');
+    } catch (err) {
+      showToast(err.message);
+    }
   });
 
   // Admin Tabs
@@ -1465,11 +1508,15 @@ document.addEventListener('DOMContentLoaded', () => {
     await loadOverview();
   });
 
-  // Admin Form 8: Upload Event Photos
+  // Admin Form 8: Upload Event Photos (Admin Authenticated)
   document.getElementById('adminEventUploadForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
-    const res = await fetch('/api/photos/upload', { method: 'POST', body: formData });
+    const res = await fetch('/api/photos/upload', {
+      method: 'POST',
+      headers: adminHeaders(false),
+      body: formData
+    });
     if (!res.ok) return showToast('Error uploading event photos.');
     showToast('Event photos uploaded.');
     e.target.reset();

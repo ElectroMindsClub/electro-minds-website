@@ -301,8 +301,8 @@ router.get('/photos', (req, res) => {
   res.json(photos);
 });
 
-// Upload 1 or multiple photos directly into the right category folder on disk
-router.post('/photos/upload', upload.array('photos', 20), (req, res) => {
+// Upload 1 or multiple photos directly into the right category folder on disk (Admin only)
+router.post('/photos/upload', requireAdminPin, upload.array('photos', 20), (req, res) => {
   const db = readDB();
   const files = req.files || [];
   if (!files.length) return res.status(400).json({ error: 'No image files uploaded.' });

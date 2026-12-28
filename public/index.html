@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=4" />
+  <link rel="stylesheet" href="/css/styles.css?v=5" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -116,12 +116,17 @@
        ====================================================================== -->
   <header class="navbar hidden" id="navbar">
     <div class="container nav-inner">
-      <button type="button" class="brand brand-btn" data-switch-env="welcome" title="Back to Welcome">
-        <img src="/images/club-logo.png" alt="Electro Minds Club Logo" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">Electro Minds</span>
-        </div>
-      </button>
+      <div class="nav-left-group">
+        <button type="button" class="icon-btn nav-back-btn" id="navBackBtn" title="Back to previous page" aria-label="Back to previous page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" class="brand brand-btn" data-switch-env="welcome" title="Back to Welcome">
+          <img src="/images/club-logo.png" alt="Electro Minds Club Logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">Electro Minds</span>
+          </div>
+        </button>
+      </div>
 
       <!-- Section links (shown ONLY inside About Our Club environment) -->
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
@@ -726,10 +731,6 @@
           <p id="lightboxCaption"></p>
           <span class="mono lightbox-credit" id="lightboxCredit"></span>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <a id="lightboxIgLink" class="btn btn-ghost btn-sm hidden" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a id="lightboxDownload" class="btn btn-secondary btn-sm" download>Download</a>
-        </div>
       </div>
     </div>
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">
@@ -749,15 +750,17 @@
       </div>
 
       <div id="adminAuthGate" class="admin-gate">
-        <p>Enter the administrator PIN to edit Who We Are, Stats, Members, Socials, Trips, Bootcamps, Competitions, Events, and download Registrations CSV.</p>
-        <p class="mono hint-pin">Default PIN: <strong>2022</strong></p>
+        <p>Restricted area for Electro Minds Club administrators. Enter the administrator password to manage club content, links, and registrations.</p>
         <form id="adminPinForm" class="pin-row">
-          <input type="password" id="adminPinInput" placeholder="Admin PIN (2022)" required />
+          <input type="password" id="adminPinInput" placeholder="Administrator Password" autocomplete="current-password" required />
           <button type="submit" class="btn btn-primary">Unlock</button>
         </form>
       </div>
 
       <div id="adminWorkspace" class="hidden">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:0.65rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="adminLockBtn">Lock Admin Panel</button>
+        </div>
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-admin-tab="club">Who We Are</button>
           <button type="button" class="admin-tab" data-admin-tab="stats">Stats</button>
@@ -954,7 +957,7 @@
               <h4 style="font-family:var(--font-serif); font-size:1.2rem; margin:0;">Organized Club Sheet</h4>
               <span class="mono" style="font-size:0.74rem; color:var(--cyan);" id="adminRegSummary">0 registered members — Auto-sorted by Year of Study &rarr; Specialty &rarr; Full Name</span>
             </div>
-            <a id="adminCsvDownloadBtn" href="#" class="btn btn-primary btn-sm" download="electro-minds-registrations.csv">Download Organized CSV Sheet</a>
+            <button type="button" id="adminCsvDownloadBtn" class="btn btn-primary btn-sm">Download Organized CSV Sheet</button>
           </div>
           <div class="reg-summary-pills" id="adminRegSummaryPills"></div>
           <div class="reg-sheet-wrap">
@@ -982,6 +985,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/js/app.js?v=3"></script>
+  <script src="/js/app.js?v=5"></script>
 </body>
 </html>

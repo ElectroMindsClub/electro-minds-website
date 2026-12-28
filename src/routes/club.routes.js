@@ -1,6 +1,6 @@
 const express = require('express');
 const { readDB, writeDB, computeLiveStats } = require('../db/store');
-const { requireAdminPin } = require('../middleware/auth');
+const { requireAdminPin, verifyAdminPassword, isRateLimited, recordFailure, clearFailures } = require('../middleware/auth');
 const { readSocialStore } = require('../services/socialSync.service');
 
 const router = express.Router();
@@ -71,12 +71,17 @@ router.get('/overview', (_req, res) => {
 });
 
 router.post('/admin/verify', (req, res) => {
-  const db = readDB();
-  const { pin } = req.body || {};
-  if (String(pin) === String(db.club.adminPin || '2022')) {
+  if (isRateLimited(req)) {
+    return res.status(429).json({ authorized: false, error: 'Too many failed attempts. Try again later.' });
+  }
+  const { pin, password } = req.body || {};
+  const candidate = String(password || pin || '');
+  if (verifyAdminPassword(candidate)) {
+    clearFailures(req);
     return res.json({ authorized: true });
   }
-  return res.status(401).json({ authorized: false, error: 'Incorrect PIN.' });
+  recordFailure(req);
+  return res.status(401).json({ authorized: false, error: 'Incorrect administrator password.' });
 });
 
 router.get('/club', (_req, res) => {

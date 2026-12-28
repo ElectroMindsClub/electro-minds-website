@@ -36,7 +36,5 @@ app.get('*', (_req, res) => {
 app.listen(PORT, () => {
   console.log(`Electro Minds Club Server running on http://localhost:${PORT}`);
   console.log(`API Health   : http://localhost:${PORT}/api/health`);
-  console.log(`Social Sync  : http://localhost:${PORT}/api/social/posts`);
-  console.log(`Admin PIN    : 2022 (data/club-data.json)`);
   startSocialSyncScheduler();
 });

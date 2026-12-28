@@ -1,6 +1,5 @@
 const express = require('express');
 const fs = require('fs');
-const { readDB } = require('../db/store');
 const { requireAdminPin } = require('../middleware/auth');
 const {
   REG_CSV_PATH,
@@ -11,16 +10,6 @@ const {
 } = require('../services/registrations.service');
 
 const router = express.Router();
-
-function requireAdminHeaderOrQuery(req, res, next) {
-  const db = readDB();
-  const expected = String(db.club.adminPin || '2022');
-  const provided = String(req.headers['x-admin-pin'] || req.query.pin || '');
-  if (provided !== expected) {
-    return res.status(401).json({ error: 'Admin authorization required.' });
-  }
-  return next();
-}
 
 // Admin-only: Get organized registration list + summary by year & specialty
 router.get('/', requireAdminPin, (_req, res) => {
@@ -55,8 +44,8 @@ router.post('/', (req, res) => {
   });
 });
 
-// Admin-only: Download the automatically organized CSV sheet (Excel & Google Sheets ready)
-router.get('/export.csv', requireAdminHeaderOrQuery, (_req, res) => {
+// Admin-only: Download the automatically organized CSV sheet (header auth only — no password in URLs)
+router.get('/export.csv', requireAdminPin, (_req, res) => {
   const items = readRegistrations();
   if (!fs.existsSync(REG_CSV_PATH)) writeOrganizedCsv(items);
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
