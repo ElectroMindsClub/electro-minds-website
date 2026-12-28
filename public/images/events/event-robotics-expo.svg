@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06101E"/>
+      <stop offset="55%" stop-color="#0B1F3A"/>
+      <stop offset="100%" stop-color="#081529"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#0D4E96" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06101E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg1)"/>
+  <rect width="1200" height="675" fill="url(#grid1)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <!-- Track Arena Perspective -->
+  <ellipse cx="600" cy="495" rx="440" ry="110" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="10 8"/>
+  <path d="M 190 500 C 260 390, 440 420, 560 470 C 700 530, 880 410, 1010 495" fill="none" stroke="url(#cyanLine)" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 190 500 C 260 390, 440 420, 560 470 C 700 530, 880 410, 1010 495" fill="none" stroke="#E0F2FE" stroke-width="2" stroke-dasharray="12 10" opacity="0.8"/>
+  <!-- Autonomous Line Follower Robot Silhouette -->
+  <g transform="translate(510, 355)">
+    <rect x="0" y="30" width="180" height="90" rx="18" fill="#0F2948" stroke="#38BDF8" stroke-width="2.5"/>
+    <rect x="-18" y="45" width="22" height="58" rx="6" fill="#1E3A5F" stroke="#22D3EE" stroke-width="2"/>
+    <rect x="176" y="45" width="22" height="58" rx="6" fill="#1E3A5F" stroke="#22D3EE" stroke-width="2"/>
+    <rect x="28" y="48" width="124" height="52" rx="10" fill="#081629" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <circle cx="62" cy="74" r="14" fill="none" stroke="#22D3EE" stroke-width="2.5"/>
+    <circle cx="62" cy="74" r="5" fill="#22D3EE"/>
+    <circle cx="118" cy="74" r="14" fill="none" stroke="#22D3EE" stroke-width="2.5"/>
+    <circle cx="118" cy="74" r="5" fill="#22D3EE"/>
+    <!-- Sensor Array Bar -->
+    <rect x="42" y="10" width="96" height="16" rx="5" fill="#102B4C" stroke="#38BDF8" stroke-width="1.5"/>
+    <circle cx="56" cy="18" r="3.5" fill="#F59E0B"/>
+    <circle cx="73" cy="18" r="3.5" fill="#22D3EE"/>
+    <circle cx="90" cy="18" r="3.5" fill="#22D3EE"/>
+    <circle cx="107" cy="18" r="3.5" fill="#22D3EE"/>
+    <circle cx="124" cy="18" r="3.5" fill="#F59E0B"/>
+    <!-- Ultrasonic waves -->
+    <path d="M 65 -6 Q 90 -24 115 -6" fill="none" stroke="#22D3EE" stroke-width="2" opacity="0.7"/>
+    <path d="M 52 -20 Q 90 -44 128 -20" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.45"/>
+  </g>
+  <!-- Telemetry HUD Panels -->
+  <g font-family="monospace" fill="#93C5FD">
+    <rect x="70" y="70" width="265" height="115" rx="14" fill="#09172A" fill-opacity="0.85" stroke="#38BDF8" stroke-opacity="0.3"/>
+    <text x="92" y="104" font-size="13" fill="#22D3EE" letter-spacing="2">EXPO TELEMETRY</text>
+    <text x="92" y="135" font-size="24" fill="#F0F9FF" font-weight="bold">25+ ROBOTS</text>
+    <text x="92" y="162" font-size="13" fill="#94A3B8">UNIV-BBA NATIONAL ARENA</text>
+
+    <rect x="865" y="70" width="265" height="115" rx="14" fill="#09172A" fill-opacity="0.85" stroke="#38BDF8" stroke-opacity="0.3"/>
+    <text x="887" y="104" font-size="13" fill="#F59E0B" letter-spacing="2">PID CONTROLLER</text>
+    <text x="887" y="135" font-size="24" fill="#F0F9FF" font-weight="bold">99.4% LOCK</text>
+    <text x="887" y="162" font-size="13" fill="#94A3B8">ELECTRO MINDS CLUB // DZ</text>
+  </g>
+  <!-- Bottom Header Band -->
+  <text x="600" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#22D3EE" letter-spacing="6" font-weight="600">ELECTRO MINDS CLUB • UNIV-BBA</text>
+  <text x="600" y="302" text-anchor="middle" font-family="system-ui, sans-serif" font-size="42" fill="#F8FAFC" font-weight="800">NATIONAL ROBOTICS &amp; EMBEDDED EXPO</text>
+</svg>
