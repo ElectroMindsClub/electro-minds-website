@@ -3263,15 +3263,20 @@ a {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  text-align: left;
+  align-items: stretch;
+  text-align: center;
 }
 
 .welcome-choice-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  height: 100%;
   gap: 0.9rem;
-  padding: 1.6rem 1.5rem;
+  padding: 1.75rem 1.5rem;
   border-radius: var(--radius-xl);
   background: var(--surface-glass);
   backdrop-filter: blur(18px);
