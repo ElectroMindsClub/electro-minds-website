@@ -692,9 +692,9 @@
         "en": "First edition of Electro Minds Club hands-on electronics and Arduino engineering bootcamp at University of BBA.",
         "ar": "First edition of Electro Minds Club hands-on electronics and Arduino engineering bootcamp at University of BBA."
       },
-      "cover": "/images/bootcamps/bootcamp-01/bc01-01.jpg",
+      "cover": "/images/bootcamps/bootcamp-01/bc01-cover.jpg",
       "photos": [
-        "/images/bootcamps/bootcamp-01/bc01-01.jpg"
+        "/images/bootcamps/bootcamp-01/bc01-cover.jpg"
       ],
       "highlights": [
         "Hands-on electronics, sensors & Arduino foundations",
@@ -719,8 +719,9 @@
         "en": "3-day intensive Arduino and robotics bootcamp organized by Electro Minds Club in partnership with Erinov.",
         "ar": "معسكر تدريبي مكثف لمدة 3 أيام حول أردوينو والروبوتيك بالشراكة مع مؤسسة Erinov."
       },
-      "cover": "/images/bootcamps/bootcamp-02/bc02-01.jpg",
+      "cover": "/images/bootcamps/bootcamp-02/bc02-10.jpg",
       "photos": [
+        "/images/bootcamps/bootcamp-02/bc02-10.jpg",
         "/images/bootcamps/bootcamp-02/bc02-01.jpg",
         "/images/bootcamps/bootcamp-02/bc02-02.jpg",
         "/images/bootcamps/bootcamp-02/bc02-03.jpg",
@@ -730,7 +731,6 @@
         "/images/bootcamps/bootcamp-02/bc02-07.jpg",
         "/images/bootcamps/bootcamp-02/bc02-08.jpg",
         "/images/bootcamps/bootcamp-02/bc02-09.jpg",
-        "/images/bootcamps/bootcamp-02/bc02-10.jpg",
         "/images/bootcamps/bootcamp-02/bc02-11.jpg",
         "/images/bootcamps/bootcamp-02/bc02-12.jpg",
         "/images/bootcamps/bootcamp-02/bc02-13.jpg",

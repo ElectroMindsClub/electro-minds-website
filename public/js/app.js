@@ -699,7 +699,7 @@ function renderCompetitions() {
 }
 
 // ==========================================================================
-// 08: EVENTS (LAST SECTION — CLEAN ORGANIZED TITLE-FREE PHOTO MOSAIC)
+// 08: EVENTS (ONE UNIFIED INTERACTIVE GALLERY + FILMSTRIP + FULLSCREEN LIGHTBOX)
 // ==========================================================================
 function renderEvents() {
   const groups = state.data.events || [];
@@ -725,19 +725,49 @@ function renderEvents() {
     return;
   }
 
-  grid.innerHTML = allPhotos
-    .map(
-      (p, idx) => `
-      <figure class="event-photo-tile" data-ev-zoom="${idx}">
-        <img src="${esc(p.url)}" alt="Electro Minds Club Event" loading="lazy" />
-      </figure>
-    `
-    )
-    .join('');
+  let activeIdx = 0;
 
-  grid.querySelectorAll('[data-ev-zoom]').forEach((tile) => {
-    tile.addEventListener('click', () => openLightboxFromList(allPhotos, Number(tile.dataset.evZoom)));
-  });
+  grid.innerHTML = `
+    <div class="ev-gallery-shell">
+      <div class="ev-stage">
+        <img id="evMainImg" src="${esc(allPhotos[0].url)}" alt="Electro Minds Club Event" />
+        <button type="button" class="ev-stage-btn ev-prev" id="evPrevBtn" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="ev-stage-btn ev-next" id="evNextBtn" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="ev-filmstrip" id="evFilmstrip">
+        ${allPhotos
+          .map(
+            (p, idx) => `
+          <button type="button" class="ev-thumb ${idx === 0 ? 'active' : ''}" data-ev-thumb="${idx}" aria-label="Event photo ${idx + 1}">
+            <img src="${esc(p.url)}" alt="Electro Minds Club Event" loading="lazy" />
+          </button>`
+          )
+          .join('')}
+      </div>
+    </div>
+  `;
+
+  const mainImg = document.getElementById('evMainImg');
+  const thumbs = grid.querySelectorAll('[data-ev-thumb]');
+
+  const setSlide = (nextIdx) => {
+    activeIdx = (nextIdx + allPhotos.length) % allPhotos.length;
+    mainImg.src = allPhotos[activeIdx].url;
+    thumbs.forEach((t, i) => {
+      const isAct = i === activeIdx;
+      t.classList.toggle('active', isAct);
+      if (isAct) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+  };
+
+  document.getElementById('evPrevBtn')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(activeIdx - 1); });
+  document.getElementById('evNextBtn')?.addEventListener('click', (e) => { e.stopPropagation(); setSlide(activeIdx + 1); });
+  mainImg?.addEventListener('click', () => openLightboxFromList(allPhotos, activeIdx));
+  thumbs.forEach((t) => t.addEventListener('click', () => setSlide(Number(t.dataset.evThumb))));
 }
 
 // ==========================================================================
