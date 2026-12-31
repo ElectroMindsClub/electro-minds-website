@@ -11,3 +11,7 @@ services:
         value: production
       - key: AUTO_SYNC_ENABLED
         value: "false"
+      - key: SYNC_GIST_ID
+        value: c6d39526c123fdc5df9741dcf6c41bbe
+      - key: SYNC_GIST_TOKEN
+        sync: false

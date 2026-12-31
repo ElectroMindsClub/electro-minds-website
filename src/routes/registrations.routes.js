@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const { requireAdminPin } = require('../middleware/auth');
+const { pullFromCloud } = require('../services/cloudStore.service');
 const {
   REG_CSV_PATH,
   readRegistrations,
@@ -12,7 +13,8 @@ const {
 const router = express.Router();
 
 // Admin-only: Get organized registration list + summary by year & specialty
-router.get('/', requireAdminPin, (_req, res) => {
+router.get('/', requireAdminPin, async (_req, res) => {
+  await pullFromCloud(false, writeOrganizedCsv);
   const items = readRegistrations();
   const byYear = {};
   const bySpecialty = {};
@@ -45,7 +47,8 @@ router.post('/', (req, res) => {
 });
 
 // Admin-only: Download the automatically organized CSV sheet (header auth only — no password in URLs)
-router.get('/export.csv', requireAdminPin, (_req, res) => {
+router.get('/export.csv', requireAdminPin, async (_req, res) => {
+  await pullFromCloud(false, writeOrganizedCsv);
   const items = readRegistrations();
   if (!fs.existsSync(REG_CSV_PATH)) writeOrganizedCsv(items);
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');

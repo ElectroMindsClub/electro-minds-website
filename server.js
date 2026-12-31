@@ -8,6 +8,8 @@ const contentRoutes = require('./src/routes/content.routes');
 const socialRoutes = require('./src/routes/social.routes');
 const registrationRoutes = require('./src/routes/registrations.routes');
 const { startSocialSyncScheduler } = require('./src/services/scheduler');
+const { pullFromCloud, isCloudConfigured } = require('./src/services/cloudStore.service');
+const { writeOrganizedCsv } = require('./src/services/registrations.service');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -33,8 +35,19 @@ app.get('*', (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Electro Minds Club Server running on http://localhost:${PORT}`);
-  console.log(`API Health   : http://localhost:${PORT}/api/health`);
-  startSocialSyncScheduler();
-});
+async function bootstrap() {
+  if (isCloudConfigured()) {
+    const ok = await pullFromCloud(true, writeOrganizedCsv);
+    console.log(`[CloudStore] Startup hydrate: ${ok ? 'LOADED FROM PRIVATE GIST' : 'FALLBACK TO LOCAL DATA'}`);
+  } else {
+    console.log('[CloudStore] Local disk mode (set SYNC_GIST_ID & SYNC_GIST_TOKEN on Render for 24/7 persistence across deploys)');
+  }
+
+  app.listen(PORT, () => {
+    console.log(`Electro Minds Club Server running on http://localhost:${PORT}`);
+    console.log(`API Health   : http://localhost:${PORT}/api/health`);
+    startSocialSyncScheduler();
+  });
+}
+
+bootstrap();

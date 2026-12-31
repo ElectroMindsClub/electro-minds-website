@@ -945,6 +945,24 @@ function adminHeaders(isJson = true) {
 function renderAdminPanels() {
   if (!state.adminPin || !state.data) return;
 
+  // Live Cloud Persistence Status Pill
+  fetch('/api/admin/cloud-status', { headers: adminHeaders(false) })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((st) => {
+      const pill = document.getElementById('adminCloudStatusPill');
+      if (!pill || !st) return;
+      if (st.configured) {
+        pill.textContent = 'Cloud Persistence: ACTIVE (Protected across deploys)';
+        pill.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+        pill.style.color = '#10b981';
+      } else {
+        pill.textContent = 'Cloud Persistence: NOT SET (Add SYNC_GIST_ID & SYNC_GIST_TOKEN on Render)';
+        pill.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+        pill.style.color = '#d97706';
+      }
+    })
+    .catch(() => {});
+
   // 1. Who We Are
   const c = state.data.club || {};
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };

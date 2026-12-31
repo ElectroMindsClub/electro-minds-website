@@ -1,5 +1,6 @@
 const fs = require('fs');
 const { DATA_FILE } = require('../config/paths');
+const { pushFileToCloud } = require('../services/cloudStore.service');
 
 function readDB() {
   const raw = fs.readFileSync(DATA_FILE, 'utf8');
@@ -7,7 +8,10 @@ function readDB() {
 }
 
 function writeDB(data) {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf8');
+  const serialized = JSON.stringify(data, null, 2);
+  fs.writeFileSync(DATA_FILE, serialized, 'utf8');
+  // Persist immediately to private Cloud Gist so Manual Deploy / code pushes never erase Admin work
+  pushFileToCloud('club-data.json', serialized);
 }
 
 function computeLiveStats(db) {

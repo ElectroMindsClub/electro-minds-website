@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=6" />
+  <link rel="stylesheet" href="/css/styles.css?v=7" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -757,7 +757,8 @@
       </div>
 
       <div id="adminWorkspace" class="hidden">
-        <div style="display:flex; justify-content:flex-end; margin-bottom:0.65rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <span class="mono" id="adminCloudStatusPill" style="font-size:0.72rem; padding:0.28rem 0.7rem; border-radius:999px; border:1px solid var(--border); color:var(--text-muted);">Checking cloud persistence...</span>
           <button type="button" class="btn btn-secondary btn-sm" id="adminLockBtn">Lock Admin Panel</button>
         </div>
         <div class="admin-tabs">
@@ -984,6 +985,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/js/app.js?v=5"></script>
+  <script src="/js/app.js?v=7"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ROOT_DIR } = require('../config/paths');
+const { pushFileToCloud } = require('./cloudStore.service');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 
 const REG_JSON_PATH = path.join(DATA_DIR, 'registrations.json');
@@ -79,8 +80,11 @@ function readRegistrations() {
 function saveRegistrations(list) {
   const sorted = sortRegistrations(list);
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(REG_JSON_PATH, JSON.stringify(sorted, null, 2), 'utf8');
+  const serialized = JSON.stringify(sorted, null, 2);
+  fs.writeFileSync(REG_JSON_PATH, serialized, 'utf8');
   writeOrganizedCsv(sorted);
+  // Persist immediately to private Cloud Gist so registrations survive every Render redeploy
+  pushFileToCloud('registrations.json', serialized);
   return sorted;
 }
 

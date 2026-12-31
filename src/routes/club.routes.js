@@ -2,6 +2,8 @@ const express = require('express');
 const { readDB, writeDB, computeLiveStats } = require('../db/store');
 const { requireAdminPin, verifyAdminPassword, isRateLimited, recordFailure, clearFailures } = require('../middleware/auth');
 const { readSocialStore } = require('../services/socialSync.service');
+const { pullFromCloud, getCloudStatus } = require('../services/cloudStore.service');
+const { writeOrganizedCsv } = require('../services/registrations.service');
 
 const router = express.Router();
 
@@ -44,7 +46,8 @@ router.get('/health', (_req, res) => {
   });
 });
 
-router.get('/overview', (_req, res) => {
+router.get('/overview', async (_req, res) => {
+  await pullFromCloud(false, writeOrganizedCsv);
   const db = readDB();
   const { adminPin, ...publicClub } = db.club;
   res.json({
@@ -82,6 +85,15 @@ router.post('/admin/verify', (req, res) => {
   }
   recordFailure(req);
   return res.status(401).json({ authorized: false, error: 'Incorrect administrator password.' });
+});
+
+router.get('/admin/cloud-status', requireAdminPin, (_req, res) => {
+  res.json(getCloudStatus());
+});
+
+router.post('/admin/cloud-sync', requireAdminPin, async (_req, res) => {
+  const pulled = await pullFromCloud(true, writeOrganizedCsv);
+  res.json({ synced: pulled, status: getCloudStatus() });
 });
 
 router.get('/club', (_req, res) => {
