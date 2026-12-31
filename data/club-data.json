@@ -14,7 +14,7 @@
       "ar": "تأسس نادي Electro Minds سنة 2022 بكلية العلوم والتكنولوجيا بجامعة محمد البشير الإبراهيمي ببرج بوعريريج، ويجمع الطلبة الشغوفين بالإلكترونيك والروبوتيك والأنظمة المدمجة عبر فعاليات منذ 2022 ومعسكرات وورشات أسبوعية وخرجات علمية ومشاريع مفتوحة المصدر."
     },
     "university": "Universite Mohamed El Bachir El Ibrahimi — Bordj Bou Arreridj (Univ-BBA)",
-    "location": "Electronics Faculty Top Floor, University BBA, El-Anasser, Algeria",
+    "location": " Faculty sience and technologie, University BBA, El-Anasser, Algeria",
     "foundedYear": "2021/2022",
     "clubOfTheYearCount": 3,
     "email": "electro.minds@univ-bba.dz",
@@ -2026,7 +2026,14 @@
   "portalLinks": {
     "registrationsDescription": "Fill in your details below to join Electro Minds Club. Your registration is securely recorded and organized for the club administration.",
     "recruitmentsDescription": "Learn about our recruited Soft Skills Staff and the official procedure to upgrade from Active Member to VIP Member.",
-    "registrationsLinks": [],
+    "registrationsLinks": [
+      {
+        "id": "lnk-1798490793058-456",
+        "title": "Semester 2 Registration",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSdIvnwZavLpmYUHglrN1eYPMpU4j530tDD-PnZJdZO5cARHcQ/viewform?usp=header",
+        "description": "Join Electro Minds Club for the second semester! Fill out this registration form to take part in our upcoming technical workshops, hands-on projects, scientific outings, and club events."
+      }
+    ],
     "recruitmentsLinks": []
   }
 }

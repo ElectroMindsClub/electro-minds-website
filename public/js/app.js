@@ -1,14 +1,27 @@
 /* ==========================================================================
-   ELECTRO MINDS CLUB — ENGLISH PORTAL, 3 ENVIRONMENTS & ADMIN CONTENT MANAGER
+   ELECTRO MINDS CLUB — FIREBASE HOSTING + CLOUD FIRESTORE + FIREBASE AUTH
    Zero emojis — Crisp SVG icons only
    ========================================================================== */
+
+import {
+  fetchPortalData,
+  savePortalData,
+  submitStudentRegistration,
+  fetchRegistrationsAdmin,
+  deleteRegistrationAdmin,
+  buildOrganizedCsv,
+  signInAdmin,
+  signOutAdmin,
+  watchAdminAuth
+} from './firebase-client.js?v=8';
 
 const state = {
   env: 'welcome',
   envHistory: [],
   data: null,
+  dataSource: 'firestore',
   registrations: null,
-  adminPin: null,
+  isAdmin: false,
   charts: {},
   lightboxList: [],
   lightboxIndex: 0
@@ -138,30 +151,75 @@ function handleInitialRoute() {
 }
 
 // ==========================================================================
-// DATA FETCHING
+// DATA FETCHING (CLOUD FIRESTORE)
 // ==========================================================================
 async function loadOverview() {
   try {
-    const res = await fetch('/api/overview');
-    if (!res.ok) throw new Error('API Error');
-    state.data = await res.json();
+    const { source, data } = await fetchPortalData();
+    state.data = data;
+    state.dataSource = source;
     renderAll();
   } catch (err) {
     console.error(err);
-    showToast('Error loading Electro Minds Club server data.');
+    showToast('Error loading Electro Minds Club cloud data.');
   }
 }
 
 async function loadRegistrations() {
-  if (!state.adminPin) return;
+  if (!state.isAdmin) return;
   try {
-    const res = await fetch('/api/registrations', { headers: adminHeaders(false) });
-    if (!res.ok) return;
-    state.registrations = await res.json();
+    state.registrations = await fetchRegistrationsAdmin();
     renderAdminPanels();
   } catch (err) {
     console.error(err);
+    showToast('Error loading registrations from Firestore.');
   }
+}
+
+async function commitPortalUpdate(mutator, successMsg) {
+  if (!state.isAdmin || !state.data) {
+    showToast('Please unlock Admin first.');
+    return false;
+  }
+  try {
+    const draft = JSON.parse(JSON.stringify(state.data));
+    mutator(draft);
+    state.data = await savePortalData(draft);
+    state.dataSource = 'firestore';
+    renderAll();
+    if (successMsg) showToast(successMsg);
+    return true;
+  } catch (err) {
+    console.error(err);
+    showToast(err.message || 'Error saving changes to Firestore.');
+    return false;
+  }
+}
+
+function fileToCompressedDataUrl(file, maxDim = 1000, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 function renderAll() {
@@ -175,7 +233,7 @@ function renderAll() {
   renderCompetitions();
   renderEvents();
   renderPortalLinks();
-  if (state.adminPin) renderAdminPanels();
+  if (state.isAdmin) renderAdminPanels();
 }
 
 // ==========================================================================
@@ -943,25 +1001,15 @@ function adminHeaders(isJson = true) {
 }
 
 function renderAdminPanels() {
-  if (!state.adminPin || !state.data) return;
+  if (!state.isAdmin || !state.data) return;
 
-  // Live Cloud Persistence Status Pill
-  fetch('/api/admin/cloud-status', { headers: adminHeaders(false) })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((st) => {
-      const pill = document.getElementById('adminCloudStatusPill');
-      if (!pill || !st) return;
-      if (st.configured) {
-        pill.textContent = 'Cloud Persistence: ACTIVE (Protected across deploys)';
-        pill.style.borderColor = 'rgba(16, 185, 129, 0.45)';
-        pill.style.color = '#10b981';
-      } else {
-        pill.textContent = 'Cloud Persistence: NOT SET (Add SYNC_GIST_ID & SYNC_GIST_TOKEN on Render)';
-        pill.style.borderColor = 'rgba(245, 158, 11, 0.45)';
-        pill.style.color = '#d97706';
-      }
-    })
-    .catch(() => {});
+  // Live Cloud Firestore Persistence Badge
+  const pill = document.getElementById('adminCloudStatusPill');
+  if (pill) {
+    pill.textContent = 'Firebase Cloud Firestore: LIVE (Permanent 24/7 Storage)';
+    pill.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+    pill.style.color = '#10b981';
+  }
 
   // 1. Who We Are
   const c = state.data.club || {};
@@ -1007,9 +1055,9 @@ function renderAdminPanels() {
     )
     .join('');
   boardList.querySelectorAll('[data-del-board]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/board/${btn.dataset.delBoard}`, { method: 'DELETE', headers: adminHeaders(false) });
-      if (res.ok) { showToast('Board member removed.'); await loadOverview(); }
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.delBoard);
+      commitPortalUpdate((d) => { d.boardMembers.splice(idx, 1); }, 'Board member removed.');
     });
   });
 
@@ -1024,9 +1072,9 @@ function renderAdminPanels() {
     )
     .join('');
   vipList.querySelectorAll('[data-del-vip]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/vips/${btn.dataset.delVip}`, { method: 'DELETE', headers: adminHeaders(false) });
-      if (res.ok) { showToast('VIP member removed.'); await loadOverview(); }
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.delVip);
+      commitPortalUpdate((d) => { d.vipMembers.splice(idx, 1); }, 'VIP member removed.');
     });
   });
 
@@ -1042,9 +1090,9 @@ function renderAdminPanels() {
     )
     .join('');
   socList.querySelectorAll('[data-del-social]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/socials/${btn.dataset.delSocial}`, { method: 'DELETE', headers: adminHeaders(false) });
-      if (res.ok) { showToast('Network removed.'); await loadOverview(); }
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.delSocial;
+      commitPortalUpdate((d) => { d.socials = (d.socials || []).filter((s) => s.id !== id); }, 'Network removed.');
     });
   });
 
@@ -1060,9 +1108,9 @@ function renderAdminPanels() {
     )
     .join('');
   tripsList.querySelectorAll('[data-del-trip]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/outings/${btn.dataset.delTrip}`, { method: 'DELETE', headers: adminHeaders(false) });
-      if (res.ok) { showToast('Trip removed.'); await loadOverview(); }
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.delTrip;
+      commitPortalUpdate((d) => { d.outings = (d.outings || []).filter((o) => o.id !== id); }, 'Trip removed.');
     });
   });
 
@@ -1078,9 +1126,9 @@ function renderAdminPanels() {
     )
     .join('');
   bcList.querySelectorAll('[data-del-bc]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/bootcamps/${btn.dataset.delBc}`, { method: 'DELETE', headers: adminHeaders(false) });
-      if (res.ok) { showToast('Bootcamp removed.'); await loadOverview(); }
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.delBc;
+      commitPortalUpdate((d) => { d.bootcamps = (d.bootcamps || []).filter((b) => b.id !== id); }, 'Bootcamp removed.');
     });
   });
 
@@ -1096,9 +1144,9 @@ function renderAdminPanels() {
     )
     .join('');
   compList.querySelectorAll('[data-del-comp]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/competitions/${btn.dataset.delComp}`, { method: 'DELETE', headers: adminHeaders(false) });
-      if (res.ok) { showToast('Competition removed.'); await loadOverview(); }
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.delComp;
+      commitPortalUpdate((d) => { d.competitions = (d.competitions || []).filter((c) => c.id !== id); }, 'Competition removed.');
     });
   });
 
@@ -1114,9 +1162,9 @@ function renderAdminPanels() {
     )
     .join('');
   evList.querySelectorAll('[data-del-ev]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const res = await fetch(`/api/events/${btn.dataset.delEv}`, { method: 'DELETE', headers: adminHeaders(false) });
-      if (res.ok) { showToast('Event group removed.'); await loadOverview(); }
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.delEv;
+      commitPortalUpdate((d) => { d.events = (d.events || []).filter((e) => e.id !== id); }, 'Event group removed.');
     });
   });
 
@@ -1147,12 +1195,13 @@ function renderAdminPanels() {
       : `<div class="empty-state" style="padding:0.9rem;">No links added yet.</div>`;
 
     el.querySelectorAll('[data-del-plink-id]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const res = await fetch(`/api/portal-links/${btn.dataset.delPlinkSec}/${btn.dataset.delPlinkId}`, {
-          method: 'DELETE',
-          headers: adminHeaders(false)
-        });
-        if (res.ok) { showToast('Link deleted.'); await loadOverview(); }
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.delPlinkSec === 'recruitments' ? 'recruitmentsLinks' : 'registrationsLinks';
+        const id = btn.dataset.delPlinkId;
+        commitPortalUpdate((d) => {
+          d.portalLinks = d.portalLinks || {};
+          d.portalLinks[key] = (d.portalLinks[key] || []).filter((l) => l.id !== id);
+        }, 'Link deleted for everyone.');
       });
     });
   };
@@ -1194,8 +1243,13 @@ function renderAdminPanels() {
 
     tbody.querySelectorAll('[data-del-reg]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const res = await fetch(`/api/registrations/${btn.dataset.delReg}`, { method: 'DELETE', headers: adminHeaders(false) });
-        if (res.ok) { showToast('Registration removed & CSV updated.'); await loadRegistrations(); }
+        try {
+          await deleteRegistrationAdmin(btn.dataset.delReg);
+          showToast('Registration deleted from Firestore.');
+          await loadRegistrations();
+        } catch (err) {
+          showToast(err.message || 'Error deleting registration.');
+        }
       });
     });
   }
@@ -1318,7 +1372,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chip.addEventListener('click', () => chip.classList.toggle('selected'));
   });
 
-  // Member Registration Form Submit -> auto-updates organized CSV sheet
+  // Member Registration Form Submit -> Cloud Firestore (public create only)
   document.getElementById('memberRegistrationForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = e.target;
@@ -1328,31 +1382,34 @@ document.addEventListener('DOMContentLoaded', () => {
       customRaw.split(',').map((s) => s.trim()).filter(Boolean).forEach((s) => selectedSkills.push(s));
     }
 
-    const payload = {
-      fullName: form.fullName.value.trim(),
-      studyYear: form.studyYear.value.trim(),
-      specialty: form.specialty.value.trim(),
-      softSkills: selectedSkills,
-      email: form.email.value.trim(),
-      phone: form.phone.value.trim()
-    };
-
     try {
-      const res = await fetch('/api/registrations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+      await submitStudentRegistration({
+        fullName: form.fullName.value.trim(),
+        studyYear: form.studyYear.value.trim(),
+        specialty: form.specialty.value.trim(),
+        softSkills: selectedSkills,
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim()
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Registration error');
       showToast('Registration submitted successfully.');
       form.reset();
       document.querySelectorAll('#regSoftSkillChips .skill-chip.selected').forEach((c) => c.classList.remove('selected'));
       const banner = document.getElementById('regSuccessBanner');
       if (banner) banner.classList.remove('hidden');
-      if (state.adminPin) await loadRegistrations();
+      if (state.isAdmin) await loadRegistrations();
     } catch (err) {
-      showToast(err.message);
+      showToast(err.message || 'Registration error.');
+    }
+  });
+
+  // Sync Admin UI with Firebase Auth session state
+  watchAdminAuth(async (isAdmin) => {
+    state.isAdmin = isAdmin;
+    document.getElementById('adminAuthGate')?.classList.toggle('hidden', isAdmin);
+    document.getElementById('adminWorkspace')?.classList.toggle('hidden', !isAdmin);
+    if (isAdmin) {
+      await loadRegistrations();
+      renderAdminPanels();
     }
   });
 
@@ -1360,50 +1417,51 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open-admin]').forEach((btn) => {
     btn.addEventListener('click', () => {
       openModal('adminModal');
-      if (state.adminPin) {
+      if (state.isAdmin) {
         loadRegistrations();
         renderAdminPanels();
       }
     });
   });
 
-  // Admin password unlock
+  // Admin password unlock (Firebase Auth Email/Password)
   document.getElementById('adminPinForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const inputEl = document.getElementById('adminPinInput');
     const password = inputEl.value.trim();
-    const res = await fetch('/api/admin/verify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) return showToast(data.error || 'Incorrect administrator password.');
-    state.adminPin = password;
-    inputEl.value = '';
-    document.getElementById('adminAuthGate').classList.add('hidden');
-    document.getElementById('adminWorkspace').classList.remove('hidden');
-    await loadRegistrations();
-    renderAdminPanels();
-    showToast('Admin Content Manager unlocked.');
+    try {
+      await signInAdmin(password);
+      inputEl.value = '';
+      state.isAdmin = true;
+      document.getElementById('adminAuthGate').classList.add('hidden');
+      document.getElementById('adminWorkspace').classList.remove('hidden');
+      await loadRegistrations();
+      renderAdminPanels();
+      showToast('Electro Minds Administration unlocked.');
+    } catch (_) {
+      showToast('Incorrect administrator password.');
+    }
   });
 
   // Admin Lock / Sign Out
-  document.getElementById('adminLockBtn')?.addEventListener('click', () => {
-    state.adminPin = null;
+  document.getElementById('adminLockBtn')?.addEventListener('click', async () => {
+    await signOutAdmin();
+    state.isAdmin = false;
     state.registrations = null;
     document.getElementById('adminWorkspace').classList.add('hidden');
     document.getElementById('adminAuthGate').classList.remove('hidden');
     showToast('Admin panel locked.');
   });
 
-  // Admin CSV Download via Authenticated Header (never puts password in URL)
+  // Admin CSV Download (generated directly from live Firestore registrations)
   document.getElementById('adminCsvDownloadBtn')?.addEventListener('click', async () => {
-    if (!state.adminPin) return showToast('Please unlock Admin first.');
+    if (!state.isAdmin) return showToast('Please unlock Admin first.');
     try {
-      const res = await fetch('/api/registrations/export.csv', { headers: adminHeaders(false) });
-      if (!res.ok) throw new Error('Authorization failed.');
-      const blob = await res.blob();
+      const latest = await fetchRegistrationsAdmin();
+      state.registrations = latest;
+      renderAdminPanels();
+      const csvText = buildOrganizedCsv(latest.items);
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1414,7 +1472,7 @@ document.addEventListener('DOMContentLoaded', () => {
       URL.revokeObjectURL(url);
       showToast('Organized CSV sheet downloaded.');
     } catch (err) {
-      showToast(err.message);
+      showToast(err.message || 'CSV export failed.');
     }
   });
 
@@ -1444,129 +1502,199 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('adminClubForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/club', { method: 'PUT', headers: adminHeaders(), body: JSON.stringify(body) });
-    if (!res.ok) return showToast('Error saving club info.');
-    showToast('Who We Are info updated.');
-    await loadOverview();
+    await commitPortalUpdate((d) => {
+      ['name', 'motto', 'university', 'location', 'email', 'phone'].forEach((f) => {
+        if (body[f] !== undefined) d.club[f] = String(body[f]).trim();
+      });
+    }, 'Who We Are info saved to Cloud Firestore.');
   });
 
   // Admin Form 2: Stats
   document.getElementById('adminStatsForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const kpis = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/statistics', { method: 'PUT', headers: adminHeaders(), body: JSON.stringify({ kpis }) });
-    if (!res.ok) return showToast('Error updating statistics.');
-    showToast('Club statistics updated.');
-    await loadOverview();
+    await commitPortalUpdate((d) => {
+      d.statistics = d.statistics || { kpis: {} };
+      d.statistics.kpis = d.statistics.kpis || {};
+      Object.entries(kpis).forEach(([k, v]) => {
+        if (!Number.isNaN(Number(v))) d.statistics.kpis[k] = Number(v);
+      });
+    }, 'Club statistics saved to Cloud Firestore.');
   });
 
   // Admin Form 3A: Add Board Member
   document.getElementById('adminBoardForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/board', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
-    if (!res.ok) return showToast('Error adding board member.');
-    showToast('Board member added.');
-    e.target.reset();
-    await loadOverview();
+    const ok = await commitPortalUpdate((d) => {
+      d.boardMembers = d.boardMembers || [];
+      d.boardMembers.push({
+        role: String(body.role || '').trim(),
+        name: String(body.name || '').trim(),
+        department: String(body.department || 'Executive Board').trim()
+      });
+    }, 'Board member added.');
+    if (ok) e.target.reset();
   });
 
   // Admin Form 3B: Add VIP Member
   document.getElementById('adminVipForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/vips', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
-    if (!res.ok) return showToast('Error adding VIP member.');
-    showToast('VIP member added.');
-    e.target.reset();
-    await loadOverview();
+    const ok = await commitPortalUpdate((d) => {
+      d.vipMembers = d.vipMembers || [];
+      d.vipMembers.push({ name: String(body.name || '').trim() });
+    }, 'VIP member added.');
+    if (ok) e.target.reset();
   });
 
   // Admin Form 4: Add Social
   document.getElementById('adminSocialForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/socials', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
-    if (!res.ok) return showToast('Error adding network.');
-    showToast('Official network added.');
-    e.target.reset();
-    await loadOverview();
+    const ok = await commitPortalUpdate((d) => {
+      d.socials = d.socials || [];
+      d.socials.push({
+        id: `soc-${Date.now()}`,
+        platform: String(body.platform || '').trim(),
+        handle: String(body.handle || body.platform || '').trim(),
+        url: String(body.url || '').trim(),
+        followers: String(body.followers || 'Active').trim(),
+        metricLabel: { en: 'Community' },
+        description: { en: `Follow Electro Minds Club on ${body.platform}.` },
+        accent: '#38BDF8',
+        icon: String(body.platform || 'default').toLowerCase(),
+        active: true
+      });
+    }, 'Official network added.');
+    if (ok) e.target.reset();
   });
 
   // Admin Form 5: Add Trip
   document.getElementById('adminTripForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/outings', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
-    if (!res.ok) return showToast('Error adding scientific trip.');
-    showToast('Scientific trip added.');
-    e.target.reset();
-    await loadOverview();
+    const ok = await commitPortalUpdate((d) => {
+      d.outings = d.outings || [];
+      const company = String(body.title || '').trim();
+      d.outings.unshift({
+        id: `trip-${Date.now()}`,
+        company,
+        location: String(body.city || 'Algeria').trim(),
+        date: String(body.date || '2026').trim(),
+        title: { en: company },
+        summary: { en: '' },
+        cover: '',
+        photos: [],
+        highlights: String(body.highlights || '').split(',').map((s) => s.trim()).filter(Boolean)
+      });
+    }, 'Scientific trip added.');
+    if (ok) e.target.reset();
   });
 
   // Admin Form 6: Add Bootcamp
   document.getElementById('adminBootcampForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/bootcamps', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
-    if (!res.ok) return showToast('Error adding bootcamp.');
-    showToast('Bootcamp added.');
-    e.target.reset();
-    await loadOverview();
+    const ok = await commitPortalUpdate((d) => {
+      d.bootcamps = d.bootcamps || [];
+      const title = String(body.title || '').trim();
+      d.bootcamps.push({
+        id: `bc-${Date.now()}`,
+        edition: title,
+        duration: String(body.duration || '3 Days').trim(),
+        location: String(body.location || 'University of BBA').trim(),
+        title: { en: title },
+        summary: { en: '' },
+        cover: '',
+        photos: [],
+        highlights: String(body.highlights || '').split(',').map((s) => s.trim()).filter(Boolean)
+      });
+    }, 'Bootcamp added.');
+    if (ok) e.target.reset();
   });
 
   // Admin Form 7: Add Competition
   document.getElementById('adminCompetitionForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/competitions', { method: 'POST', headers: adminHeaders(), body: JSON.stringify(body) });
-    if (!res.ok) return showToast('Error adding competition.');
-    showToast('Competition added.');
-    e.target.reset();
-    await loadOverview();
+    const ok = await commitPortalUpdate((d) => {
+      d.competitions = d.competitions || [];
+      const num = String(body.number || String(d.competitions.length + 1).padStart(2, '0')).trim();
+      const wilaya = String(body.wilaya || '').trim();
+      const thematic = String(body.thematic || '').trim();
+      d.competitions.push({
+        id: `comp-${Date.now()}`,
+        number: num,
+        wilaya,
+        thematic,
+        date: '',
+        location: wilaya,
+        category: 'National Competition',
+        title: { en: `${num} — ${thematic} (${wilaya})` },
+        summary: { en: String(body.summary || '').trim() },
+        cover: '',
+        photos: []
+      });
+    }, 'Competition added.');
+    if (ok) e.target.reset();
   });
 
-  // Admin Form 8: Upload Event Photos (Admin Authenticated)
+  // Admin Form 8: Upload Event Photos (Compressed directly into Firestore)
   document.getElementById('adminEventUploadForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const formData = new FormData(e.target);
-    const res = await fetch('/api/photos/upload', {
-      method: 'POST',
-      headers: adminHeaders(false),
-      body: formData
-    });
-    if (!res.ok) return showToast('Error uploading event photos.');
-    showToast('Event photos uploaded.');
-    e.target.reset();
-    await loadOverview();
+    const title = String(e.target.title.value || 'Club Event').trim();
+    const files = Array.from(e.target.photos.files || []).slice(0, 4);
+    if (!files.length) return showToast('Select at least 1 photo.');
+    try {
+      const dataUrls = await Promise.all(files.map((f) => fileToCompressedDataUrl(f, 900, 0.72)));
+      const ok = await commitPortalUpdate((d) => {
+        d.events = d.events || [];
+        d.events.unshift({
+          id: `ev-${Date.now()}`,
+          group: 'events',
+          year: '2026',
+          date: '2026',
+          category: title,
+          location: 'University of Bordj Bou Arreridj',
+          title: { en: title },
+          summary: { en: '' },
+          cover: dataUrls[0],
+          photos: dataUrls
+        });
+      }, 'Event photos saved to Cloud Firestore.');
+      if (ok) e.target.reset();
+    } catch (err) {
+      showToast(err.message || 'Error processing photos.');
+    }
   });
 
   // Admin Form 8B-1: Save Registrations & Recruitments Descriptions
   document.getElementById('adminPortalDescForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/portal-links/descriptions', {
-      method: 'PUT',
-      headers: adminHeaders(),
-      body: JSON.stringify(body)
-    });
-    if (!res.ok) return showToast('Error saving descriptions.');
-    showToast('Registrations & Recruitments descriptions updated.');
-    await loadOverview();
+    await commitPortalUpdate((d) => {
+      d.portalLinks = d.portalLinks || { registrationsLinks: [], recruitmentsLinks: [] };
+      d.portalLinks.registrationsDescription = String(body.registrationsDescription || '').trim();
+      d.portalLinks.recruitmentsDescription = String(body.recruitmentsDescription || '').trim();
+    }, 'Descriptions saved live for everyone.');
   });
 
   // Admin Form 8B-2: Add Link to Registrations or Recruitments
   document.getElementById('adminPortalLinkForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
-    const res = await fetch('/api/portal-links', {
-      method: 'POST',
-      headers: adminHeaders(),
-      body: JSON.stringify(body)
-    });
-    if (!res.ok) return showToast('Error adding link.');
-    showToast('Link added successfully.');
-    e.target.reset();
-    await loadOverview();
+    const ok = await commitPortalUpdate((d) => {
+      d.portalLinks = d.portalLinks || { registrationsLinks: [], recruitmentsLinks: [] };
+      const key = body.section === 'recruitments' ? 'recruitmentsLinks' : 'registrationsLinks';
+      d.portalLinks[key] = d.portalLinks[key] || [];
+      d.portalLinks[key].push({
+        id: `lnk-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        title: String(body.title || '').trim(),
+        url: String(body.url || '').trim(),
+        description: String(body.description || '').trim()
+      });
+    }, 'Link published live for everyone.');
+    if (ok) e.target.reset();
   });
 });

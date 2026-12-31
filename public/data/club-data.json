@@ -1,0 +1,2039 @@
+{
+  "club": {
+    "name": "Electro Minds Club",
+    "shortName": "EMC",
+    "motto": "#we_learn_together",
+    "tagline": {
+      "fr": "Le club scientifique n 1 de Genie Electrique et Electronique a l'Universite de Bordj Bou Arreridj.",
+      "en": "The #1 Electrical and Electronic Engineering Student Club at the University of Bordj Bou Arreridj.",
+      "ar": "النادي العلمي الأول للهندسة الكهربائية والإلكترونية بجامعة برج بوعريريج."
+    },
+    "description": {
+      "fr": "Fonde en 2022 a la Faculte des Sciences et de la Technologie (Universite Mohamed El Bachir El Ibrahimi — BBA), Electro Minds Club rassemble des etudiants passionnes d'electronique, robotique, systemes embarques et IoT autour d'evenements depuis 2022, bootcamps, weekly workshops, sorties scientifiques et projets open-source.",
+      "en": "Founded in 2022 at the Faculty of Science and Technology (University Mohamed El Bachir El Ibrahimi — BBA, Algeria), Electro Minds Club unites students passionate about electronics, robotics, embedded systems, and IoT across events since 2022, bootcamps, weekly workshops, scientific outings, and open-source hardware.",
+      "ar": "تأسس نادي Electro Minds سنة 2022 بكلية العلوم والتكنولوجيا بجامعة محمد البشير الإبراهيمي ببرج بوعريريج، ويجمع الطلبة الشغوفين بالإلكترونيك والروبوتيك والأنظمة المدمجة عبر فعاليات منذ 2022 ومعسكرات وورشات أسبوعية وخرجات علمية ومشاريع مفتوحة المصدر."
+    },
+    "university": "Universite Mohamed El Bachir El Ibrahimi — Bordj Bou Arreridj (Univ-BBA)",
+    "location": " Faculty sience and technologie, University BBA, El-Anasser, Algeria",
+    "foundedYear": "2021/2022",
+    "clubOfTheYearCount": 3,
+    "email": "electro.minds@univ-bba.dz",
+    "phone": "+213 7 80 46 27 40",
+    "logo": "/images/club-logo.png",
+    "foundingPhoto": "/images/who-we-are/founding-story.jpg"
+  },
+  "boardMembers": [
+    {
+      "order": "01",
+      "name": "Grine Dikra",
+      "role": "President",
+      "department": "Direction Generale"
+    },
+    {
+      "order": "02",
+      "name": "Leguini Mouhamed Said",
+      "role": "Vice President",
+      "department": "Direction Generale"
+    },
+    {
+      "order": "03",
+      "name": "Achit Ilhem Nour El Houda",
+      "role": "HR Manager",
+      "department": "Ressources Humaines"
+    },
+    {
+      "order": "04",
+      "name": "Ounissi Nasreddine",
+      "role": "HR Assistant",
+      "department": "Ressources Humaines"
+    },
+    {
+      "order": "05",
+      "name": "Noumeri Amjad Said",
+      "role": "Technical Manager",
+      "department": "Direction Technique"
+    },
+    {
+      "order": "06",
+      "name": "Hadj Mohamed Islam",
+      "role": "Technical Assistant",
+      "department": "Direction Technique"
+    },
+    {
+      "order": "07",
+      "name": "Ferrah Kamel",
+      "role": "Office Manager",
+      "department": "Gestion du Local"
+    },
+    {
+      "order": "08",
+      "name": "Hamdi Abderrahmane",
+      "role": "External Relations Manager",
+      "department": "Relations Externes"
+    },
+    {
+      "order": "09",
+      "name": "Aribi Wissal",
+      "role": "Events and Logistics Manager",
+      "department": "Evenements & Logistique"
+    }
+  ],
+  "vipMembers": [
+    {
+      "id": "vip-01",
+      "name": "Grine Dikra"
+    },
+    {
+      "id": "vip-02",
+      "name": "Leguini Mouhamed Said"
+    },
+    {
+      "id": "vip-03",
+      "name": "Boucherak Oussama"
+    },
+    {
+      "id": "vip-04",
+      "name": "Ben Hamza Douaa"
+    },
+    {
+      "id": "vip-05",
+      "name": "Meglati Taha Khalil"
+    },
+    {
+      "id": "vip-06",
+      "name": "Achit Ilhem Nour El Houda"
+    },
+    {
+      "id": "vip-07",
+      "name": "Boulkeur Malak"
+    },
+    {
+      "id": "vip-08",
+      "name": "Noumeri Amjad Said"
+    },
+    {
+      "id": "vip-09",
+      "name": "Hamdi Abderrahmane"
+    },
+    {
+      "id": "vip-10",
+      "name": "Guettaf Ousswa"
+    },
+    {
+      "id": "vip-11",
+      "name": "Kerid Abderrahmane"
+    },
+    {
+      "id": "vip-12",
+      "name": "Belaiboud Yahia"
+    },
+    {
+      "id": "vip-13",
+      "name": "Ounissi Nasreddine"
+    },
+    {
+      "id": "vip-14",
+      "name": "Kada Ishak"
+    },
+    {
+      "id": "vip-15",
+      "name": "Ferrah Kamel"
+    },
+    {
+      "id": "vip-16",
+      "name": "Bourouh Chakib Rayane"
+    },
+    {
+      "id": "vip-17",
+      "name": "Hadj Mohamed Islam"
+    },
+    {
+      "id": "vip-18",
+      "name": "Mechri Abd erahmane"
+    }
+  ],
+  "socials": [
+    {
+      "id": "soc-fb",
+      "platform": "Facebook",
+      "handle": "Electro Minds Club",
+      "url": "https://www.facebook.com/share/1C7txz6Txc/",
+      "followers": "3.4K+",
+      "metricLabel": {
+        "fr": "Abonnes",
+        "en": "Followers",
+        "ar": "متابع"
+      },
+      "description": {
+        "fr": "Annonces officielles, albums photos des evenements depuis 2022 et couverture live.",
+        "en": "Official announcements, event photo albums since 2022, and live coverage.",
+        "ar": "الإعلانات الرسمية وألبومات صور الفعاليات منذ 2022."
+      },
+      "accent": "#1877F2",
+      "icon": "facebook",
+      "active": true
+    },
+    {
+      "id": "soc-ig",
+      "platform": "Instagram",
+      "handle": "@electro_minds_club",
+      "url": "https://www.instagram.com/electro_minds_club/",
+      "followers": "2.1K+",
+      "metricLabel": {
+        "fr": "Abonnes",
+        "en": "Followers",
+        "ar": "متابع"
+      },
+      "description": {
+        "fr": "Weekly Workshops, Members of the Month, sorties scientifiques, reels prototypes et stories.",
+        "en": "Weekly Workshops, Members of the Month, scientific outings, prototype reels, and stories.",
+        "ar": "الورشات الأسبوعية، أعضاء الشهر، الخرجات العلمية ومقاطع النماذج الأولية."
+      },
+      "accent": "#E1306C",
+      "icon": "instagram",
+      "active": true
+    },
+    {
+      "id": "soc-gh",
+      "platform": "GitHub",
+      "handle": "@ElectroMindsClub",
+      "url": "https://github.com/ElectroMindsClub",
+      "followers": "7 Repos",
+      "metricLabel": {
+        "fr": "Open-Source",
+        "en": "Open-Source",
+        "ar": "مفتوح المصدر"
+      },
+      "description": {
+        "fr": "Tous nos 7 projets hardware open-source : firmware C++/ESP32/Arduino, schemas KiCad et PDFs.",
+        "en": "All 7 open-source hardware repositories: C++/ESP32/Arduino firmware, KiCad schematics, and PDFs.",
+        "ar": "جميع المشاريع السبعة مفتوحة المصدر: البرمجيات ومخططات الدارات والملفات التقنية."
+      },
+      "accent": "#38BDF8",
+      "icon": "github",
+      "active": true
+    },
+    {
+      "id": "soc-li",
+      "platform": "LinkedIn",
+      "handle": "Electro Minds Club BBA",
+      "url": "https://www.linkedin.com/company/electro-minds-club/",
+      "followers": "1.2K+",
+      "metricLabel": {
+        "fr": "Connexions",
+        "en": "Connections",
+        "ar": "تواصل مهني"
+      },
+      "description": {
+        "fr": "Reseau professionnel, partenariats industriels, visites d'entreprises et bourses DataCamp.",
+        "en": "Professional network, industrial partnerships, factory visits, and DataCamp scholarships.",
+        "ar": "الشبكة المهنية والشراكات الصناعية والزيارات الميدانية."
+      },
+      "accent": "#0A66C2",
+      "icon": "linkedin",
+      "active": true
+    },
+    {
+      "id": "soc-yt",
+      "platform": "YouTube",
+      "handle": "Electro Minds Club",
+      "url": "https://www.youtube.com/@ElectroMindsClub",
+      "followers": "850+",
+      "metricLabel": {
+        "fr": "Abonnes",
+        "en": "Subscribers",
+        "ar": "مشترك"
+      },
+      "description": {
+        "fr": "Aftermovies des evenements, demos robots et tutoriels systemes embarques.",
+        "en": "Event aftermovies, robotics demos, and embedded engineering tutorials.",
+        "ar": "ملخصات الفعاليات وعروض الروبوتات والدروس التطبيقية."
+      },
+      "accent": "#FF0000",
+      "icon": "youtube",
+      "active": true
+    },
+    {
+      "id": "soc-tt",
+      "platform": "TikTok",
+      "handle": "@electrominds.bba",
+      "url": "https://www.tiktok.com/@electrominds.bba",
+      "followers": "1.6K+",
+      "metricLabel": {
+        "fr": "Abonnes",
+        "en": "Followers",
+        "ar": "متابع"
+      },
+      "description": {
+        "fr": "Demonstrations rapides Tesla Coil, bras robotique 6-DOF et defis etudiants.",
+        "en": "Short Tesla Coil demos, 6-DOF robotic arm tests, and campus engineering clips.",
+        "ar": "عروض سريعة لملف تسلا والذراع الروبوتية وتحديات الطلبة."
+      },
+      "accent": "#00F2EA",
+      "icon": "tiktok",
+      "active": true
+    },
+    {
+      "id": "soc-dc",
+      "platform": "Discord",
+      "handle": "EMC Makers Server",
+      "url": "https://discord.gg/electrominds",
+      "followers": "320+",
+      "metricLabel": {
+        "fr": "Membres",
+        "en": "Members",
+        "ar": "عضو"
+      },
+      "description": {
+        "fr": "Entraide technique continue, salons PCB/firmware et coordination des cellules.",
+        "en": "Peer technical support, PCB/firmware channels, and project team coordination.",
+        "ar": "الدعم التقني وتنسيق فرق المشاريع."
+      },
+      "accent": "#5865F2",
+      "icon": "discord",
+      "active": true
+    },
+    {
+      "id": "soc-wa",
+      "platform": "WhatsApp Direct",
+      "handle": "+213 7 80 46 27 40",
+      "url": "https://wa.me/213780462740",
+      "followers": "Direct",
+      "metricLabel": {
+        "fr": "Contact",
+        "en": "Direct Desk",
+        "ar": "تواصل مباشر"
+      },
+      "description": {
+        "fr": "Ligne directe avec le bureau executif pour sponsors, partenariats et adhesions.",
+        "en": "Direct line to the executive board for sponsorships, partnerships, and membership.",
+        "ar": "تواصل مباشر مع المكتب التنفيذي للشراكات والانضمام."
+      },
+      "accent": "#25D366",
+      "icon": "whatsapp",
+      "active": true
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-highlights-2026",
+      "group": "events",
+      "year": "2026",
+      "date": "2026",
+      "category": "Highlights",
+      "location": "University of Bordj Bou Arreridj",
+      "title": {
+        "fr": "Events",
+        "en": "Events",
+        "ar": "الفعاليات"
+      },
+      "summary": {
+        "fr": "",
+        "en": "",
+        "ar": ""
+      },
+      "cover": "/images/events/highlights/ev-01.jpg",
+      "photos": [
+        "/images/events/highlights/ev-01.jpg",
+        "/images/events/highlights/ev-02.jpg"
+      ]
+    },
+    {
+      "id": "ev-close-day-2026",
+      "group": "close-day-2026",
+      "year": "2026",
+      "date": "2026",
+      "category": "Close Day 2026",
+      "location": "University of Bordj Bou Arreridj",
+      "title": {
+        "fr": "Close Day 2026",
+        "en": "Close Day 2026",
+        "ar": "الحفل الختامي 2026"
+      },
+      "summary": {
+        "fr": "",
+        "en": "",
+        "ar": ""
+      },
+      "cover": "/images/events/close-day-2026/close-01.jpg",
+      "photos": [
+        "/images/events/close-day-2026/close-01.jpg",
+        "/images/events/close-day-2026/close-02.jpg",
+        "/images/events/close-day-2026/close-03.jpg",
+        "/images/events/close-day-2026/close-04.jpg",
+        "/images/events/close-day-2026/close-05.jpg",
+        "/images/events/close-day-2026/close-06.jpg",
+        "/images/events/close-day-2026/close-07.jpg",
+        "/images/events/close-day-2026/close-08.jpg",
+        "/images/events/close-day-2026/close-09.jpg",
+        "/images/events/close-day-2026/close-10.jpg",
+        "/images/events/close-day-2026/close-11.jpg",
+        "/images/events/close-day-2026/close-12.jpg",
+        "/images/events/close-day-2026/close-13.jpg",
+        "/images/events/close-day-2026/close-14.jpg",
+        "/images/events/close-day-2026/close-15.jpg",
+        "/images/events/close-day-2026/close-16.jpg"
+      ]
+    },
+    {
+      "id": "ev-work-in-club-2026",
+      "group": "work-in-club-2026",
+      "year": "2026",
+      "date": "2026",
+      "category": "Work in the Club 2026",
+      "location": "University of Bordj Bou Arreridj",
+      "title": {
+        "fr": "Work in the Club 2026",
+        "en": "Work in the Club 2026",
+        "ar": "العمل داخل النادي 2026"
+      },
+      "summary": {
+        "fr": "",
+        "en": "",
+        "ar": ""
+      },
+      "cover": "/images/events/work-in-club-2026/work-01.jpg",
+      "photos": [
+        "/images/events/work-in-club-2026/work-01.jpg",
+        "/images/events/work-in-club-2026/work-02.jpg",
+        "/images/events/work-in-club-2026/work-03.jpg",
+        "/images/events/work-in-club-2026/work-04.jpg",
+        "/images/events/work-in-club-2026/work-05.jpg"
+      ]
+    }
+  ],
+  "competitions": [
+    {
+      "id": "comp-01",
+      "number": "01",
+      "wilaya": "Oum El Bouaghi",
+      "thematic": "Renewable Energy",
+      "date": "2024",
+      "location": "Oum El Bouaghi",
+      "category": "National Competition",
+      "title": {
+        "fr": "01 — Renewable Energy (Oum El Bouaghi)",
+        "en": "01 — Renewable Energy (Oum El Bouaghi)",
+        "ar": "01 — الطاقات المتجددة (أم البواقي)"
+      },
+      "summary": {
+        "fr": "Competition nationale autour des energies renouvelables et du developpement durable.",
+        "en": "National Renewable Energy & sustainable development competition.",
+        "ar": "مسابقة وطنية حول الطاقات المتجددة والتنمية المستدامة."
+      },
+      "cover": "/images/competitions/oum-el-bouaghi/oeb-01.jpg",
+      "photos": [
+        "/images/competitions/oum-el-bouaghi/oeb-01.jpg",
+        "/images/competitions/oum-el-bouaghi/oeb-02.jpg",
+        "/images/competitions/oum-el-bouaghi/oeb-03.jpg"
+      ]
+    },
+    {
+      "id": "comp-02",
+      "number": "02",
+      "wilaya": "Boumerdes",
+      "thematic": "Renewable Energy",
+      "date": "",
+      "title": {
+        "fr": "Renewable Energy — Boumerdes",
+        "en": "Renewable Energy — Boumerdes",
+        "ar": "الطاقات المتجددة — بومرداس"
+      },
+      "summary": {
+        "fr": "Competition nationale autour des energies renouvelables a Boumerdes.",
+        "en": "National Renewable Energy competition in Boumerdes.",
+        "ar": "مسابقة وطنية حول الطاقات المتجددة ببومرداس."
+      },
+      "cover": "",
+      "photos": []
+    },
+    {
+      "id": "comp-03",
+      "number": "03",
+      "wilaya": "Tebessa",
+      "thematic": "AI Competition",
+      "date": "",
+      "title": {
+        "fr": "AI Competition — Tebessa",
+        "en": "AI Competition — Tebessa",
+        "ar": "مسابقة الذكاء الاصطناعي — تبسة"
+      },
+      "summary": {
+        "fr": "Competition nationale d'Intelligence Artificielle a Tebessa.",
+        "en": "National Artificial Intelligence competition in Tebessa.",
+        "ar": "مسابقة وطنية للذكاء الاصطناعي بتبسة."
+      },
+      "cover": "",
+      "photos": []
+    },
+    {
+      "id": "comp-04",
+      "number": "04",
+      "wilaya": "Bordj Bou Arreridj",
+      "thematic": "Idea Vision I",
+      "date": "",
+      "title": {
+        "fr": "Idea Vision I — Bordj Bou Arreridj",
+        "en": "Idea Vision I — Bordj Bou Arreridj",
+        "ar": "Idea Vision I — برج بوعريريج"
+      },
+      "summary": {
+        "fr": "Premiere edition de la competition d'innovation Idea Vision a Bordj Bou Arreridj.",
+        "en": "First edition of the Idea Vision innovation competition in Bordj Bou Arreridj.",
+        "ar": "الطبعة الأولى من مسابقة الابتكار Idea Vision ببرج بوعريريج."
+      },
+      "cover": "",
+      "photos": []
+    },
+    {
+      "id": "comp-05",
+      "number": "05",
+      "wilaya": "Blida",
+      "thematic": "Rocketry Competition",
+      "date": "",
+      "title": {
+        "fr": "Rocketry Competition — Blida",
+        "en": "Rocketry Competition — Blida",
+        "ar": "مسابقة الصواريخ التجريبية — البليدة"
+      },
+      "summary": {
+        "fr": "Competition nationale de fusees experimentales et aerospatiale a Blida.",
+        "en": "National experimental rocketry and aerospace competition in Blida.",
+        "ar": "المسابقة الوطنية للصواريخ التجريبية بالبليدة."
+      },
+      "cover": "",
+      "photos": []
+    },
+    {
+      "id": "comp-06",
+      "number": "06",
+      "wilaya": "Bordj Bou Arreridj",
+      "thematic": "Idea Vision II",
+      "date": "",
+      "title": {
+        "fr": "Idea Vision II — Bordj Bou Arreridj",
+        "en": "Idea Vision II — Bordj Bou Arreridj",
+        "ar": "Idea Vision II — برج بوعريريج"
+      },
+      "summary": {
+        "fr": "Deuxieme edition de la competition Idea Vision a Bordj Bou Arreridj.",
+        "en": "Second edition of the Idea Vision innovation competition in Bordj Bou Arreridj.",
+        "ar": "الطبعة الثانية من مسابقة Idea Vision ببرج بوعريريج."
+      },
+      "cover": "",
+      "photos": []
+    },
+    {
+      "id": "comp-07",
+      "number": "07",
+      "wilaya": "Algiers",
+      "thematic": "Afro-Bot",
+      "date": "2025",
+      "location": "Algiers",
+      "category": "3rd Place Winner — Robot Fight",
+      "title": {
+        "fr": "07 — Afro-Bot 2025 (3e Place Robot Fight — Alger)",
+        "en": "07 — Afro-Bot 2025 (3rd Place Robot Fight — Algiers)",
+        "ar": "07 — أفرو-بوت 2025 (المرتبة الثالثة Robot Fight — الجزائر)"
+      },
+      "summary": {
+        "fr": "3e place au concours Robot Fight d'Afrobot 2025 a Alger (Equipe VORTEX — Prix de 80 000 DA).",
+        "en": "3rd Place Winner in Robot Fight at Afrobot 2025 in Algiers (Team VORTEX — 80,000 DA Prize).",
+        "ar": "المرتبة الثالثة في مسابقة قتال الروبوتات Afrobot 2025 بالجزائر العاصمة (فريق VORTEX — جائزة 80,000 دج)."
+      },
+      "cover": "/images/competitions/afro-bot/afrobot-01.jpg",
+      "photos": [
+        "/images/competitions/afro-bot/afrobot-01.jpg",
+        "/images/competitions/afro-bot/afrobot-02.jpg",
+        "/images/competitions/afro-bot/afrobot-03.jpg",
+        "/images/competitions/afro-bot/afrobot-04.jpg"
+      ]
+    },
+    {
+      "id": "comp-08",
+      "number": "08",
+      "wilaya": "Constantine",
+      "thematic": "Inova Expo",
+      "date": "04/2026",
+      "location": "Constantine",
+      "category": "National Competition",
+      "title": {
+        "fr": "08 — Inova Expo (Constantine)",
+        "en": "08 — Inova Expo (Constantine)",
+        "ar": "08 — Inova Expo (قسنطينة)"
+      },
+      "summary": {
+        "fr": "Participation d'Electro Minds Club a Inova Expo a Constantine (Avril 2026).",
+        "en": "Electro Minds Club participation at Inova Expo in Constantine (April 2026).",
+        "ar": "مشاركة نادي Electro Minds في معرض ومسابقات Inova Expo بقسنطينة (أفريل 2026)."
+      },
+      "cover": "/images/competitions/inova-expo/inova-11.jpg",
+      "photos": [
+        "/images/competitions/inova-expo/inova-11.jpg",
+        "/images/competitions/inova-expo/inova-cover.jpg",
+        "/images/competitions/inova-expo/inova-01.jpg",
+        "/images/competitions/inova-expo/inova-02.jpg",
+        "/images/competitions/inova-expo/inova-03.jpg",
+        "/images/competitions/inova-expo/inova-04.jpg",
+        "/images/competitions/inova-expo/inova-05.jpg",
+        "/images/competitions/inova-expo/inova-06.jpg",
+        "/images/competitions/inova-expo/inova-07.jpg",
+        "/images/competitions/inova-expo/inova-08.jpg",
+        "/images/competitions/inova-expo/inova-09.jpg",
+        "/images/competitions/inova-expo/inova-10.jpg",
+        "/images/competitions/inova-expo/inova-12.jpg",
+        "/images/competitions/inova-expo/inova-13.jpg",
+        "/images/competitions/inova-expo/inova-14.jpg",
+        "/images/competitions/inova-expo/inova-15.jpg",
+        "/images/competitions/inova-expo/inova-16.jpg",
+        "/images/competitions/inova-expo/inova-17.jpg",
+        "/images/competitions/inova-expo/inova-18.jpg",
+        "/images/competitions/inova-expo/inova-19.jpg",
+        "/images/competitions/inova-expo/inova-20.jpg"
+      ]
+    },
+    {
+      "id": "comp-09",
+      "number": "09",
+      "wilaya": "Ouargla",
+      "thematic": "Ignite Algeria",
+      "date": "",
+      "title": {
+        "fr": "Ignite Algeria — Ouargla",
+        "en": "Ignite Algeria — Ouargla",
+        "ar": "Ignite Algeria — ورقلة"
+      },
+      "summary": {
+        "fr": "Participation d'Electro Minds Club a Ignite Algeria a Ouargla.",
+        "en": "Electro Minds Club participation at Ignite Algeria in Ouargla.",
+        "ar": "مشاركة النادي في تظاهرة Ignite Algeria بورقلة."
+      },
+      "cover": "",
+      "photos": []
+    },
+    {
+      "id": "comp-10",
+      "number": "10",
+      "wilaya": "Setif",
+      "thematic": "Startup Ideation",
+      "date": "",
+      "title": {
+        "fr": "Startup Ideation — Setif",
+        "en": "Startup Ideation — Setif",
+        "ar": "Startup Ideation — سطيف"
+      },
+      "summary": {
+        "fr": "Competition d'ideation et startups technologiques a Setif.",
+        "en": "Tech startup ideation competition in Setif.",
+        "ar": "مسابقة أفكار الشركات الناشئة بسطيف."
+      },
+      "cover": "",
+      "photos": []
+    },
+    {
+      "id": "comp-11",
+      "number": "11",
+      "wilaya": "Algiers",
+      "thematic": "AST Festival",
+      "date": "11/2026",
+      "location": "Algiers",
+      "category": "National Festival & Competition",
+      "title": {
+        "fr": "11 — AST Festival (Algiers)",
+        "en": "11 — AST Festival (Algiers)",
+        "ar": "11 — مهرجان AST (الجزائر العاصمة)"
+      },
+      "summary": {
+        "fr": "Participation d'Electro Minds Club a l'AST Festival a Alger (Novembre 2026).",
+        "en": "Electro Minds Club participation at AST Festival in Algiers (November 2026).",
+        "ar": "مشاركة نادي Electro Minds في مهرجان AST بالجزائر العاصمة (نوفمبر 2026)."
+      },
+      "cover": "/images/competitions/ast-festival/ast-17.jpg",
+      "photos": [
+        "/images/competitions/ast-festival/ast-17.jpg",
+        "/images/competitions/ast-festival/ast-01.jpg",
+        "/images/competitions/ast-festival/ast-02.jpg",
+        "/images/competitions/ast-festival/ast-03.jpg",
+        "/images/competitions/ast-festival/ast-04.jpg",
+        "/images/competitions/ast-festival/ast-05.jpg",
+        "/images/competitions/ast-festival/ast-06.jpg",
+        "/images/competitions/ast-festival/ast-07.jpg",
+        "/images/competitions/ast-festival/ast-08.jpg",
+        "/images/competitions/ast-festival/ast-09.jpg",
+        "/images/competitions/ast-festival/ast-10.jpg",
+        "/images/competitions/ast-festival/ast-11.jpg",
+        "/images/competitions/ast-festival/ast-12.jpg",
+        "/images/competitions/ast-festival/ast-13.jpg",
+        "/images/competitions/ast-festival/ast-14.jpg",
+        "/images/competitions/ast-festival/ast-15.jpg",
+        "/images/competitions/ast-festival/ast-16.jpg",
+        "/images/competitions/ast-festival/ast-18.jpg",
+        "/images/competitions/ast-festival/ast-19.jpg",
+        "/images/competitions/ast-festival/ast-20.jpg"
+      ]
+    }
+  ],
+  "bootcamps": [
+    {
+      "id": "bc-01",
+      "edition": "Bootcamp 01",
+      "year": "2023",
+      "duration": "3 Days",
+      "location": "University of Bordj Bou Arreridj",
+      "category": "Arduino & Electronics",
+      "title": {
+        "fr": "Bootcamp 01 — Electronics & Arduino Foundations",
+        "en": "Bootcamp 01 — Electronics & Arduino Foundations",
+        "ar": "Bootcamp 01 — Electronics & Arduino Foundations"
+      },
+      "summary": {
+        "fr": "First edition of Electro Minds Club hands-on electronics and Arduino engineering bootcamp at University of BBA.",
+        "en": "First edition of Electro Minds Club hands-on electronics and Arduino engineering bootcamp at University of BBA.",
+        "ar": "First edition of Electro Minds Club hands-on electronics and Arduino engineering bootcamp at University of BBA."
+      },
+      "cover": "/images/bootcamps/bootcamp-01/bc01-cover.jpg",
+      "photos": [
+        "/images/bootcamps/bootcamp-01/bc01-cover.jpg"
+      ],
+      "highlights": [
+        "Hands-on electronics, sensors & Arduino foundations",
+        "Team-based breadboard circuit design & coding labs",
+        "Guided first hardware prototypes built by BBA students"
+      ]
+    },
+    {
+      "id": "bc-02",
+      "edition": "Bootcamp 02",
+      "year": "2024",
+      "duration": "3 Days",
+      "location": "University of Bordj Bou Arreridj — Partner: Erinov",
+      "category": "Arduino & Robotics",
+      "title": {
+        "fr": "Bootcamp 02 — Arduino Bootcamp (Electro Minds x Erinov)",
+        "en": "Bootcamp 02 — Arduino Bootcamp (Electro Minds x Erinov)",
+        "ar": "المعسكر التدريبي 02 — معسكر أردوينو (Electro Minds x Erinov)"
+      },
+      "summary": {
+        "fr": "Edition intensive de 3 jours consacree a Arduino et la robotique pratique en partenariat avec Erinov.",
+        "en": "3-day intensive Arduino and robotics bootcamp organized by Electro Minds Club in partnership with Erinov.",
+        "ar": "معسكر تدريبي مكثف لمدة 3 أيام حول أردوينو والروبوتيك بالشراكة مع مؤسسة Erinov."
+      },
+      "cover": "/images/bootcamps/bootcamp-02/bc02-10.jpg",
+      "photos": [
+        "/images/bootcamps/bootcamp-02/bc02-10.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-01.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-02.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-03.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-04.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-05.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-06.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-07.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-08.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-09.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-11.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-12.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-13.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-14.jpg",
+        "/images/bootcamps/bootcamp-02/bc02-15.jpg"
+      ],
+      "highlights": [
+        "3-day intensive Arduino & robotics sprint in partnership with Erinov",
+        "ELEGOO UNO R3 starter kits & Erinov Smart Car Kits for every team",
+        "Live mentoring, breadboard circuit labs & final team presentations"
+      ]
+    },
+    {
+      "id": "bc-03",
+      "edition": "Bootcamp 03",
+      "year": "2025",
+      "duration": "3 Days",
+      "location": "University of Bordj Bou Arreridj",
+      "category": "Arduino Bootcamp",
+      "title": {
+        "fr": "Bootcamp 03 — Arduino Bootcamp (3e Edition)",
+        "en": "Bootcamp 03 — Arduino Bootcamp (3rd Edition)",
+        "ar": "المعسكر التدريبي 03 — معسكر أردوينو (الطبعة الثالثة)"
+      },
+      "summary": {
+        "fr": "Troisieme edition intensive de 3 jours avec kits Arduino Electro Minds, sprint chronometre par equipes et remise des certificats.",
+        "en": "3rd edition intensive 3-day Arduino Bootcamp featuring official Electro Minds hardware kits, timed team prototyping sprints, and final certificate awards.",
+        "ar": "الطبعة الثالثة من معسكر أردوينو المكثف لمدة 3 أيام بحقائب تدريبية خاصة بالنادي وتحديات الفرق وتسليم الشهادات."
+      },
+      "cover": "/images/bootcamps/bootcamp-03/bc03-01.jpg",
+      "photos": [
+        "/images/bootcamps/bootcamp-03/bc03-01.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-02.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-03.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-04.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-05.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-06.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-07.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-08.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-09.jpg",
+        "/images/bootcamps/bootcamp-03/bc03-10.jpg"
+      ],
+      "highlights": [
+        "3-day hands-on Arduino Bootcamp with official Electro Minds hardware kits",
+        "Timed team prototyping sprint, sensor wiring & Day 3 builds",
+        "Final hardware demos & official certificate awards ceremony"
+      ]
+    },
+    {
+      "id": "bc-04",
+      "edition": "Bootcamp 04",
+      "year": "2026",
+      "duration": "2 Days (Nov 2026)",
+      "location": "ESTIN — Bejaia",
+      "category": "ESP32 & IoT",
+      "title": {
+        "fr": "Bootcamp 04 — ESP32 & IoT Bootcamp (ESTIN Bejaia)",
+        "en": "Bootcamp 04 — ESP32 & IoT Bootcamp (ESTIN Bejaia)",
+        "ar": "المعسكر التدريبي 04 — معسكر ESP32 وإنترنت الأشياء (ESTIN بجاية)"
+      },
+      "summary": {
+        "fr": "Bootcamp intensif ESP32 et IoT anime par Electro Minds Club a l'ESTIN Bejaia avec ateliers embarques, demos materiels et remise de certificats d'appreciation.",
+        "en": "Intensive ESP32 & IoT Bootcamp delivered by Electro Minds Club at ESTIN Bejaia, featuring hands-on labs, hardware demos, and official Certificates of Appreciation.",
+        "ar": "معسكر تدريبي مكثف حول ESP32 وإنترنت الأشياء نظمه النادي بالمدرسة العليا ESTIN بجاية مع ورشات تطبيقية وشهادات تقدير."
+      },
+      "cover": "/images/bootcamps/bootcamp-04/bc04-01.jpg",
+      "photos": [
+        "/images/bootcamps/bootcamp-04/bc04-01.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-02.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-03.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-04.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-05.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-06.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-07.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-08.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-09.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-10.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-11.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-12.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-13.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-14.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-15.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-16.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-17.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-18.jpg",
+        "/images/bootcamps/bootcamp-04/bc04-19.png",
+        "/images/bootcamps/bootcamp-04/bc04-20.png"
+      ],
+      "highlights": [
+        "Inter-university ESP32 & IoT Bootcamp hosted at ESTIN Bejaia (Nov 2026)",
+        "Hands-on ESP32 workshops, embedded labs & Electro Minds hardware showcase",
+        "Official Certificates of Appreciation awarded by the Director of ESTIN"
+      ]
+    }
+  ],
+  "weeklyWorkshops": [
+    {
+      "id": "ww-06",
+      "year": "2026",
+      "season": "2025/2026",
+      "episode": "WW-06",
+      "date": "2026-11-25",
+      "topic": "ESP32 & POV LED",
+      "mentor": "Technical Cell EMC",
+      "location": "Electronics Faculty Top Floor, Univ-BBA",
+      "instagramUrl": "https://www.instagram.com/electro_minds_club/",
+      "title": {
+        "fr": "Weekly Workshop #06 — Afficheur Rotatif POV LED avec ESP32",
+        "en": "Weekly Workshop #06 — ESP32 Persistence of Vision LED Display",
+        "ar": "الورشة الأسبوعية #06 — شاشة العرض الدوراني POV بـ ESP32"
+      },
+      "summary": {
+        "fr": "Atelier hebdomadaire consacre a la persistance retinienne, aux timers rapides ESP32 et a la synchronisation de matrices LED rotatives.",
+        "en": "Weekly session dedicated to persistence of vision, high-speed ESP32 timers, and rotating LED matrix synchronization.",
+        "ar": "ورشة أسبوعية حول برمجة المؤقتات السريعة بمتحكم ESP32 لشاشة العرض الدوراني."
+      },
+      "cover": "/images/projects/pov-display/pov-display.svg",
+      "photos": [
+        "/images/projects/pov-display/pov-display.svg"
+      ]
+    },
+    {
+      "id": "ww-05",
+      "year": "2026",
+      "season": "2025/2026",
+      "episode": "WW-05",
+      "date": "2026-11-14",
+      "topic": "Dual Arduino & IoT",
+      "mentor": "Ramy Ounnoughene & Tech Team",
+      "location": "Electronics Faculty Top Floor, Univ-BBA",
+      "instagramUrl": "https://www.instagram.com/electro_minds_club/",
+      "title": {
+        "fr": "Weekly Workshop #05 — Architecture Smart Home Double Arduino",
+        "en": "Weekly Workshop #05 — Dual Arduino Uno Smart Home Architecture",
+        "ar": "الورشة الأسبوعية #05 — هندسة المنزل الذكي بلوحتي أردوينو"
+      },
+      "summary": {
+        "fr": "Montage pratique du systeme de securite domestique : digicode, capteur gaz, ecran LCD I2C, servomoteurs et separation securite/automatisme.",
+        "en": "Hands-on build of the modular smart home system: keypad access, gas sensing, I2C LCD, servos, and dual-controller coordination.",
+        "ar": "تطبيق عملي لبناء نظام أمان وأتمتة المنزل بلوحة مفاتيح وحساسات الغاز والحرارة."
+      },
+      "cover": "/images/projects/smart-home/smart-home-diagram.png",
+      "photos": [
+        "/images/projects/smart-home/smart-home-diagram.png"
+      ]
+    },
+    {
+      "id": "ww-04",
+      "year": "2026",
+      "season": "2025/2026",
+      "episode": "WW-04",
+      "date": "2026-10-29",
+      "topic": "KiCad & PCB",
+      "mentor": "Hardware Design Cell EMC",
+      "location": "Electronics Faculty Top Floor, Univ-BBA",
+      "instagramUrl": "https://www.instagram.com/electro_minds_club/",
+      "title": {
+        "fr": "Weekly Workshop #04 — Conception Schematique & Routage KiCad",
+        "en": "Weekly Workshop #04 — KiCad Schematic Capture & PCB Routing",
+        "ar": "الورشة الأسبوعية #04 — تصميم المخططات والدارات المطبوعة KiCad"
+      },
+      "summary": {
+        "fr": "Initiation pratique a KiCad : creation d'empreintes, routage propre des pistes d'alimentation et preparation des fichiers de fabrication.",
+        "en": "Practical KiCad lab covering footprints, power rail routing best practices, and manufacturing file preparation.",
+        "ar": "تطبيق عملي لبرنامج KiCad لتوجيه المسارات وتحضير ملفات التصنيع."
+      },
+      "cover": "/images/workshops/workshop-pcb.svg",
+      "photos": [
+        "/images/workshops/workshop-pcb.svg"
+      ]
+    },
+    {
+      "id": "ww-03",
+      "year": "2025",
+      "season": "2024/2025",
+      "episode": "WW-03",
+      "date": "2025-11-06",
+      "topic": "Instrumentation & Soldering",
+      "mentor": "Lab Operations Cell EMC",
+      "location": "Electronics Faculty Top Floor, Univ-BBA",
+      "instagramUrl": "https://www.instagram.com/electro_minds_club/",
+      "title": {
+        "fr": "Weekly Workshop #03 — Soudure Electronique, Multimetre & Oscilloscope",
+        "en": "Weekly Workshop #03 — Soldering, Multimeter & Oscilloscope Diagnostics",
+        "ar": "الورشة الأسبوعية #03 — اللحام الإلكتروني والقياس براسم الإشارة"
+      },
+      "summary": {
+        "fr": "Maitrise des instruments de laboratoire : brasure propre, diagnostic de pannes et observation de signaux PWM a l'oscilloscope.",
+        "en": "Mastering core electronics lab skills: clean solder joints, fault tracing, and oscilloscope PWM signal inspection.",
+        "ar": "إتقان مهارات المخبر: اللحام الاحترافي وتتبع الأعطال وفحص إشارات PWM."
+      },
+      "cover": "/images/bootcamps/bootcamp-embedded.svg",
+      "photos": [
+        "/images/bootcamps/bootcamp-embedded.svg"
+      ]
+    },
+    {
+      "id": "ww-02",
+      "year": "2025",
+      "season": "2024/2025",
+      "episode": "WW-02",
+      "date": "2025-03-19",
+      "topic": "Power Electronics",
+      "mentor": "Power & RF Team EMC",
+      "location": "Electronics Lab, Univ-BBA",
+      "instagramUrl": "https://www.instagram.com/electro_minds_club/",
+      "title": {
+        "fr": "Weekly Workshop #02 — Solid-State Tesla Coil & MOSFET IRF540",
+        "en": "Weekly Workshop #02 — Solid-State Tesla Coil & IRF540 Power Stage",
+        "ar": "الورشة الأسبوعية #02 — ملف تسلا الإلكتروني وترانزستور IRF540"
+      },
+      "summary": {
+        "fr": "Etude du schema officiel Solid-State Tesla Coil du club (MOSFET IRF540, condensateur 1uF, 500 spires, 12V/3A) et consignes de securite electromagnetique.",
+        "en": "Circuit analysis and assembly of the club Solid-State Tesla Coil (IRF540 MOSFET, 1uF capacitor, 500-turn secondary, 12V/3A) with RF safety checks.",
+        "ar": "تحليل وتركيب دارة ملف تسلا بترانزستور IRF540 مع إجراءات السلامة الكهرومغناطيسية."
+      },
+      "cover": "/images/projects/tesla-coil/tesla-coil-circuit.png",
+      "photos": [
+        "/images/projects/tesla-coil/tesla-coil-circuit.png"
+      ]
+    },
+    {
+      "id": "ww-01",
+      "year": "2024",
+      "season": "2023/2024",
+      "episode": "WW-01",
+      "date": "2024-11-02",
+      "topic": "Robotics & Control",
+      "mentor": "Robotics Cell EMC",
+      "location": "Electronics Faculty Top Floor, Univ-BBA",
+      "instagramUrl": "https://www.instagram.com/electro_minds_club/",
+      "title": {
+        "fr": "Weekly Workshop #01 — Robots Suiveurs de Ligne & Regulation PID",
+        "en": "Weekly Workshop #01 — Line-Follower Robots & PID Control",
+        "ar": "الورشة الأسبوعية #01 — روبوتات تتبع الخط والتحكم PID"
+      },
+      "summary": {
+        "fr": "Integration de barrettes de capteurs infrarouges, ponts en H L298N et reglage des parametres PID pour les courses de robotique.",
+        "en": "Integrating IR sensor arrays, L298N motor drivers, and PID tuning for university line-follower competitions.",
+        "ar": "تركيب حساسات الأشعة تحت الحمراء وضبط متحكم PID لسباقات تتبع الخط."
+      },
+      "cover": "/images/events/event-robotics-expo.svg",
+      "photos": [
+        "/images/events/event-robotics-expo.svg"
+      ]
+    }
+  ],
+  "outings": [
+    {
+      "id": "trip-sonelgaz",
+      "company": "Sonalgaz",
+      "sector": "Energy",
+      "location": "Ras Djinet (SPE), Boumerdes",
+      "title": {
+        "fr": "Sonalgaz",
+        "en": "Sonalgaz",
+        "ar": "سونلغاز"
+      },
+      "summary": {
+        "fr": "Centrale Cycle Combine de Ras Djinet.",
+        "en": "Ras Djinet Combined-Cycle Power Plant.",
+        "ar": "محطة توليد الكهرباء ذات الدورة المركبة برأس جنات."
+      },
+      "cover": "/images/scientific-trips/sonelgaz/sonelgaz-1.jpg",
+      "photos": [
+        "/images/scientific-trips/sonelgaz/sonelgaz-1.jpg",
+        "/images/scientific-trips/sonelgaz/sonelgaz-2.jpg",
+        "/images/scientific-trips/sonelgaz/sonelgaz-3.jpg",
+        "/images/scientific-trips/sonelgaz/sonelgaz-4.jpg",
+        "/images/scientific-trips/sonelgaz/sonelgaz-5.jpg"
+      ],
+      "highlights": [
+        "Combined-cycle gas & steam turbine power generation (SPE)",
+        "3D power plant scale model & interactive synoptic panel",
+        "Guided exterior tour of boilers, stacks & high-voltage units"
+      ]
+    },
+    {
+      "id": "trip-geant",
+      "company": "Geant Electronics",
+      "sector": "Electronics",
+      "location": "Bordj Bou Arreridj",
+      "title": {
+        "fr": "Geant Electronics",
+        "en": "Geant Electronics",
+        "ar": "جيون إلكترونيكس"
+      },
+      "summary": {
+        "fr": "Lignes de production et assemblage.",
+        "en": "Electronics assembly & production lines.",
+        "ar": "خطوط التصنيع والتجميع الإلكتروني."
+      },
+      "cover": "/images/scientific-trips/geant-electronics/geant-1.jpg",
+      "photos": [
+        "/images/scientific-trips/geant-electronics/geant-1.jpg"
+      ],
+      "highlights": [
+        "Automated electronic assembly & SMT production lines",
+        "Quality control laboratories & hardware testing",
+        "Technical exchange with Geant factory engineers"
+      ]
+    },
+    {
+      "id": "trip-condor",
+      "company": "Condor Electronics",
+      "sector": "Electronics",
+      "location": "Bordj Bou Arreridj",
+      "title": {
+        "fr": "Condor Electronics",
+        "en": "Condor Electronics",
+        "ar": "كوندور إلكترونيكس"
+      },
+      "summary": {
+        "fr": "Fabrication electronique et R&D.",
+        "en": "Electronics manufacturing & R&D.",
+        "ar": "التصنيع الإلكتروني والبحث والتطوير."
+      },
+      "cover": "/images/scientific-trips/condor-electronics/condor-1.jpg",
+      "photos": [
+        "/images/scientific-trips/condor-electronics/condor-1.jpg"
+      ],
+      "highlights": [
+        "Large-scale electronics manufacturing in Bordj Bou Arreridj",
+        "Industrial automation lines & R&D workshops",
+        "Bridging engineering studies with local industry"
+      ]
+    },
+    {
+      "id": "trip-raf-cp2k",
+      "company": "Raf-CP2K",
+      "sector": "Petrochemical",
+      "location": "Skikda",
+      "title": {
+        "fr": "Raf-CP2K",
+        "en": "Raf-CP2K",
+        "ar": "Raf-CP2K"
+      },
+      "summary": {
+        "fr": "Complexe petrochimique CP2K de Skikda.",
+        "en": "Skikda CP2K Petrochemical Complex.",
+        "ar": "المركب البتروكيميائي CP2K سكيكدة."
+      },
+      "cover": "/images/scientific-trips/raf-cp2k/cp2k-1.jpg",
+      "photos": [
+        "/images/scientific-trips/raf-cp2k/cp2k-1.jpg"
+      ],
+      "highlights": [
+        "Industrial instrumentation & DCS/SCADA process control",
+        "Petrochemical refining units & industrial safety systems",
+        "Real-world sensor & automation engineering tour in Skikda"
+      ]
+    },
+    {
+      "id": "trip-sonatrach",
+      "company": "Sonatrach",
+      "sector": "Energy & Safety",
+      "location": "Algeria",
+      "title": {
+        "fr": "Sonatrach",
+        "en": "Sonatrach",
+        "ar": "سوناطراك"
+      },
+      "summary": {
+        "fr": "Systemes Triconex et instrumentation.",
+        "en": "Triconex SIS & industrial instrumentation.",
+        "ar": "أنظمة الأمان Triconex والقياس الصناعي."
+      },
+      "cover": "/images/scientific-trips/sonatrach/sonatrach-1.jpg",
+      "photos": [
+        "/images/scientific-trips/sonatrach/sonatrach-1.jpg",
+        "/images/scientific-trips/sonatrach/sonatrach-2.jpg",
+        "/images/scientific-trips/sonatrach/sonatrach-3.jpg"
+      ],
+      "highlights": [
+        "Triconex Triple Modular Redundant (TMR) safety racks",
+        "Intrinsically safe tachometer, temperature & proximitor I/O",
+        "High-reliability industrial automation & electrical control"
+      ]
+    },
+    {
+      "id": "trip-ens-messaoud-zeghar",
+      "company": "Ecole Superieure Messaoud Zeghar",
+      "sector": "Academic Exchange",
+      "location": "Setif",
+      "title": {
+        "fr": "Ecole Superieure Messaoud Zeghar",
+        "en": "Ecole Superieure Messaoud Zeghar",
+        "ar": "المدرسة العليا للأساتذة مسعود زغار"
+      },
+      "summary": {
+        "fr": "Exposition scientifique et demo robotique.",
+        "en": "Scientific exhibition & robotics demo.",
+        "ar": "معرض علمي وعرض للروبوتيك."
+      },
+      "cover": "/images/scientific-trips/ens-messaoud-zeghar/ens-1.jpg",
+      "photos": [
+        "/images/scientific-trips/ens-messaoud-zeghar/ens-1.jpg",
+        "/images/scientific-trips/ens-messaoud-zeghar/ens-2.jpg",
+        "/images/scientific-trips/ens-messaoud-zeghar/ens-3.jpg",
+        "/images/scientific-trips/ens-messaoud-zeghar/ens-4.jpg"
+      ],
+      "highlights": [
+        "Electro Minds exhibition booth & live robotic arm demo",
+        "Official ENS Messaoud Zeghar Certificate of Participation",
+        "Inter-university scientific exchange in Setif"
+      ]
+    }
+  ],
+  "membersOfMonth": [],
+  "projects": [
+    {
+      "id": "proj-robotic-arm",
+      "name": "Wireless 6-DOF Robotic Arm",
+      "repo": "ROBOTIC-ARM",
+      "year": "2026",
+      "updatedAt": "2026-11-27",
+      "url": "https://github.com/ElectroMindsClub/ROBOTIC-ARM",
+      "language": "C++ / ESP32",
+      "category": "Robotics",
+      "cover": "/images/projects/robotic-arm/robotic-arm-1.jpg",
+      "photos": [
+        "/images/projects/robotic-arm/robotic-arm-1.jpg",
+        "/images/projects/robotic-arm/robotic-arm-2.jpg",
+        "/images/projects/robotic-arm/robotic-arm-3.jpg",
+        "/images/projects/robotic-arm/robotic-arm-4.jpg",
+        "/images/projects/robotic-arm/robotic-arm-5.jpg",
+        "/images/projects/robotic-arm/robotic-arm-6.jpg",
+        "/images/projects/robotic-arm/robotic-arm-7.jpg",
+        "/images/projects/robotic-arm/robotic-arm-8.jpg"
+      ],
+      "files": [
+        "sketch_nov23a.ino",
+        "4_6021862650881780411.stl",
+        "Fich Technique ROBOTIC ARM..pdf",
+        "Enregistrement de l'ecran 2026-11-22 235124.mp4"
+      ],
+      "description": {
+        "fr": "Bras robotique sans fil 6 axes pilote par ESP32 (NodeMCU-32S Type-C) et driver PWM I2C PCA9685, avec memoire flash Preferences et interface Web offline trilingue (AR/EN/FR) incluant joystick 2D, visualisation cinematique live et relecture de sequences.",
+        "en": "Wireless 6-DOF robotic arm driven by an ESP32 (NodeMCU-32S Type-C) and PCA9685 I2C PWM driver, featuring C++ firmware, Preferences flash storage, and an offline trilingual web UI (AR/EN/FR) with sliders, 2D joystick, live kinematic view, and sequence playback.",
+        "ar": "ذراع روبوتية لاسلكية بست درجات حرية تعمل بمتحكم ESP32 ومشغل PCA9685 مع واجهة ويب ثلاثية اللغات."
+      },
+      "tags": [
+        "ESP32",
+        "PCA9685",
+        "Web UI AR/EN/FR",
+        "3D STL",
+        "8 Photos"
+      ]
+    },
+    {
+      "id": "proj-smart-home",
+      "name": "Smart House Security & Automation",
+      "repo": "SMART-HOME",
+      "year": "2026",
+      "updatedAt": "2026-11-29",
+      "url": "https://github.com/ElectroMindsClub/SMART-HOME",
+      "language": "C++ / Dual Arduino Uno",
+      "category": "IoT & Security",
+      "cover": "/images/projects/smart-home/smart-home-diagram.png",
+      "photos": [
+        "/images/projects/smart-home/smart-home-diagram.png"
+      ],
+      "files": [
+        "SOFTWARE/FIRWARE/smart_home_code.ino",
+        "SOFTWARE/FIRWARE/smart_home_code_arduino2.ino",
+        "HARDWERE/SCHEMATICS/Smart_House_Arduino1.kicad_sch",
+        "HARDWERE/SCHEMATICS/Smart_House_arduino2.kicad_sch",
+        "DOCUMENTATION/smart_house_document.pdf"
+      ],
+      "description": {
+        "fr": "Prototype modulaire de maison intelligente sur deux Arduino Uno : la premiere carte gere la securite et les capteurs (gaz, temperature, humidite, digicode) et la seconde pilote l'automatisme, les servomoteurs et l'eclairage.",
+        "en": "Modular smart home prototype built on dual Arduino Uno boards splitting security/environmental sensing (gas, temp, humidity, keypad) and actuator automation with full KiCad schematics.",
+        "ar": "نموذج منزل ذكي يعتمد على لوحتي أردوينو للأمان والمراقبة البيئية والأتمتة مع مخططات KiCad."
+      },
+      "tags": [
+        "Dual Arduino Uno",
+        "KiCad Schematics",
+        "Keypad & Gas",
+        "BOM"
+      ]
+    },
+    {
+      "id": "proj-production-line",
+      "name": "Automated Production Line Prototype",
+      "repo": "PRODUCTION-LINE-PROTOTYPE",
+      "year": "2026",
+      "updatedAt": "2026-11-29",
+      "url": "https://github.com/ElectroMindsClub/PRODUCTION-LINE-PROTOTYPE",
+      "language": "C++ / Automation",
+      "category": "Industry 4.0",
+      "cover": "/images/projects/production-line/production-line.svg",
+      "photos": [
+        "/images/projects/production-line/production-line.svg"
+      ],
+      "files": [
+        "SOFTWERE/Industrial_line.ino",
+        "HARDWERE/Electrical schematics.pdf",
+        "HARDWERE/BOM.pdf",
+        "DOCUMENTATION/TECHNICAL CARD.pdf"
+      ],
+      "description": {
+        "fr": "Maquette de chaine de production industrielle automatisee comprenant firmware C++, schemas electriques, nomenclature BOM et fiche technique complete.",
+        "en": "Automated industrial production line prototype including C++ control firmware, electrical schematics, bill of materials (BOM), and full technical card.",
+        "ar": "نموذج لخط إنتاج صناعي آلي يتضمن البرمجيات والمخططات الكهربائية وقائمة المكونات."
+      },
+      "tags": [
+        "Industrial Automation",
+        "C++ Firmware",
+        "Electrical Schematics",
+        "BOM"
+      ]
+    },
+    {
+      "id": "proj-pov-display",
+      "name": "ESP32 Persistence of Vision (POV) Display",
+      "repo": "-POV-Display-",
+      "year": "2026",
+      "updatedAt": "2026-11-27",
+      "url": "https://github.com/ElectroMindsClub/-POV-Display-",
+      "language": "C++ / ESP32",
+      "category": "Embedded & Optoelectronics",
+      "cover": "/images/projects/pov-display/pov-display.svg",
+      "photos": [
+        "/images/projects/pov-display/pov-display.svg"
+      ],
+      "files": [
+        "povcodefinale01.ino",
+        "FICHE TECHNIQUE POV DISPLAY.pdf",
+        "_Documentation.pdf"
+      ],
+      "description": {
+        "fr": "Systeme LED rotatif exploitant la persistance retinienne (POV) pour afficher caracteres, messages et motifs lumineux dans l'espace, pilote par microcontroleur ESP32.",
+        "en": "Rotating LED system exploiting persistence of vision to display floating characters, messages, and light patterns, controlled by an ESP32 microcontroller.",
+        "ar": "نظام LED دوراني يعتمد على بقاء الصورة في العين لعرض النصوص والأشكال بمتحكم ESP32."
+      },
+      "tags": [
+        "ESP32",
+        "POV LED",
+        "High-Speed Timers",
+        "Technical Card"
+      ]
+    },
+    {
+      "id": "proj-traffic-light",
+      "name": "Automatic Traffic Light System",
+      "repo": "Automatic-Traffic-Light-System-",
+      "year": "2026",
+      "updatedAt": "2026-11-27",
+      "url": "https://github.com/ElectroMindsClub/Automatic-Traffic-Light-System-",
+      "language": "Embedded C / Hardware",
+      "category": "Smart Infrastructure",
+      "cover": "/images/projects/traffic-light/traffic-light.svg",
+      "photos": [
+        "/images/projects/traffic-light/traffic-light.svg"
+      ],
+      "files": [
+        "Software.zip",
+        "Hardware.zip",
+        "Documentation.zip"
+      ],
+      "description": {
+        "fr": "Systeme embarque de regulation automatique des feux de circulation livre avec packages complets Software, Hardware et Documentation.",
+        "en": "Embedded automatic traffic light controller packaged with complete Software, Hardware, and Documentation archives.",
+        "ar": "نظام مدمج للتحكم الآلي في إشارات المرور مع ملفات البرمجيات والهاردوير والتوثيق."
+      },
+      "tags": [
+        "Traffic Control",
+        "Hardware Archive",
+        "Embedded Systems"
+      ]
+    },
+    {
+      "id": "proj-tesla-coil",
+      "name": "Solid-State Tesla Coil",
+      "repo": "Solid-State-Tesla-Coil",
+      "year": "2024",
+      "updatedAt": "2024-04-25",
+      "url": "https://github.com/ElectroMindsClub/Solid-State-Tesla-Coil",
+      "language": "Power Electronics",
+      "category": "High Voltage & RF",
+      "cover": "/images/projects/tesla-coil/tesla-coil-circuit.png",
+      "photos": [
+        "/images/projects/tesla-coil/tesla-coil-circuit.png"
+      ],
+      "files": [
+        "tesla coil circuit.png",
+        "README.md"
+      ],
+      "description": {
+        "fr": "Bobine Tesla a etat solide construite autour d'un MOSFET IRF540, condensateur 1uF, primaire 1 spire, secondaire 500 spires (diametre 1.9mm) et alimentation 12V/3A.",
+        "en": "Solid-state Tesla coil built with an IRF540 MOSFET, 1uF capacitor, 1-turn primary, 500-turn secondary (1.9mm wire), and 12V/3A power supply.",
+        "ar": "ملف تسلا إلكتروني مبني بترانزستور IRF540 ومكثف 1uF وملف ثانوي من 500 لفة."
+      },
+      "tags": [
+        "MOSFET IRF540",
+        "12V/3A",
+        "500 Turns",
+        "Circuit Schematic"
+      ]
+    },
+    {
+      "id": "proj-smart-farm",
+      "name": "IoT Smart Farm",
+      "repo": "Smart-Farm",
+      "year": "2024",
+      "updatedAt": "2024-09-02",
+      "url": "https://github.com/ElectroMindsClub/Smart-Farm",
+      "language": "IoT / Embedded",
+      "category": "Smart Agriculture",
+      "cover": "/images/projects/smart-farm/smart-farm.svg",
+      "photos": [
+        "/images/projects/smart-farm/smart-farm.svg"
+      ],
+      "files": [
+        "README.md"
+      ],
+      "description": {
+        "fr": "Projet d'agriculture intelligente connectee combinant surveillance de l'humidite du sol, controle climatique et irrigation automatisee.",
+        "en": "Connected smart agriculture system combining soil moisture sensing, climate telemetry, and automated irrigation control.",
+        "ar": "مشروع الزراعة الذكية لمراقبة رطوبة التربة والمناخ والري الآلي."
+      },
+      "tags": [
+        "Smart Agriculture",
+        "IoT Sensors",
+        "Auto Irrigation"
+      ]
+    }
+  ],
+  "statistics": {
+    "kpis": {
+      "activeMembers": 500,
+      "vipMembers": 23,
+      "clubOfTheYearAwards": 3,
+      "alumniNetwork": 210,
+      "eventsHosted": 24,
+      "bootcampsRun": 4,
+      "workshopsDelivered": 56,
+      "outingsOrganized": 8,
+      "hardwareProjects": 34,
+      "trainingHours": 420,
+      "datacampScholarships": 85,
+      "nationalAwards": 9,
+      "totalSocialReach": 9470
+    },
+    "yearlyGrowth": [
+      {
+        "year": "2022",
+        "members": 65,
+        "participants": 140,
+        "projects": 5
+      },
+      {
+        "year": "2023",
+        "members": 150,
+        "participants": 380,
+        "projects": 12
+      },
+      {
+        "year": "2024",
+        "members": 260,
+        "participants": 690,
+        "projects": 19
+      },
+      {
+        "year": "2025",
+        "members": 390,
+        "participants": 1050,
+        "projects": 27
+      },
+      {
+        "year": "2026",
+        "members": 500,
+        "participants": 1480,
+        "projects": 34
+      }
+    ],
+    "departmentBreakdown": [
+      {
+        "label": "Embedded & IoT",
+        "count": 46,
+        "color": "#38BDF8"
+      },
+      {
+        "label": "Robotics & Automation",
+        "count": 38,
+        "color": "#22D3EE"
+      },
+      {
+        "label": "Electronics & PCB",
+        "count": 29,
+        "color": "#3B82F6"
+      },
+      {
+        "label": "Power & Control",
+        "count": 19,
+        "color": "#6366F1"
+      },
+      {
+        "label": "AI, Data & Web",
+        "count": 16,
+        "color": "#F59E0B"
+      }
+    ],
+    "activityDistribution": [
+      {
+        "label": "Weekly Workshops",
+        "count": 56,
+        "color": "#38BDF8"
+      },
+      {
+        "label": "Events (2022-2026)",
+        "count": 24,
+        "color": "#3B82F6"
+      },
+      {
+        "label": "Bootcamps",
+        "count": 4,
+        "color": "#22D3EE"
+      },
+      {
+        "label": "Outings & Trips",
+        "count": 8,
+        "color": "#818CF8"
+      },
+      {
+        "label": "Competitions",
+        "count": 11,
+        "color": "#F59E0B"
+      }
+    ],
+    "socialMetrics": [
+      {
+        "platform": "Facebook",
+        "value": 3400,
+        "growth": "+28%"
+      },
+      {
+        "platform": "Instagram",
+        "value": 2100,
+        "growth": "+41%"
+      },
+      {
+        "platform": "TikTok",
+        "value": 1600,
+        "growth": "+63%"
+      },
+      {
+        "platform": "LinkedIn",
+        "value": 1200,
+        "growth": "+35%"
+      },
+      {
+        "platform": "YouTube",
+        "value": 850,
+        "growth": "+22%"
+      },
+      {
+        "platform": "Discord",
+        "value": 320,
+        "growth": "+49%"
+      }
+    ]
+  },
+  "photos": [
+    {
+      "id": "ph-trip-sonelgaz-1",
+      "title": "Sonalgaz — Ras Djinet Group Photo",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonelgaz/",
+      "year": "2025",
+      "date": "2025-02-15",
+      "url": "/images/scientific-trips/sonelgaz/sonelgaz-1.jpg",
+      "caption": "Photo de groupe d'Electro Minds Club devant l'Unite de Production d'Electricite de Ras Djinet 2 Cycle Combine (Sonalgaz).",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-sonelgaz-2",
+      "title": "Sonalgaz — Ras Djinet Combined-Cycle Synoptic",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonelgaz/",
+      "year": "2025",
+      "date": "2025-02-15",
+      "url": "/images/scientific-trips/sonelgaz/sonelgaz-2.jpg",
+      "caption": "Presentation du schema interactif de la Centrale Cycle Combine de Ras Djinet (SPE — Sonalgaz).",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-sonelgaz-3",
+      "title": "Sonalgaz — 3D Scale Power Plant Model",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonelgaz/",
+      "year": "2025",
+      "date": "2025-02-15",
+      "url": "/images/scientific-trips/sonelgaz/sonelgaz-3.jpg",
+      "caption": "Maquette complete de la centrale electrique de Ras Djinet et des chaudieres de recuperation.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-sonelgaz-4",
+      "title": "Sonalgaz — Site Engineering Tour",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonelgaz/",
+      "year": "2025",
+      "date": "2025-02-15",
+      "url": "/images/scientific-trips/sonelgaz/sonelgaz-4.jpg",
+      "caption": "Visite guidee sur le site de production electrique de Ras Djinet avec equipement de securite.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-sonelgaz-5",
+      "title": "Sonalgaz — Ras Djinet Plant Stacks & Pipe Racks",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonelgaz/",
+      "year": "2025",
+      "date": "2025-02-15",
+      "url": "/images/scientific-trips/sonelgaz/sonelgaz-5.jpg",
+      "caption": "Vue exterieure des cheminees et installations industrielles de la centrale Sonalgaz Ras Djinet.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-geant-1",
+      "title": "Geant Electronics — Industrial Visit Group Photo",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/geant-electronics/",
+      "year": "2025",
+      "date": "2025-03-10",
+      "url": "/images/scientific-trips/geant-electronics/geant-1.jpg",
+      "caption": "Delegation d'Electro Minds Club a l'interieur de l'usine Geant Electronics a Bordj Bou Arreridj.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc02-01",
+      "title": "Bootcamp 02 — Arduino Bootcamp Team Photo (Day 3)",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-02/",
+      "year": "2024",
+      "date": "2024-04-20",
+      "url": "/images/bootcamps/bootcamp-02/bc02-01.jpg",
+      "caption": "Electro Minds Club x Erinov — Arduino Bootcamp 02 closing day group photo.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc02-02",
+      "title": "Bootcamp 02 — Day 2 Arduino Bootcamp Stage",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-02/",
+      "year": "2024",
+      "date": "2024-04-19",
+      "url": "/images/bootcamps/bootcamp-02/bc02-02.jpg",
+      "caption": "Welcome to Day 2 of Arduino Bootcamp — Electro Minds Club & Erinov banners.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc02-03",
+      "title": "Bootcamp 02 — ELEGOO UNO R3 Breadboard Lab",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-02/",
+      "year": "2024",
+      "date": "2024-04-19",
+      "url": "/images/bootcamps/bootcamp-02/bc02-03.jpg",
+      "caption": "Hands-on circuit wiring with ELEGOO UNO R3, potentiometer, LED & breadboard.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc02-04",
+      "title": "Bootcamp 02 — Erinov Smart Car Kits & Arduino Boards",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-02/",
+      "year": "2024",
+      "date": "2024-04-19",
+      "url": "/images/bootcamps/bootcamp-02/bc02-04.jpg",
+      "caption": "Hardware table prepared with Arduino boards, breadboards, jumpers & Erinov Smart Car Kit.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc02-05",
+      "title": "Bootcamp 02 — Full Training Hall Session",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-02/",
+      "year": "2024",
+      "date": "2024-04-19",
+      "url": "/images/bootcamps/bootcamp-02/bc02-05.jpg",
+      "caption": "Student teams coding and prototyping together across the Bootcamp 02 hall.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc03-01",
+      "title": "Bootcamp 03 — Certificate Awards & Winning Hardware Build",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-03/",
+      "year": "2025",
+      "date": "2025-02-20",
+      "url": "/images/bootcamps/bootcamp-03/bc03-01.jpg",
+      "caption": "Bootcamp 03 participants receiving official Arduino Bootcamp certificates with their hardware prototype.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc03-02",
+      "title": "Bootcamp 03 — Official Electro Minds Arduino Kit & Day 3 Build",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-03/",
+      "year": "2025",
+      "date": "2025-02-20",
+      "url": "/images/bootcamps/bootcamp-03/bc03-02.jpg",
+      "caption": "Custom Electro Minds Club Arduino Bootcamp hardware kit box, Day 3 notebook, and project enclosure.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc03-03",
+      "title": "Bootcamp 03 — Timed Prototyping Sprint Hall",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-03/",
+      "year": "2025",
+      "date": "2025-02-20",
+      "url": "/images/bootcamps/bootcamp-03/bc03-03.jpg",
+      "caption": "Full training hall with live countdown timer during the Bootcamp 03 team sprint.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc03-04",
+      "title": "Bootcamp 03 — Arduino Uno & Sensor Circuit Wiring",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-03/",
+      "year": "2025",
+      "date": "2025-02-20",
+      "url": "/images/bootcamps/bootcamp-03/bc03-05.jpg",
+      "caption": "Hands-on Arduino Uno, breadboard, and sensor wiring on a student prototype.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc03-05",
+      "title": "Bootcamp 03 — Organizers & Team Portrait",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-03/",
+      "year": "2025",
+      "date": "2025-02-20",
+      "url": "/images/bootcamps/bootcamp-03/bc03-06.jpg",
+      "caption": "Electro Minds Club organizers and participants gathered in front of the Arduino Bootcamp banners.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc04-01",
+      "title": "Bootcamp 04 — ESTIN Bejaia Certificates of Appreciation",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-04/",
+      "year": "2026",
+      "date": "2026-11-20",
+      "url": "/images/bootcamps/bootcamp-04/bc04-01.jpg",
+      "caption": "Electro Minds Club team honored with Certificates of Appreciation by the Director of ESTIN Bejaia during the ESP32 & IoT Bootcamp.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc04-02",
+      "title": "Bootcamp 04 — Electro Minds Booth at ESTIN Bejaia",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-04/",
+      "year": "2026",
+      "date": "2026-11-19",
+      "url": "/images/bootcamps/bootcamp-04/bc04-02.jpg",
+      "caption": "Hardware exhibition table and student technical discussions at ESTIN Bejaia.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc04-03",
+      "title": "Bootcamp 04 — Delegation Departure to ESTIN Bejaia",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-04/",
+      "year": "2026",
+      "date": "2026-11-19",
+      "url": "/images/bootcamps/bootcamp-04/bc04-03.jpg",
+      "caption": "Electro Minds Club delegation ready for departure to ESTIN Bejaia.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc04-04",
+      "title": "Bootcamp 04 — Team Photo at ESTIN Campus Sign",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-04/",
+      "year": "2026",
+      "date": "2026-11-20",
+      "url": "/images/bootcamps/bootcamp-04/bc04-12.jpg",
+      "caption": "Electro Minds Club delegation holding Certificates of Appreciation in front of the ESTIN Bejaia campus sign.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-bc04-05",
+      "title": "Bootcamp 04 — Individual Certificate Presentation at ESTIN",
+      "album": "bootcamps",
+      "albumLabel": "Bootcamps",
+      "pathTag": "/images/bootcamps/bootcamp-04/",
+      "year": "2026",
+      "date": "2026-11-20",
+      "url": "/images/bootcamps/bootcamp-04/bc04-20.png",
+      "caption": "Official IoT Bootcamp Certificate of Appreciation presented at ESTIN Bejaia.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-cp2k-1",
+      "title": "Raf-CP2K Skikda — Refinery & Petrochemical Complex",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/raf-cp2k/",
+      "year": "2025",
+      "date": "2025-04-15",
+      "url": "/images/scientific-trips/raf-cp2k/cp2k-1.jpg",
+      "caption": "Vue reelle d'une raffinerie petrochimique algerienne (Raf-CP2K Skikda).",
+      "credit": "Wikimedia Commons"
+    },
+    {
+      "id": "ph-trip-ens-1",
+      "title": "Ecole Superieure Messaoud Zeghar — Delegation Group Photo",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/ens-messaoud-zeghar/",
+      "year": "2025",
+      "date": "2025-04-10",
+      "url": "/images/scientific-trips/ens-messaoud-zeghar/ens-1.jpg",
+      "caption": "Delegation d'Electro Minds Club a l'Ecole Normale Superieure Messaoud Zeghar (Setif).",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-ens-2",
+      "title": "Ecole Superieure Messaoud Zeghar — Live Robotic Arm Demo",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/ens-messaoud-zeghar/",
+      "year": "2025",
+      "date": "2025-04-10",
+      "url": "/images/scientific-trips/ens-messaoud-zeghar/ens-2.jpg",
+      "caption": "Demonstration en direct du bras robotique et des prototypes Electro Minds au stand ENS.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-ens-3",
+      "title": "Ecole Superieure Messaoud Zeghar — Certificate of Participation",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/ens-messaoud-zeghar/",
+      "year": "2025",
+      "date": "2025-04-10",
+      "url": "/images/scientific-trips/ens-messaoud-zeghar/ens-3.jpg",
+      "caption": "Remise du certificat officiel de participation ENS Messaoud Zeghar a Electro Minds Club.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-ens-4",
+      "title": "Ecole Superieure Messaoud Zeghar — Campus Entrance",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/ens-messaoud-zeghar/",
+      "year": "2025",
+      "date": "2025-04-10",
+      "url": "/images/scientific-trips/ens-messaoud-zeghar/ens-4.jpg",
+      "caption": "Entree officielle de l'Ecole Normale Superieure Messaoud Zeghar.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-sonatrach-1",
+      "title": "Sonatrach — Triconex Industrial Control Rack (Chassis 1-3)",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonatrach/",
+      "year": "2025",
+      "date": "2025-04-20",
+      "url": "/images/scientific-trips/sonatrach/sonatrach-1.jpg",
+      "caption": "Armoire complete de securite industrielle Triconex (Chassis #1, #2 et #3) lors de la visite Sonatrach.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-sonatrach-2",
+      "title": "Sonatrach — Triconex Chassis #1 (3008 / 3503E Modules)",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonatrach/",
+      "year": "2025",
+      "date": "2025-04-20",
+      "url": "/images/scientific-trips/sonatrach/sonatrach-2.jpg",
+      "caption": "Vue rapprochee du Chassis #1 Triconex (alimentations 8312, processeurs 3008 et entrees 3503E).",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-sonatrach-3",
+      "title": "Sonatrach — Barrier Tachometer, Temperature & Proximitor I/O",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/sonatrach/",
+      "year": "2025",
+      "date": "2025-04-20",
+      "url": "/images/scientific-trips/sonatrach/sonatrach-3.jpg",
+      "caption": "Modules de barrieres de securite intrinseque (Tachometer, Temperature & Proximitor I/O).",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-trip-condor-1",
+      "title": "Condor Electronics — Scientific Visit Group Photo",
+      "album": "outings",
+      "albumLabel": "Scientific Trips",
+      "pathTag": "/images/scientific-trips/condor-electronics/",
+      "year": "2025",
+      "date": "2025-03-15",
+      "url": "/images/scientific-trips/condor-electronics/condor-1.jpg",
+      "caption": "Visite scientifique d'Electro Minds Club au complexe Condor Electronics a Bordj Bou Arreridj.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-family-1",
+      "title": "Our New Electro Minds Family (1/4)",
+      "album": "members-of-month",
+      "albumLabel": "Electro Minds Family",
+      "pathTag": "/images/who-we-are/",
+      "year": "2026",
+      "date": "2026-01-10",
+      "url": "/images/who-we-are/family-1.jpg",
+      "caption": "Our New Electro Minds Family — University of Bordj Bou Arreridj.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-family-2",
+      "title": "Our New Electro Minds Family (2/4)",
+      "album": "members-of-month",
+      "albumLabel": "Electro Minds Family",
+      "pathTag": "/images/who-we-are/",
+      "year": "2026",
+      "date": "2026-01-10",
+      "url": "/images/who-we-are/family-2.jpg",
+      "caption": "Electro Minds Club exhibition booth, hardware projects, awards and certificates.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-family-3",
+      "title": "Our New Electro Minds Family (3/4)",
+      "album": "members-of-month",
+      "albumLabel": "Electro Minds Family",
+      "pathTag": "/images/who-we-are/",
+      "year": "2026",
+      "date": "2026-01-10",
+      "url": "/images/who-we-are/family-3.jpg",
+      "caption": "Electro Minds Club team together during Arduino & electronics campus sessions.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-family-4",
+      "title": "Our New Electro Minds Family (4/4)",
+      "album": "members-of-month",
+      "albumLabel": "Electro Minds Family",
+      "pathTag": "/images/who-we-are/",
+      "year": "2026",
+      "date": "2026-01-10",
+      "url": "/images/who-we-are/family-4.jpg",
+      "caption": "Electro Minds Club Arduino Bootcamp & community group portrait.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-founding-1",
+      "title": "First Meeting & Official Creation (2021/2022)",
+      "album": "events",
+      "albumLabel": "Events",
+      "pathTag": "/images/who-we-are/",
+      "year": "2022",
+      "date": "2022-01-01",
+      "url": "/images/who-we-are/founding-story.jpg",
+      "caption": "First Meeting and Official Creation of Electro Minds Club at University of Bordj Bou Arreridj.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-ev-01",
+      "title": "Events Highlight 01",
+      "album": "events",
+      "albumLabel": "Events",
+      "pathTag": "/images/events/highlights/",
+      "year": "2026",
+      "date": "2026",
+      "url": "/images/events/highlights/ev-01.jpg",
+      "caption": "",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-ev-02",
+      "title": "Events Highlight 02",
+      "album": "events",
+      "albumLabel": "Events",
+      "pathTag": "/images/events/highlights/",
+      "year": "2026",
+      "date": "2026",
+      "url": "/images/events/highlights/ev-02.jpg",
+      "caption": "",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-close-01",
+      "title": "Close Day 2026 (01)",
+      "album": "events",
+      "albumLabel": "Close Day 2026",
+      "pathTag": "/images/events/close-day-2026/",
+      "year": "2026",
+      "date": "2026",
+      "url": "/images/events/close-day-2026/close-01.jpg",
+      "caption": "",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-close-02",
+      "title": "Close Day 2026 (02)",
+      "album": "events",
+      "albumLabel": "Close Day 2026",
+      "pathTag": "/images/events/close-day-2026/",
+      "year": "2026",
+      "date": "2026",
+      "url": "/images/events/close-day-2026/close-02.jpg",
+      "caption": "",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-work-01",
+      "title": "Work in the Club 2026 (01)",
+      "album": "events",
+      "albumLabel": "Work in the Club 2026",
+      "pathTag": "/images/events/work-in-club-2026/",
+      "year": "2026",
+      "date": "2026",
+      "url": "/images/events/work-in-club-2026/work-01.jpg",
+      "caption": "",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-comp-inova-01",
+      "title": "Inova Expo — Constantine (04/2026)",
+      "album": "events",
+      "albumLabel": "Competitions",
+      "pathTag": "/images/competitions/inova-expo/",
+      "year": "2026",
+      "date": "2026-04-28",
+      "url": "/images/competitions/inova-expo/inova-cover.jpg",
+      "caption": "Electro Minds Club at Inova Expo Constantine (April 2026).",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-comp-ast-01",
+      "title": "AST Festival — Algiers (11/2026)",
+      "album": "events",
+      "albumLabel": "Competitions",
+      "pathTag": "/images/competitions/ast-festival/",
+      "year": "2026",
+      "date": "2026-11-05",
+      "url": "/images/competitions/ast-festival/ast-17.jpg",
+      "caption": "Electro Minds Club at AST Festival Algiers (November 2026).",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-comp-oeb-01",
+      "title": "Renewable Energy Competition — Oum El Bouaghi",
+      "album": "events",
+      "albumLabel": "Competitions",
+      "pathTag": "/images/competitions/oum-el-bouaghi/",
+      "year": "2024",
+      "date": "2024",
+      "url": "/images/competitions/oum-el-bouaghi/oeb-01.jpg",
+      "caption": "Electro Minds Club Renewable Energy competition booth and hardware prototype.",
+      "credit": "Electro Minds Club"
+    },
+    {
+      "id": "ph-comp-afrobot-01",
+      "title": "Afro-Bot 2025 — 3rd Place Winner Robot Fight (80,000 DA)",
+      "album": "events",
+      "albumLabel": "Competitions",
+      "pathTag": "/images/competitions/afro-bot/",
+      "year": "2025",
+      "date": "2025",
+      "url": "/images/competitions/afro-bot/afrobot-01.jpg",
+      "caption": "Team VORTEX (Electro Minds Club) winning 3rd Place in Robot Fight at Afrobot 2025 in Algiers (80,000 DA prize).",
+      "credit": "Electro Minds Club"
+    }
+  ],
+  "portalLinks": {
+    "registrationsDescription": "Fill in your details below to join Electro Minds Club. Your registration is securely recorded and organized for the club administration.",
+    "recruitmentsDescription": "Learn about our recruited Soft Skills Staff and the official procedure to upgrade from Active Member to VIP Member.",
+    "registrationsLinks": [
+      {
+        "id": "lnk-1798490793058-456",
+        "title": "Semester 2 Registration",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSdIvnwZavLpmYUHglrN1eYPMpU4j530tDD-PnZJdZO5cARHcQ/viewform?usp=header",
+        "description": "Join Electro Minds Club for the second semester! Fill out this registration form to take part in our upcoming technical workshops, hands-on projects, scientific outings, and club events."
+      }
+    ],
+    "recruitmentsLinks": []
+  }
+}
