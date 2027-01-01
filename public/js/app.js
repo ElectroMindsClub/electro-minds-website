@@ -13,7 +13,7 @@ import {
   signInAdmin,
   signOutAdmin,
   watchAdminAuth
-} from './firebase-client.js?v=8';
+} from './firebase-client.js?v=9';
 
 const state = {
   env: 'welcome',
@@ -84,8 +84,10 @@ function showToast(msg) {
 // ==========================================================================
 const ABOUT_ANCHORS = new Set([
   '#who-we-are',
+  '#presidents-history',
   '#statistics',
   '#members',
+  '#members-of-month',
   '#socials',
   '#scientific-trips',
   '#bootcamps',
@@ -225,8 +227,10 @@ function fileToCompressedDataUrl(file, maxDim = 1000, quality = 0.78) {
 function renderAll() {
   if (!state.data) return;
   renderHero();
+  renderPresidentsHistory();
   renderStatistics();
   renderMembers();
+  renderMembersOfMonth();
   renderSocials();
   renderOutings();
   renderBootcamps();
@@ -234,6 +238,130 @@ function renderAll() {
   renderEvents();
   renderPortalLinks();
   if (state.isAdmin) renderAdminPanels();
+}
+
+function getInitials(name) {
+  return String(name || 'EM')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0] || '')
+    .join('')
+    .toUpperCase() || 'EM';
+}
+
+function renderPresidentsHistory() {
+  const list = state.data?.presidentsHistory || [];
+  const badge = document.getElementById('presidentsCountBadge');
+  if (badge) {
+    badge.textContent = list.length ? `${list.length} President${list.length > 1 ? 's' : ''}` : 'Leadership Archive';
+  }
+  const grid = document.getElementById('presidentsHistoryGrid');
+  if (!grid) return;
+  if (!list.length) {
+    grid.innerHTML = `
+      <div class="spotlight-empty">
+        <strong>History of Presidents</strong>
+        Presidential mandates, rotations, and portraits are managed from the Electro Minds Administration panel.
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list
+    .map(
+      (p, idx) => `
+      <article class="spotlight-card">
+        <div class="spotlight-photo-wrap">
+          ${p.photo
+            ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" data-pres-idx="${idx}" />`
+            : `<div class="spotlight-avatar-fallback">${esc(getInitials(p.name))}</div>`
+          }
+          ${p.rotation ? `<span class="spotlight-rotation">${esc(p.rotation)}</span>` : ''}
+        </div>
+        <div class="spotlight-body">
+          <span class="spotlight-role">President</span>
+          <h3 class="spotlight-name">${esc(p.name)}</h3>
+          ${p.note ? `<p class="spotlight-note">${esc(p.note)}</p>` : ''}
+        </div>
+      </article>`
+    )
+    .join('');
+
+  const lightboxItems = list
+    .filter((p) => p.photo)
+    .map((p) => ({
+      url: p.photo,
+      title: p.name,
+      albumLabel: 'History of Presidents',
+      date: p.rotation || '',
+      caption: p.note || 'Electro Minds Club President',
+      credit: 'Electro Minds Club'
+    }));
+
+  grid.querySelectorAll('[data-pres-idx]').forEach((img) => {
+    img.addEventListener('click', () => {
+      const target = list[Number(img.dataset.presIdx)];
+      const lbIdx = lightboxItems.findIndex((item) => item.url === target.photo && item.title === target.name);
+      if (lbIdx !== -1) openLightboxFromList(lightboxItems, lbIdx);
+    });
+  });
+}
+
+function renderMembersOfMonth() {
+  const list = state.data?.membersOfMonth || [];
+  const badge = document.getElementById('momCountBadge');
+  if (badge) {
+    badge.textContent = list.length ? `${list.length} Honored` : 'Monthly Honors';
+  }
+  const grid = document.getElementById('membersOfMonthGrid');
+  if (!grid) return;
+  if (!list.length) {
+    grid.innerHTML = `
+      <div class="spotlight-empty">
+        <strong>Members of the Month</strong>
+        Monthly recognized members, rotations, and portraits are published directly from Electro Minds Administration.
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list
+    .map(
+      (m, idx) => `
+      <article class="spotlight-card">
+        <div class="spotlight-photo-wrap">
+          ${m.photo
+            ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-mom-idx="${idx}" />`
+            : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
+          }
+          ${m.rotation ? `<span class="spotlight-rotation">${esc(m.rotation)}</span>` : ''}
+        </div>
+        <div class="spotlight-body">
+          ${m.role ? `<span class="spotlight-role">${esc(m.role)}</span>` : '<span class="spotlight-role">Member of the Month</span>'}
+          <h3 class="spotlight-name">${esc(m.name)}</h3>
+          ${m.note ? `<p class="spotlight-note">${esc(m.note)}</p>` : ''}
+        </div>
+      </article>`
+    )
+    .join('');
+
+  const lightboxItems = list
+    .filter((m) => m.photo)
+    .map((m) => ({
+      url: m.photo,
+      title: m.name,
+      albumLabel: 'Members of the Month',
+      date: m.rotation || '',
+      caption: [m.role, m.note].filter(Boolean).join(' — ') || 'Member of the Month',
+      credit: 'Electro Minds Club'
+    }));
+
+  grid.querySelectorAll('[data-mom-idx]').forEach((img) => {
+    img.addEventListener('click', () => {
+      const target = list[Number(img.dataset.momIdx)];
+      const lbIdx = lightboxItems.findIndex((item) => item.url === target.photo && item.title === target.name);
+      if (lbIdx !== -1) openLightboxFromList(lightboxItems, lbIdx);
+    });
+  });
 }
 
 // ==========================================================================
@@ -1043,17 +1171,168 @@ function renderAdminPanels() {
     )
     .join('');
 
-  // 3. Members (Board + VIP)
+  // Helper: Drag-and-Drop + Arrow Move Controls for Admin Lists
+  const DRAG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>';
+  const UP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="m18 15-6-6-6 6"/></svg>';
+  const DOWN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="m6 9 6 6 6-6"/></svg>';
+
+  const moveArrayItem = (arr, fromIdx, toIdx) => {
+    if (!Array.isArray(arr) || fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length) return false;
+    const [moved] = arr.splice(fromIdx, 1);
+    arr.splice(toIdx, 0, moved);
+    return true;
+  };
+
+  const attachDragReorder = (container, onReorder) => {
+    let dragFrom = null;
+    container.querySelectorAll('.admin-row[data-idx]').forEach((row) => {
+      row.addEventListener('dragstart', (e) => {
+        dragFrom = Number(row.dataset.idx);
+        row.classList.add('dragging');
+        if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+      });
+      row.addEventListener('dragend', () => {
+        row.classList.remove('dragging');
+        container.querySelectorAll('.admin-row').forEach((r) => r.classList.remove('drag-over'));
+      });
+      row.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (dragFrom !== null && Number(row.dataset.idx) !== dragFrom) {
+          row.classList.add('drag-over');
+        }
+      });
+      row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+      row.addEventListener('drop', (e) => {
+        e.preventDefault();
+        row.classList.remove('drag-over');
+        const dropTo = Number(row.dataset.idx);
+        if (dragFrom !== null && dropTo !== dragFrom) {
+          onReorder(dragFrom, dropTo);
+        }
+        dragFrom = null;
+      });
+    });
+  };
+
+  // 1B. History of Presidents (Admin Managed)
+  const presList = document.getElementById('adminPresidentsList');
+  if (presList) {
+    const presidents = state.data.presidentsHistory || [];
+    presList.innerHTML = presidents.length
+      ? presidents
+          .map(
+            (p, i) => `
+          <div class="admin-row" draggable="true" data-idx="${i}">
+            <div class="admin-row-main">
+              <span class="admin-drag-handle" title="Drag to reorder">${DRAG_SVG}</span>
+              ${p.photo
+                ? `<img class="admin-thumb" src="${esc(p.photo)}" alt="${esc(p.name)}" />`
+                : `<span class="admin-thumb-fallback">${esc(getInitials(p.name))}</span>`
+              }
+              <div style="min-width:0;">
+                <strong>${esc(p.name)}</strong> <span class="mono" style="color:var(--cyan); font-size:0.74rem;">(${esc(p.rotation || 'Rotation')})</span>
+                ${p.note ? `<div style="font-size:0.74rem; color:var(--text-muted);">${esc(p.note)}</div>` : ''}
+              </div>
+            </div>
+            <div class="admin-row-actions">
+              <button type="button" class="admin-move-btn" title="Move Up" data-move-pres-up="${i}" ${i === 0 ? 'disabled' : ''}>${UP_SVG}</button>
+              <button type="button" class="admin-move-btn" title="Move Down" data-move-pres-down="${i}" ${i === presidents.length - 1 ? 'disabled' : ''}>${DOWN_SVG}</button>
+              <button type="button" class="admin-edit-btn" data-edit-pres="${esc(p.id)}">Edit</button>
+              <button type="button" class="btn-danger-sm" data-del-pres="${esc(p.id)}">Delete</button>
+            </div>
+          </div>`
+          )
+          .join('')
+      : `<div class="empty-state" style="padding:0.95rem;">No presidents added yet. Use the form below to add a president, rotation, and photo.</div>`;
+
+    attachDragReorder(presList, (from, to) => {
+      commitPortalUpdate((d) => { moveArrayItem(d.presidentsHistory, from, to); }, 'Presidents order saved.');
+    });
+    presList.querySelectorAll('[data-move-pres-up]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.movePresUp);
+        commitPortalUpdate((d) => { moveArrayItem(d.presidentsHistory, idx, idx - 1); }, 'Presidents order saved.');
+      });
+    });
+    presList.querySelectorAll('[data-move-pres-down]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.movePresDown);
+        commitPortalUpdate((d) => { moveArrayItem(d.presidentsHistory, idx, idx + 1); }, 'Presidents order saved.');
+      });
+    });
+    presList.querySelectorAll('[data-edit-pres]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = (state.data.presidentsHistory || []).find((p) => p.id === btn.dataset.editPres);
+        if (!item) return;
+        document.getElementById('adminPresEditId').value = item.id;
+        document.getElementById('adminPresName').value = item.name || '';
+        document.getElementById('adminPresRotation').value = item.rotation || '';
+        document.getElementById('adminPresNote').value = item.note || '';
+        document.getElementById('adminPresPhotoFile').value = '';
+        document.getElementById('adminPresidentFormTitle').textContent = 'EDIT PRESIDENT';
+        document.getElementById('adminPresSubmitBtn').textContent = 'Save President Changes';
+        document.getElementById('adminPresCancelBtn').classList.remove('hidden');
+        document.getElementById('adminPresName').focus();
+      });
+    });
+    presList.querySelectorAll('[data-del-pres]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.delPres;
+        commitPortalUpdate((d) => { d.presidentsHistory = (d.presidentsHistory || []).filter((p) => p.id !== id); }, 'President removed.');
+      });
+    });
+  }
+
+  // 3. Members (Board + VIP — Reorderable + Editable)
+  const boardArr = state.data.boardMembers || [];
   const boardList = document.getElementById('adminBoardList');
-  boardList.innerHTML = (state.data.boardMembers || [])
+  boardList.innerHTML = boardArr
     .map(
       (b, i) => `
-      <div class="admin-row">
-        <div><strong>${esc(b.role)}:</strong> ${esc(b.name)} <span class="mono" style="color:var(--text-dim);">(${esc(b.department)})</span></div>
-        <button type="button" class="btn-danger-sm" data-del-board="${i}">Delete</button>
+      <div class="admin-row" draggable="true" data-idx="${i}">
+        <div class="admin-row-main">
+          <span class="admin-drag-handle" title="Drag to reorder">${DRAG_SVG}</span>
+          <div><strong>${esc(b.role)}:</strong> ${esc(b.name)} <span class="mono" style="color:var(--text-dim);">(${esc(b.department)})</span></div>
+        </div>
+        <div class="admin-row-actions">
+          <button type="button" class="admin-move-btn" title="Move Up" data-move-board-up="${i}" ${i === 0 ? 'disabled' : ''}>${UP_SVG}</button>
+          <button type="button" class="admin-move-btn" title="Move Down" data-move-board-down="${i}" ${i === boardArr.length - 1 ? 'disabled' : ''}>${DOWN_SVG}</button>
+          <button type="button" class="admin-edit-btn" data-edit-board="${i}">Edit</button>
+          <button type="button" class="btn-danger-sm" data-del-board="${i}">Delete</button>
+        </div>
       </div>`
     )
     .join('');
+
+  attachDragReorder(boardList, (from, to) => {
+    commitPortalUpdate((d) => { moveArrayItem(d.boardMembers, from, to); }, 'Executive Board order saved.');
+  });
+  boardList.querySelectorAll('[data-move-board-up]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.moveBoardUp);
+      commitPortalUpdate((d) => { moveArrayItem(d.boardMembers, idx, idx - 1); }, 'Executive Board order saved.');
+    });
+  });
+  boardList.querySelectorAll('[data-move-board-down]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.moveBoardDown);
+      commitPortalUpdate((d) => { moveArrayItem(d.boardMembers, idx, idx + 1); }, 'Executive Board order saved.');
+    });
+  });
+  boardList.querySelectorAll('[data-edit-board]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.editBoard);
+      const item = boardArr[idx];
+      if (!item) return;
+      document.getElementById('adminBoardEditIdx').value = String(idx);
+      document.getElementById('adminBoardRole').value = item.role || '';
+      document.getElementById('adminBoardName').value = item.name || '';
+      document.getElementById('adminBoardDept').value = item.department || '';
+      document.getElementById('adminBoardSubmitBtn').textContent = 'Save Board Member';
+      document.getElementById('adminBoardCancelBtn').classList.remove('hidden');
+      document.getElementById('adminBoardName').focus();
+    });
+  });
   boardList.querySelectorAll('[data-del-board]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.delBoard);
@@ -1061,22 +1340,130 @@ function renderAdminPanels() {
     });
   });
 
+  const vipArr = state.data.vipMembers || [];
   const vipList = document.getElementById('adminVipList');
-  vipList.innerHTML = (state.data.vipMembers || [])
+  vipList.innerHTML = vipArr
     .map(
       (v, i) => `
-      <div class="admin-row">
-        <div><span class="mono" style="color:var(--cyan);">VIP ${String(i + 1).padStart(2, '0')}</span> ${esc(v.name)}</div>
-        <button type="button" class="btn-danger-sm" data-del-vip="${i}">Delete</button>
+      <div class="admin-row" draggable="true" data-idx="${i}">
+        <div class="admin-row-main">
+          <span class="admin-drag-handle" title="Drag to reorder">${DRAG_SVG}</span>
+          <div><span class="mono" style="color:var(--cyan);">VIP ${String(i + 1).padStart(2, '0')}</span> ${esc(v.name)}</div>
+        </div>
+        <div class="admin-row-actions">
+          <button type="button" class="admin-move-btn" title="Move Up" data-move-vip-up="${i}" ${i === 0 ? 'disabled' : ''}>${UP_SVG}</button>
+          <button type="button" class="admin-move-btn" title="Move Down" data-move-vip-down="${i}" ${i === vipArr.length - 1 ? 'disabled' : ''}>${DOWN_SVG}</button>
+          <button type="button" class="admin-edit-btn" data-edit-vip="${i}">Edit</button>
+          <button type="button" class="btn-danger-sm" data-del-vip="${i}">Delete</button>
+        </div>
       </div>`
     )
     .join('');
+
+  attachDragReorder(vipList, (from, to) => {
+    commitPortalUpdate((d) => { moveArrayItem(d.vipMembers, from, to); }, 'VIP Members order saved.');
+  });
+  vipList.querySelectorAll('[data-move-vip-up]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.moveVipUp);
+      commitPortalUpdate((d) => { moveArrayItem(d.vipMembers, idx, idx - 1); }, 'VIP Members order saved.');
+    });
+  });
+  vipList.querySelectorAll('[data-move-vip-down]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.moveVipDown);
+      commitPortalUpdate((d) => { moveArrayItem(d.vipMembers, idx, idx + 1); }, 'VIP Members order saved.');
+    });
+  });
+  vipList.querySelectorAll('[data-edit-vip]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.editVip);
+      const item = vipArr[idx];
+      if (!item) return;
+      document.getElementById('adminVipEditIdx').value = String(idx);
+      document.getElementById('adminVipName').value = item.name || '';
+      document.getElementById('adminVipSubmitBtn').textContent = 'Save Name';
+      document.getElementById('adminVipCancelBtn').classList.remove('hidden');
+      document.getElementById('adminVipName').focus();
+    });
+  });
   vipList.querySelectorAll('[data-del-vip]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.delVip);
       commitPortalUpdate((d) => { d.vipMembers.splice(idx, 1); }, 'VIP member removed.');
     });
   });
+
+  // 3B. Members of the Month (Admin Managed)
+  const momList = document.getElementById('adminMomList');
+  if (momList) {
+    const moms = state.data.membersOfMonth || [];
+    momList.innerHTML = moms.length
+      ? moms
+          .map(
+            (m, i) => `
+          <div class="admin-row" draggable="true" data-idx="${i}">
+            <div class="admin-row-main">
+              <span class="admin-drag-handle" title="Drag to reorder">${DRAG_SVG}</span>
+              ${m.photo
+                ? `<img class="admin-thumb" src="${esc(m.photo)}" alt="${esc(m.name)}" />`
+                : `<span class="admin-thumb-fallback">${esc(getInitials(m.name))}</span>`
+              }
+              <div style="min-width:0;">
+                <strong>${esc(m.name)}</strong> <span class="mono" style="color:var(--cyan); font-size:0.74rem;">(${esc(m.rotation || 'Month')})</span>
+                ${m.role ? `<span class="mono" style="color:var(--text-dim); font-size:0.72rem;"> — ${esc(m.role)}</span>` : ''}
+                ${m.note ? `<div style="font-size:0.74rem; color:var(--text-muted);">${esc(m.note)}</div>` : ''}
+              </div>
+            </div>
+            <div class="admin-row-actions">
+              <button type="button" class="admin-move-btn" title="Move Up" data-move-mom-up="${i}" ${i === 0 ? 'disabled' : ''}>${UP_SVG}</button>
+              <button type="button" class="admin-move-btn" title="Move Down" data-move-mom-down="${i}" ${i === moms.length - 1 ? 'disabled' : ''}>${DOWN_SVG}</button>
+              <button type="button" class="admin-edit-btn" data-edit-mom="${esc(m.id)}">Edit</button>
+              <button type="button" class="btn-danger-sm" data-del-mom="${esc(m.id)}">Delete</button>
+            </div>
+          </div>`
+          )
+          .join('')
+      : `<div class="empty-state" style="padding:0.95rem;">No Members of the Month added yet. Use the form below to publish one.</div>`;
+
+    attachDragReorder(momList, (from, to) => {
+      commitPortalUpdate((d) => { moveArrayItem(d.membersOfMonth, from, to); }, 'Members of the Month order saved.');
+    });
+    momList.querySelectorAll('[data-move-mom-up]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.moveMomUp);
+        commitPortalUpdate((d) => { moveArrayItem(d.membersOfMonth, idx, idx - 1); }, 'Members of the Month order saved.');
+      });
+    });
+    momList.querySelectorAll('[data-move-mom-down]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.moveMomDown);
+        commitPortalUpdate((d) => { moveArrayItem(d.membersOfMonth, idx, idx + 1); }, 'Members of the Month order saved.');
+      });
+    });
+    momList.querySelectorAll('[data-edit-mom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = (state.data.membersOfMonth || []).find((m) => m.id === btn.dataset.editMom);
+        if (!item) return;
+        document.getElementById('adminMomEditId').value = item.id;
+        document.getElementById('adminMomName').value = item.name || '';
+        document.getElementById('adminMomRotation').value = item.rotation || '';
+        document.getElementById('adminMomRole').value = item.role || '';
+        document.getElementById('adminMomNote').value = item.note || '';
+        document.getElementById('adminMomPhotoFile').value = '';
+        document.getElementById('adminMomFormTitle').textContent = 'EDIT MEMBER OF THE MONTH';
+        document.getElementById('adminMomSubmitBtn').textContent = 'Save Changes';
+        document.getElementById('adminMomCancelBtn').classList.remove('hidden');
+        document.getElementById('adminMomName').focus();
+      });
+    });
+    momList.querySelectorAll('[data-del-mom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.delMom;
+        commitPortalUpdate((d) => { d.membersOfMonth = (d.membersOfMonth || []).filter((m) => m.id !== id); }, 'Member of the Month removed.');
+      });
+    });
+  }
 
   // 4. Socials
   const socList = document.getElementById('adminSocialsList');
@@ -1339,12 +1726,44 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
   document.getElementById('welcomeThemeToggle')?.addEventListener('click', toggleTheme);
 
-  // Mobile nav
+  // Mobile nav + Structured Dropdown Menus
+  const closeAllDropdowns = () => {
+    document.querySelectorAll('.nav-dropdown.open').forEach((dd) => {
+      dd.classList.remove('open');
+      dd.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+
   document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
     document.getElementById('navLinks')?.classList.toggle('open');
   });
+
+  document.querySelectorAll('.nav-dropdown-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const dd = trigger.closest('.nav-dropdown');
+      const wasOpen = dd.classList.contains('open');
+      closeAllDropdowns();
+      if (!wasOpen) {
+        dd.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-dropdown')) closeAllDropdowns();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllDropdowns();
+  });
+
   document.querySelectorAll('#navLinks a').forEach((a) => {
-    a.addEventListener('click', () => document.getElementById('navLinks')?.classList.remove('open'));
+    a.addEventListener('click', () => {
+      closeAllDropdowns();
+      document.getElementById('navLinks')?.classList.remove('open');
+    });
   });
 
   // Lightbox
@@ -1484,8 +1903,10 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.add('active');
       const map = {
         club: 'adminPanelClub',
+        presidents: 'adminPanelPresidents',
         stats: 'adminPanelStats',
         members: 'adminPanelMembers',
+        membersOfMonth: 'adminPanelMembersOfMonth',
         socials: 'adminPanelSocials',
         trips: 'adminPanelTrips',
         bootcamps: 'adminPanelBootcamps',
@@ -1522,30 +1943,168 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 'Club statistics saved to Cloud Firestore.');
   });
 
-  // Admin Form 3A: Add Board Member
+  // Admin Form 1B: Add / Edit President (History of Presidents)
+  const resetPresidentForm = () => {
+    const form = document.getElementById('adminPresidentForm');
+    if (form) form.reset();
+    const idEl = document.getElementById('adminPresEditId');
+    if (idEl) idEl.value = '';
+    const titleEl = document.getElementById('adminPresidentFormTitle');
+    if (titleEl) titleEl.textContent = 'ADD PRESIDENT';
+    const subBtn = document.getElementById('adminPresSubmitBtn');
+    if (subBtn) subBtn.textContent = 'Add President';
+    document.getElementById('adminPresCancelBtn')?.classList.add('hidden');
+  };
+  document.getElementById('adminPresCancelBtn')?.addEventListener('click', resetPresidentForm);
+
+  document.getElementById('adminPresidentForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const editId = String(document.getElementById('adminPresEditId')?.value || '').trim();
+    const name = String(form.name.value || '').trim();
+    const rotation = String(form.rotation.value || '').trim();
+    const note = String(form.note.value || '').trim();
+    const file = form.photoFile?.files?.[0] || null;
+    if (!name || !rotation) return showToast('Name and rotation are required.');
+    try {
+      const photoUrl = file ? await fileToCompressedDataUrl(file, 720, 0.78) : null;
+      const ok = await commitPortalUpdate((d) => {
+        d.presidentsHistory = d.presidentsHistory || [];
+        if (editId) {
+          const existing = d.presidentsHistory.find((p) => p.id === editId);
+          if (existing) {
+            existing.name = name;
+            existing.rotation = rotation;
+            existing.note = note;
+            if (photoUrl) existing.photo = photoUrl;
+          }
+        } else {
+          d.presidentsHistory.push({
+            id: `pres-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            name,
+            rotation,
+            note,
+            photo: photoUrl || ''
+          });
+        }
+      }, editId ? 'President updated live.' : 'President added to History of Presidents.');
+      if (ok) resetPresidentForm();
+    } catch (err) {
+      showToast(err.message || 'Error processing president photo.');
+    }
+  });
+
+  // Admin Form 3A: Add / Edit Board Member
+  const resetBoardForm = () => {
+    document.getElementById('adminBoardForm')?.reset();
+    const idxEl = document.getElementById('adminBoardEditIdx');
+    if (idxEl) idxEl.value = '';
+    const btn = document.getElementById('adminBoardSubmitBtn');
+    if (btn) btn.textContent = 'Add Board Member';
+    document.getElementById('adminBoardCancelBtn')?.classList.add('hidden');
+  };
+  document.getElementById('adminBoardCancelBtn')?.addEventListener('click', resetBoardForm);
+
   document.getElementById('adminBoardForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
+    const editIdxRaw = String(document.getElementById('adminBoardEditIdx')?.value || '').trim();
+    const isEdit = editIdxRaw !== '';
     const ok = await commitPortalUpdate((d) => {
       d.boardMembers = d.boardMembers || [];
-      d.boardMembers.push({
+      const payload = {
         role: String(body.role || '').trim(),
         name: String(body.name || '').trim(),
         department: String(body.department || 'Executive Board').trim()
-      });
-    }, 'Board member added.');
-    if (ok) e.target.reset();
+      };
+      if (isEdit && d.boardMembers[Number(editIdxRaw)]) {
+        d.boardMembers[Number(editIdxRaw)] = payload;
+      } else {
+        d.boardMembers.push(payload);
+      }
+    }, isEdit ? 'Board member updated.' : 'Board member added.');
+    if (ok) resetBoardForm();
   });
 
-  // Admin Form 3B: Add VIP Member
+  // Admin Form 3B: Add / Edit VIP Member
+  const resetVipForm = () => {
+    document.getElementById('adminVipForm')?.reset();
+    const idxEl = document.getElementById('adminVipEditIdx');
+    if (idxEl) idxEl.value = '';
+    const btn = document.getElementById('adminVipSubmitBtn');
+    if (btn) btn.textContent = 'Add VIP Member';
+    document.getElementById('adminVipCancelBtn')?.classList.add('hidden');
+  };
+  document.getElementById('adminVipCancelBtn')?.addEventListener('click', resetVipForm);
+
   document.getElementById('adminVipForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.target).entries());
+    const editIdxRaw = String(document.getElementById('adminVipEditIdx')?.value || '').trim();
+    const isEdit = editIdxRaw !== '';
     const ok = await commitPortalUpdate((d) => {
       d.vipMembers = d.vipMembers || [];
-      d.vipMembers.push({ name: String(body.name || '').trim() });
-    }, 'VIP member added.');
-    if (ok) e.target.reset();
+      const cleanName = String(body.name || '').trim();
+      if (isEdit && d.vipMembers[Number(editIdxRaw)]) {
+        d.vipMembers[Number(editIdxRaw)].name = cleanName;
+      } else {
+        d.vipMembers.push({ id: `vip-${Date.now()}`, name: cleanName });
+      }
+    }, isEdit ? 'VIP member updated.' : 'VIP member added.');
+    if (ok) resetVipForm();
+  });
+
+  // Admin Form 3C: Add / Edit Member of the Month
+  const resetMomForm = () => {
+    document.getElementById('adminMomForm')?.reset();
+    const idEl = document.getElementById('adminMomEditId');
+    if (idEl) idEl.value = '';
+    const titleEl = document.getElementById('adminMomFormTitle');
+    if (titleEl) titleEl.textContent = 'ADD MEMBER OF THE MONTH';
+    const btn = document.getElementById('adminMomSubmitBtn');
+    if (btn) btn.textContent = 'Add Member of Month';
+    document.getElementById('adminMomCancelBtn')?.classList.add('hidden');
+  };
+  document.getElementById('adminMomCancelBtn')?.addEventListener('click', resetMomForm);
+
+  document.getElementById('adminMomForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const editId = String(document.getElementById('adminMomEditId')?.value || '').trim();
+    const name = String(form.name.value || '').trim();
+    const rotation = String(form.rotation.value || '').trim();
+    const role = String(form.role.value || '').trim();
+    const note = String(form.note.value || '').trim();
+    const file = form.photoFile?.files?.[0] || null;
+    if (!name || !rotation) return showToast('Name and month / rotation are required.');
+    try {
+      const photoUrl = file ? await fileToCompressedDataUrl(file, 720, 0.78) : null;
+      const ok = await commitPortalUpdate((d) => {
+        d.membersOfMonth = d.membersOfMonth || [];
+        if (editId) {
+          const existing = d.membersOfMonth.find((m) => m.id === editId);
+          if (existing) {
+            existing.name = name;
+            existing.rotation = rotation;
+            existing.role = role;
+            existing.note = note;
+            if (photoUrl) existing.photo = photoUrl;
+          }
+        } else {
+          d.membersOfMonth.push({
+            id: `mom-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            name,
+            rotation,
+            role,
+            note,
+            photo: photoUrl || ''
+          });
+        }
+      }, editId ? 'Member of the Month updated live.' : 'Member of the Month published.');
+      if (ok) resetMomForm();
+    } catch (err) {
+      showToast(err.message || 'Error processing photo.');
+    }
   });
 
   // Admin Form 4: Add Social

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=8" />
+  <link rel="stylesheet" href="/css/styles.css?v=9" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -117,9 +117,11 @@
   <header class="navbar hidden" id="navbar">
     <div class="container nav-inner">
       <div class="nav-left-group">
-        <button type="button" class="icon-btn nav-back-btn" id="navBackBtn" title="Back to previous page" aria-label="Back to previous page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <button type="button" class="nav-back-btn" id="navBackBtn" title="Back to previous page" aria-label="Back to previous page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back</span>
         </button>
+        <span class="nav-brand-divider" aria-hidden="true"></span>
         <button type="button" class="brand brand-btn" data-switch-env="welcome" title="Back to Welcome">
           <img src="/images/club-logo.png" alt="Electro Minds Club Logo" class="brand-logo" />
           <div class="brand-text">
@@ -128,16 +130,45 @@
         </button>
       </div>
 
-      <!-- Section links (shown ONLY inside About Our Club environment) -->
+      <!-- Structured Dropdown Navbar (shown ONLY inside About Our Club environment) -->
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#who-we-are" class="about-only-link">Who We Are</a>
-        <a href="#statistics" class="about-only-link">Stats</a>
-        <a href="#members" class="about-only-link">Members</a>
-        <a href="#socials" class="about-only-link">Socials</a>
-        <a href="#scientific-trips" class="about-only-link">Trips</a>
-        <a href="#bootcamps" class="about-only-link">Bootcamps</a>
-        <a href="#competitions" class="about-only-link">Competitions</a>
-        <a href="#events" class="about-only-link">Events</a>
+        <div class="nav-dropdown about-only-link">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+            <span>About</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="#who-we-are">Who We Are</a>
+            <a href="#statistics">Stats</a>
+            <a href="#presidents-history">History of Presidents</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown about-only-link">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+            <span>Activities</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="#events">Events</a>
+            <a href="#bootcamps">Bootcamps</a>
+            <a href="#competitions">Competitions</a>
+            <a href="#scientific-trips">Trips</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown about-only-link">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+            <span>Community</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="#members">Members</a>
+            <a href="#members-of-month">Members of the Month</a>
+          </div>
+        </div>
+
+        <a href="#socials" class="nav-direct-link about-only-link">Socials</a>
       </nav>
 
       <div class="nav-actions">
@@ -262,6 +293,22 @@
           </div>
         </aside>
       </div>
+
+      <!-- SUB-SECTION INSIDE WHO WE ARE: HISTORY OF PRESIDENTS -->
+      <div class="container presidents-subsection" id="presidents-history">
+        <div class="section-head" style="margin-bottom:1.65rem;">
+          <div>
+            <span class="section-kicker mono">LEADERSHIP TIMELINE</span>
+            <h2 class="section-title">History of Presidents</h2>
+            <p class="section-subtitle">
+              Presidents who led Electro Minds Club across academic rotations since 2021/2022.
+            </p>
+          </div>
+          <span class="pill-count mono" id="presidentsCountBadge">Leadership Archive</span>
+        </div>
+
+        <div class="spotlight-grid" id="presidentsHistoryGrid"></div>
+      </div>
     </section>
 
     <!-- 02: CLUB STATISTICS -->
@@ -351,6 +398,18 @@
             <span class="pill-count mono" id="vipRosterCount">+23 VIP Members</span>
           </div>
           <div class="vip-grid" id="vipMembersGrid"></div>
+        </div>
+
+        <!-- MEMBERS OF THE MONTH (COMMUNITY SUB-SECTION) -->
+        <div class="board-block mom-subsection" id="members-of-month">
+          <div class="board-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem;">
+            <div>
+              <span class="section-kicker mono">COMMUNITY RECOGNITION</span>
+              <h3>Members of the Month</h3>
+            </div>
+            <span class="pill-count mono" id="momCountBadge">Monthly Honors</span>
+          </div>
+          <div class="spotlight-grid" id="membersOfMonthGrid"></div>
         </div>
       </div>
     </section>
@@ -485,8 +544,10 @@
         <div class="footer-col">
           <h4 class="mono">SECTIONS</h4>
           <a href="#who-we-are">Who We Are</a>
+          <a href="#presidents-history">History of Presidents</a>
           <a href="#statistics">Club Statistics</a>
           <a href="#members">Staff &amp; VIP Members</a>
+          <a href="#members-of-month">Members of the Month</a>
           <a href="#socials">Official Networks</a>
           <a href="#scientific-trips">Scientific Trips</a>
           <a href="#bootcamps">Bootcamps</a>
@@ -763,8 +824,10 @@
         </div>
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-admin-tab="club">Who We Are</button>
+          <button type="button" class="admin-tab" data-admin-tab="presidents">Presidents</button>
           <button type="button" class="admin-tab" data-admin-tab="stats">Stats</button>
           <button type="button" class="admin-tab" data-admin-tab="members">Members</button>
+          <button type="button" class="admin-tab" data-admin-tab="membersOfMonth">Members of Month</button>
           <button type="button" class="admin-tab" data-admin-tab="socials">Socials</button>
           <button type="button" class="admin-tab" data-admin-tab="trips">Trips</button>
           <button type="button" class="admin-tab" data-admin-tab="bootcamps">Bootcamps</button>
@@ -791,6 +854,31 @@
           </form>
         </div>
 
+        <!-- 1B. HISTORY OF PRESIDENTS (ADMIN MANAGED) -->
+        <div class="admin-panel" id="adminPanelPresidents">
+          <div class="admin-hint-bar">
+            <span>Add presidents, set their mandate / rotation, upload photos, and reorder with arrows or drag-and-drop.</span>
+          </div>
+          <div id="adminPresidentsList" class="admin-list"></div>
+          <hr class="divider" />
+          <h4 class="mono" id="adminPresidentFormTitle" style="margin-bottom:10px;">ADD PRESIDENT</h4>
+          <form id="adminPresidentForm" class="form-stack">
+            <input type="hidden" name="editId" id="adminPresEditId" value="" />
+            <div class="form-row">
+              <div class="form-group"><label>President Full Name *</label><input type="text" name="name" id="adminPresName" required placeholder="e.g. Grine Dikra" /></div>
+              <div class="form-group"><label>Rotation / Mandate *</label><input type="text" name="rotation" id="adminPresRotation" required placeholder="e.g. 2025 - 2026" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Photo (JPG/PNG)</label><input type="file" name="photoFile" id="adminPresPhotoFile" accept="image/*" /></div>
+              <div class="form-group"><label>Short Highlight / Note (optional)</label><input type="text" name="note" id="adminPresNote" placeholder="e.g. 3rd Club of the Year distinction" /></div>
+            </div>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-sm" id="adminPresSubmitBtn">Add President</button>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="adminPresCancelBtn">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
         <!-- 2. STATS -->
         <div class="admin-panel" id="adminPanelStats">
           <form id="adminStatsForm" class="form-stack">
@@ -799,25 +887,62 @@
           </form>
         </div>
 
-        <!-- 3. MEMBERS (EXECUTIVE BOARD + VIP) -->
+        <!-- 3. MEMBERS (EXECUTIVE BOARD + VIP — REORDERABLE & EDITABLE) -->
         <div class="admin-panel" id="adminPanelMembers">
+          <div class="admin-hint-bar">
+            <span>Organize order with Up / Down arrows or by dragging rows. Click Edit to update any name or role.</span>
+          </div>
           <h4 class="mono" style="margin-bottom:8px;">EXECUTIVE BOARD</h4>
           <div id="adminBoardList" class="admin-list"></div>
           <form id="adminBoardForm" class="form-stack" style="margin-top:0.85rem;">
+            <input type="hidden" name="editIndex" id="adminBoardEditIdx" value="" />
             <div class="form-row">
-              <div class="form-group"><label>Role *</label><input type="text" name="role" required placeholder="e.g. Media Manager" /></div>
-              <div class="form-group"><label>Full Name *</label><input type="text" name="name" required placeholder="Full Name" /></div>
-              <div class="form-group"><label>Department</label><input type="text" name="department" placeholder="Executive Board" /></div>
+              <div class="form-group"><label>Role *</label><input type="text" name="role" id="adminBoardRole" required placeholder="e.g. Media Manager" /></div>
+              <div class="form-group"><label>Full Name *</label><input type="text" name="name" id="adminBoardName" required placeholder="Full Name" /></div>
+              <div class="form-group"><label>Department</label><input type="text" name="department" id="adminBoardDept" placeholder="Executive Board" /></div>
             </div>
-            <button type="submit" class="btn btn-secondary btn-sm">Add Board Member</button>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-secondary btn-sm" id="adminBoardSubmitBtn">Add Board Member</button>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="adminBoardCancelBtn">Cancel Edit</button>
+            </div>
           </form>
 
           <hr class="divider" />
           <h4 class="mono" style="margin-bottom:8px;">VIP MEMBERS</h4>
           <div id="adminVipList" class="admin-list"></div>
           <form id="adminVipForm" class="form-row" style="margin-top:0.85rem; align-items:flex-end;">
-            <div class="form-group"><label>VIP Member Full Name *</label><input type="text" name="name" required placeholder="Full Name" /></div>
-            <button type="submit" class="btn btn-primary btn-sm">Add VIP Member</button>
+            <input type="hidden" name="editIndex" id="adminVipEditIdx" value="" />
+            <div class="form-group"><label>VIP Member Full Name *</label><input type="text" name="name" id="adminVipName" required placeholder="Full Name" /></div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="submit" class="btn btn-primary btn-sm" id="adminVipSubmitBtn">Add VIP Member</button>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="adminVipCancelBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3B. MEMBERS OF THE MONTH (ADMIN MANAGED) -->
+        <div class="admin-panel" id="adminPanelMembersOfMonth">
+          <div class="admin-hint-bar">
+            <span>Add Members of the Month with their rotation / month, role, photo, and reorder them anytime.</span>
+          </div>
+          <div id="adminMomList" class="admin-list"></div>
+          <hr class="divider" />
+          <h4 class="mono" id="adminMomFormTitle" style="margin-bottom:10px;">ADD MEMBER OF THE MONTH</h4>
+          <form id="adminMomForm" class="form-stack">
+            <input type="hidden" name="editId" id="adminMomEditId" value="" />
+            <div class="form-row">
+              <div class="form-group"><label>Member Full Name *</label><input type="text" name="name" id="adminMomName" required placeholder="e.g. Boulakeur Malak" /></div>
+              <div class="form-group"><label>Month / Rotation *</label><input type="text" name="rotation" id="adminMomRotation" required placeholder="e.g. January 2026" /></div>
+              <div class="form-group"><label>Role / Pole (optional)</label><input type="text" name="role" id="adminMomRole" placeholder="e.g. Embedded Systems" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Photo (JPG/PNG)</label><input type="file" name="photoFile" id="adminMomPhotoFile" accept="image/*" /></div>
+              <div class="form-group"><label>Achievement / Note (optional)</label><input type="text" name="note" id="adminMomNote" placeholder="e.g. Outstanding contribution in Bootcamp 04" /></div>
+            </div>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-sm" id="adminMomSubmitBtn">Add Member of Month</button>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="adminMomCancelBtn">Cancel Edit</button>
+            </div>
           </form>
         </div>
 
@@ -985,6 +1110,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=8"></script>
+  <script type="module" src="/js/app.js?v=9"></script>
 </body>
 </html>

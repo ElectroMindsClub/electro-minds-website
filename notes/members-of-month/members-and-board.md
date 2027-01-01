@@ -27,7 +27,7 @@
 4. Ben Hamza Douaa
 5. Meglati Taha Khalil
 6. Achit Ilhem Nour El Houda
-7. Boulkeur Malak
+7. Boulakeur Malak
 8. Noumeri Amjad Said
 9. Hamdi Abderrahmane
 10. Guettaf Ousswa

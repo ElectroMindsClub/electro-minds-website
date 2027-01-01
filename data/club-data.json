@@ -105,7 +105,7 @@
     },
     {
       "id": "vip-07",
-      "name": "Boulkeur Malak"
+      "name": "Boulakeur Malak"
     },
     {
       "id": "vip-08",
@@ -1138,6 +1138,7 @@
       ]
     }
   ],
+  "presidentsHistory": [],
   "membersOfMonth": [],
   "projects": [
     {

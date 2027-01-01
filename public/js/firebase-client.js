@@ -83,6 +83,8 @@ function normalizePortalData(raw) {
   if (clone.club && 'adminPin' in clone.club) delete clone.club.adminPin;
   clone.boardMembers = clone.boardMembers || [];
   clone.vipMembers = clone.vipMembers || [];
+  clone.presidentsHistory = clone.presidentsHistory || [];
+  clone.membersOfMonth = clone.membersOfMonth || [];
   clone.socials = clone.socials || [];
   clone.events = clone.events || [];
   clone.bootcamps = clone.bootcamps || [];
