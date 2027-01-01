@@ -5206,99 +5206,37 @@ body:not([data-env="about"]) .mobile-menu-btn {
   z-index: 95;
 }
 
-/* Admin Live Website Visitors Analytics */
-.admin-visitors-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 0.9rem;
+/* Uniform Card Heights & Baseline-Aligned Gallery Buttons (Desktop + Smartphone) */
+.bootcamps-grid,
+.trips-grid,
+.competitions-featured-grid {
+  align-items: stretch !important;
 }
-.admin-vis-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.7rem;
-  margin-bottom: 0.9rem;
-}
-.admin-vis-kpi {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.8rem 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-.admin-vis-kpi span {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-.admin-vis-kpi strong {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  color: var(--cyan);
-  line-height: 1.15;
-}
-.admin-vis-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-.admin-vis-box {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.9rem 1rem;
-}
-.admin-vis-box h5 {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin: 0 0 0.65rem;
-  letter-spacing: 0.06em;
-}
-.admin-vis-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-.vis-bar-row {
-  display: grid;
-  grid-template-columns: 92px 1fr 34px;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.74rem;
-}
-.vis-bar-label {
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.vis-bar-track {
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(14, 165, 233, 0.12);
-  overflow: hidden;
-}
-.vis-bar-fill {
+.activity-card {
+  display: flex !important;
+  flex-direction: column !important;
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
-  min-width: 2px;
-  transition: width 0.3s ease;
 }
-.vis-bar-num {
-  text-align: right;
-  color: var(--cyan);
-  font-weight: 700;
+.activity-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
 }
-@media (max-width: 720px) {
-  .admin-vis-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .admin-vis-grid {
-    grid-template-columns: 1fr;
+.activity-footer {
+  margin-top: auto !important;
+  padding-top: 0.75rem !important;
+  display: flex;
+  align-items: center;
+}
+.activity-footer .btn {
+  width: 100%;
+  justify-content: center;
+}
+@media (max-width: 640px) {
+  .bootcamps-grid > .activity-card,
+  .trips-grid > .activity-card,
+  .competitions-featured-grid > .activity-card {
+    height: auto;
+    align-self: stretch;
   }
 }

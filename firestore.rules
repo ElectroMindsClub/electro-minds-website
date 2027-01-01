@@ -62,20 +62,6 @@ rules_version = '2';
 //   - create: Public (unauthenticated prospective students), strict schema validation.
 //   - get, list, update, delete: Admin only.
 //
-// Collection: visits
-// Document ID: auto-generated or client-generated visit ID (1..128 chars)
-// Anonymous live website visitor analytics (NO PII, strictly admin-only reads).
-// Fields (exact schema enforced via hasOnly + hasAll):
-//   - visitorId: string (required, 4..64 chars) - Anonymous client-generated visitor token
-//   - day: string (required, matches '^\d{4}-\d{2}-\d{2}$') - Visit calendar date (YYYY-MM-DD)
-//   - device: string (required, enum: 'Mobile' | 'Desktop') - Coarse device category
-//   - referrer: string (required, 1..60 chars) - Detected traffic source / referrer label
-//   - createdAt: string (required, 10..40 chars) - Visit timestamp string
-// Access:
-//   - create: Public (any website visitor opening the portal), strict schema & size validation.
-//   - get, list, delete: Admin only (analytics viewing and log clearing).
-//   - update: Denied (visits are immutable once created).
-//
 // All other collections and subcollections are denied by default.
 // ===============================================================
 
@@ -230,31 +216,6 @@ service cloud.firestore {
         && isValidString(data.createdAt, 8, 40);
     }
 
-    // Validate anonymous website visit analytics document (strict schema + size bounds)
-    function isValidVisitDoc(data) {
-      return data.keys().hasOnly([
-          'visitorId',
-          'day',
-          'device',
-          'referrer',
-          'createdAt'
-        ])
-        && data.keys().hasAll([
-          'visitorId',
-          'day',
-          'device',
-          'referrer',
-          'createdAt'
-        ])
-        && isValidString(data.visitorId, 4, 64)
-        && data.day is string
-        && data.day.matches('^\\d{4}-\\d{2}-\\d{2}$')
-        && data.device is string
-        && data.device in ['Mobile', 'Desktop']
-        && isValidString(data.referrer, 1, 60)
-        && isValidString(data.createdAt, 10, 40);
-    }
-
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -310,20 +271,6 @@ service cloud.firestore {
         && areImmutableFieldsUnchanged(['createdAt']);
 
       allow delete: if isAdmin();
-    }
-
-    // Anonymous Live Website Visitor Analytics (public write-only logging, admin-only reads)
-    match /visits/{visitId} {
-      // Any public visitor opening the website link can log an anonymous visit.
-      allow create: if visitId.size() >= 1
-        && visitId.size() <= 128
-        && isValidVisitDoc(request.resource.data);
-
-      // Only the authenticated Club Administrator can read visitor analytics or clear logs.
-      allow get, list, delete: if isAdmin();
-
-      // Visits are immutable once created.
-      allow update: if false;
     }
 
     // ===============================================================

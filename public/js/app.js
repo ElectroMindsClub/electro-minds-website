@@ -12,20 +12,18 @@ import {
   buildOrganizedCsv,
   signInAdmin,
   signOutAdmin,
-  watchAdminAuth,
-  recordWebsiteVisit,
-  subscribeVisitsAdmin
-} from './firebase-client.js?v=18';
+  watchAdminAuth
+} from './firebase-client.js?v=19';
 
 const state = {
   env: 'welcome',
-  envHistory: [],
+  currentAnchor: null,
+  stepStack: [],
+  suppressNextPop: false,
+  isAdmin: false,
   data: null,
   dataSource: 'firestore',
   registrations: null,
-  visitStats: null,
-  unsubscribeVisits: null,
-  isAdmin: false,
   charts: {},
   lightboxList: [],
   lightboxIndex: 0
@@ -99,13 +97,11 @@ const ABOUT_ANCHORS = new Set([
   '#events'
 ]);
 
-function switchEnvironment(envName, anchorSelector = null, pushHistory = true) {
+function applyViewStep(envName, anchorSelector = null) {
   const valid = ['welcome', 'about', 'registrations', 'recruitments'];
   const next = valid.includes(envName) ? envName : 'welcome';
-  if (pushHistory && state.env && state.env !== next) {
-    state.envHistory.push(state.env);
-  }
   state.env = next;
+  state.currentAnchor = next === 'about' ? (anchorSelector || '#who-we-are') : null;
   document.body.setAttribute('data-env', next);
 
   valid.forEach((name) => {
@@ -125,14 +121,13 @@ function switchEnvironment(envName, anchorSelector = null, pushHistory = true) {
 
   if (next === 'about') {
     if (state.data) {
-      // Re-render charts after becoming visible so Chart.js sizes correctly
       setTimeout(() => renderCharts(state.data.statistics), 60);
     }
-    if (anchorSelector) {
+    if (anchorSelector && anchorSelector !== '#who-we-are') {
       setTimeout(() => {
         const target = document.querySelector(anchorSelector);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 80);
+      }, 60);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -141,19 +136,91 @@ function switchEnvironment(envName, anchorSelector = null, pushHistory = true) {
   }
 }
 
-function goBackEnvironment() {
-  const prev = state.envHistory.pop() || 'welcome';
-  history.replaceState(null, '', prev === 'welcome' ? '#welcome' : `#${prev}`);
-  switchEnvironment(prev, null, false);
+function navigateToStep(envName, anchorSelector = null, pushBrowser = true) {
+  const valid = ['welcome', 'about', 'registrations', 'recruitments'];
+  const nextEnv = valid.includes(envName) ? envName : 'welcome';
+  const nextAnchor = nextEnv === 'about' ? (anchorSelector || '#who-we-are') : null;
+
+  // Record current step before moving so Back always returns to the previous step ONLY
+  const last = state.stepStack[state.stepStack.length - 1];
+  const isSame = last && last.env === nextEnv && last.anchor === nextAnchor;
+  if (!isSame) {
+    state.stepStack.push({ env: nextEnv, anchor: nextAnchor });
+  }
+
+  applyViewStep(nextEnv, nextAnchor);
+
+  if (pushBrowser) {
+    const hash = nextEnv === 'about'
+      ? (nextAnchor && nextAnchor !== '#who-we-are' ? nextAnchor : '#about')
+      : (nextEnv === 'welcome' ? '#welcome' : `#${nextEnv}`);
+    history.pushState({ emcStep: true, env: nextEnv, anchor: nextAnchor }, '', hash);
+  }
+}
+
+function closeTopOverlayOnly() {
+  const lb = document.getElementById('lightboxModal');
+  if (lb && lb.classList.contains('open')) {
+    lb.classList.remove('open');
+    return true;
+  }
+  const detail = document.getElementById('detailModal');
+  if (detail && detail.classList.contains('open')) {
+    detail.classList.remove('open');
+    return true;
+  }
+  const admin = document.getElementById('adminModal');
+  if (admin && admin.classList.contains('open')) {
+    admin.classList.remove('open');
+    return true;
+  }
+  return false;
+}
+
+function goBackOneStep() {
+  // 1. If a photo Lightbox or Gallery/Admin modal is open, Back closes ONLY that overlay
+  if (closeTopOverlayOnly()) {
+    if (history.state && history.state.emcOverlay) {
+      state.suppressNextPop = true;
+      history.back();
+    }
+    return;
+  }
+
+  // 2. Step back cleanly ONE step in browser + app history
+  if (state.stepStack.length > 1) {
+    history.back();
+    return;
+  }
+
+  // 3. If user landed directly on an About sub-section, step back to top of About first
+  if (state.env === 'about' && state.currentAnchor && state.currentAnchor !== '#who-we-are') {
+    state.stepStack = [{ env: 'about', anchor: '#who-we-are' }];
+    applyViewStep('about', '#who-we-are');
+    history.replaceState({ emcStep: true, env: 'about', anchor: '#who-we-are' }, '', '#about');
+    return;
+  }
+
+  // 4. Otherwise step back to Welcome
+  if (state.env !== 'welcome') {
+    state.stepStack = [{ env: 'welcome', anchor: null }];
+    applyViewStep('welcome', null);
+    history.replaceState({ emcStep: true, env: 'welcome', anchor: null }, '', '#welcome');
+  }
 }
 
 function handleInitialRoute() {
   const h = window.location.hash;
-  if (h === '#registrations') return switchEnvironment('registrations', null, false);
-  if (h === '#recruitments') return switchEnvironment('recruitments', null, false);
-  if (h === '#about') return switchEnvironment('about', null, false);
-  if (ABOUT_ANCHORS.has(h)) return switchEnvironment('about', h, false);
-  switchEnvironment('welcome', null, false);
+  let env = 'welcome';
+  let anchor = null;
+  if (h === '#registrations') env = 'registrations';
+  else if (h === '#recruitments') env = 'recruitments';
+  else if (h === '#about') { env = 'about'; anchor = '#who-we-are'; }
+  else if (ABOUT_ANCHORS.has(h)) { env = 'about'; anchor = h; }
+
+  state.stepStack = [{ env, anchor }];
+  applyViewStep(env, anchor);
+  history.replaceState({ emcStep: true, env, anchor }, '', h || '#welcome');
 }
 
 // ==========================================================================
@@ -959,7 +1026,7 @@ function renderBootcamps() {
             </div>
             <h3 class="activity-title">${esc(tText(b.title))}</h3>
             ${b.highlights?.length ? `<ul class="highlights-list">${b.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
-            ${photos.length ? `<div class="activity-footer" style="margin-top:0.4rem;"><button type="button" class="btn btn-secondary btn-sm" data-detail-type="bootcamps" data-detail-id="${esc(b.id)}">Gallery</button></div>` : ''}
+            ${photos.length ? `<div class="activity-footer"><button type="button" class="btn btn-secondary btn-sm" data-detail-type="bootcamps" data-detail-id="${esc(b.id)}">Gallery</button></div>` : ''}
           </div>
         </article>
       `;
@@ -1037,7 +1104,7 @@ function renderCompetitions() {
             </div>
             <h3 class="activity-title">${esc(c.number)} — ${esc(c.thematic)}</h3>
             <p class="activity-summary">${esc(tText(c.summary))}</p>
-            <div class="activity-footer" style="margin-top:0.35rem;">
+            <div class="activity-footer">
               <button type="button" class="btn btn-secondary btn-sm" data-detail-type="competitions" data-detail-id="${esc(c.id)}">Gallery</button>
             </div>
           </div>
@@ -1244,7 +1311,11 @@ function openLightboxFromList(list, index) {
   state.lightboxList = list;
   state.lightboxIndex = (index + list.length) % list.length;
   renderLightboxCurrent();
-  document.getElementById('lightboxModal').classList.add('open');
+  const lb = document.getElementById('lightboxModal');
+  if (lb && !lb.classList.contains('open')) {
+    lb.classList.add('open');
+    history.pushState({ emcOverlay: 'lightboxModal', env: state.env, anchor: state.currentAnchor }, '');
+  }
 }
 
 function renderLightboxCurrent() {
@@ -1267,7 +1338,13 @@ function stepLightbox(delta) {
 }
 
 function closeLightbox() {
-  document.getElementById('lightboxModal').classList.remove('open');
+  const lb = document.getElementById('lightboxModal');
+  if (!lb || !lb.classList.contains('open')) return;
+  lb.classList.remove('open');
+  if (history.state && history.state.emcOverlay === 'lightboxModal') {
+    state.suppressNextPop = true;
+    history.back();
+  }
 }
 
 // ==========================================================================
@@ -1310,99 +1387,25 @@ function renderRegistrationsSheet() {
     .join('');
 }
 
-function renderAdminVisitors() {
-  const stats = state.visitStats;
-  const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  if (!stats) return;
-
-  setText('visTotalCount', String(stats.totalVisits));
-  setText('visUniqueCount', String(stats.uniqueVisitors));
-  setText('visTodayCount', String(stats.todayVisits));
-  setText('visDeviceSplit', `${stats.mobile} / ${stats.desktop}`);
-  setText('adminVisitorsLiveState', `Live synced — ${stats.totalVisits} total visits`);
-
-  const daysEl = document.getElementById('adminVisDaysBars');
-  if (daysEl) {
-    const maxDay = Math.max(...stats.last7Days.map((d) => d.count), 1);
-    daysEl.innerHTML = stats.last7Days
-      .map((d) => {
-        const pct = Math.round((d.count / maxDay) * 100);
-        return `
-          <div class="vis-bar-row">
-            <span class="mono vis-bar-label">${esc(d.day.slice(5))}</span>
-            <div class="vis-bar-track"><div class="vis-bar-fill" style="width:${pct}%"></div></div>
-            <span class="mono vis-bar-num">${d.count}</span>
-          </div>`;
-      })
-      .join('');
-  }
-
-  const srcEl = document.getElementById('adminVisSourceBars');
-  if (srcEl) {
-    const maxSrc = Math.max(...stats.sources.map((s) => s.count), 1);
-    srcEl.innerHTML = stats.sources.length
-      ? stats.sources
-          .slice(0, 7)
-          .map((s) => {
-            const pct = Math.round((s.count / maxSrc) * 100);
-            return `
-              <div class="vis-bar-row">
-                <span class="mono vis-bar-label">${esc(s.label)}</span>
-                <div class="vis-bar-track"><div class="vis-bar-fill" style="width:${pct}%"></div></div>
-                <span class="mono vis-bar-num">${s.count}</span>
-              </div>`;
-          })
-          .join('')
-      : `<div style="font-size:0.78rem; color:var(--text-muted);">No visits recorded yet.</div>`;
-  }
-
-  const recEl = document.getElementById('adminVisRecentList');
-  if (recEl) {
-    recEl.innerHTML = stats.recent.length
-      ? stats.recent
-          .map(
-            (r) => `
-          <div class="admin-row" style="padding:0.48rem 0.72rem;">
-            <div><strong>${esc(r.referrer || 'Direct Link')}</strong> <span class="mono" style="color:var(--cyan); font-size:0.72rem;">[${esc(r.device || 'Device')}]</span></div>
-            <span class="mono" style="font-size:0.7rem; color:var(--text-muted);">${esc(r.createdAt || r.day || '')}</span>
-          </div>`
-          )
-          .join('')
-      : `<div style="font-size:0.78rem; color:var(--text-muted);">Waiting for first visitor...</div>`;
-  }
-}
-
-function startVisitsListener() {
-  if (state.unsubscribeVisits) {
-    state.unsubscribeVisits();
-    state.unsubscribeVisits = null;
-  }
-  state.unsubscribeVisits = subscribeVisitsAdmin(
-    (stats) => {
-      state.visitStats = stats;
-      renderAdminVisitors();
-    },
-    (err) => {
-      console.warn('[Analytics] Listener error:', err.message);
-      const st = document.getElementById('adminVisitorsLiveState');
-      if (st) st.textContent = 'Analytics unavailable';
-    }
-  );
-}
-
-function stopVisitsListener() {
-  if (state.unsubscribeVisits) {
-    state.unsubscribeVisits();
-    state.unsubscribeVisits = null;
-  }
-  state.visitStats = null;
-}
-
 // ==========================================================================
 // ADMIN CONTENT MANAGER (FULL TABLE OF CONTENTS)
 // ==========================================================================
-function openModal(id) { document.getElementById(id)?.classList.add('open'); }
-function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el && !el.classList.contains('open')) {
+    el.classList.add('open');
+    history.pushState({ emcOverlay: id, env: state.env, anchor: state.currentAnchor }, '');
+  }
+}
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.classList.contains('open')) return;
+  el.classList.remove('open');
+  if (history.state && history.state.emcOverlay === id) {
+    state.suppressNextPop = true;
+    history.back();
+  }
+}
 
 function adminHeaders(isJson = true) {
   const h = { 'x-admin-pin': state.adminPin || '' };
@@ -1990,7 +1993,7 @@ function initCircuitCanvas(canvasId) {
 }
 
 // ==========================================================================
-// INSTAGRAM-STYLE ICY-BLUE WINTER SNOWFALL OVERLAY
+// LIGHT & GENTLE BLUE WINTER SNOWFALL OVERLAY
 // ==========================================================================
 function initWinterBlueSnow() {
   const canvas = document.getElementById('winterSnowCanvas');
@@ -2003,28 +2006,26 @@ function initWinterBlueSnow() {
   let flakes = [];
 
   const PALETTE = [
-    'rgba(14, 165, 233, ',   // Vivid Sky Blue
-    'rgba(56, 189, 248, ',   // Icy Cyan Blue
-    'rgba(37, 99, 235, ',    // Royal Frost Blue
-    'rgba(125, 211, 252, ',  // Soft Ice Blue
-    'rgba(96, 165, 250, '    // Glacial Blue
+    'rgba(56, 189, 248, ',
+    'rgba(125, 211, 252, ',
+    'rgba(96, 165, 250, '
   ];
 
   function createFlake(randomY = false) {
-    const isCrystal = Math.random() < 0.34;
-    const radius = isCrystal ? Math.random() * 4.4 + 3.4 : Math.random() * 3.1 + 1.5;
+    const isCrystal = Math.random() < 0.28;
+    const radius = isCrystal ? Math.random() * 2.1 + 2.2 : Math.random() * 1.4 + 1.0;
     return {
       x: Math.random() * w,
       y: randomY ? Math.random() * h : -radius * 3,
       r: radius,
-      vy: Math.random() * 1.15 + 0.45,
-      vx: (Math.random() - 0.5) * 0.42,
-      swayAmp: Math.random() * 0.65 + 0.2,
-      swaySpeed: Math.random() * 0.018 + 0.008,
+      vy: Math.random() * 0.55 + 0.28,
+      vx: (Math.random() - 0.5) * 0.24,
+      swayAmp: Math.random() * 0.38 + 0.12,
+      swaySpeed: Math.random() * 0.012 + 0.006,
       phase: Math.random() * Math.PI * 2,
       rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.025,
-      alpha: isCrystal ? Math.random() * 0.42 + 0.42 : Math.random() * 0.45 + 0.28,
+      rotSpeed: (Math.random() - 0.5) * 0.014,
+      alpha: isCrystal ? Math.random() * 0.18 + 0.16 : Math.random() * 0.18 + 0.12,
       color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
       isCrystal
     };
@@ -2033,7 +2034,7 @@ function initWinterBlueSnow() {
   function resize() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    const targetCount = w <= 640 ? 46 : 82;
+    const targetCount = w <= 640 ? 16 : 28;
     if (flakes.length !== targetCount) {
       flakes = Array.from({ length: targetCount }, () => createFlake(true));
     }
@@ -2044,17 +2045,17 @@ function initWinterBlueSnow() {
     ctx.translate(x, y);
     ctx.rotate(rot);
     ctx.strokeStyle = `${color}${alpha.toFixed(2)})`;
-    ctx.lineWidth = 1.15;
+    ctx.lineWidth = 0.85;
     ctx.lineCap = 'round';
     for (let i = 0; i < 6; i++) {
       ctx.rotate(Math.PI / 3);
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(0, -r);
-      ctx.moveTo(0, -r * 0.55);
-      ctx.lineTo(-r * 0.28, -r * 0.8);
-      ctx.moveTo(0, -r * 0.55);
-      ctx.lineTo(r * 0.28, -r * 0.8);
+      ctx.moveTo(0, -r * 0.58);
+      ctx.lineTo(-r * 0.25, -r * 0.8);
+      ctx.moveTo(0, -r * 0.58);
+      ctx.lineTo(r * 0.25, -r * 0.8);
       ctx.stroke();
     }
     ctx.restore();
@@ -2069,23 +2070,22 @@ function initWinterBlueSnow() {
       f.x += f.vx + Math.sin(f.phase) * f.swayAmp;
       f.rot += f.rotSpeed;
 
-      if (f.y > h + 16) {
+      if (f.y > h + 14) {
         flakes[i] = createFlake(false);
         continue;
       }
-      if (f.x < -16) f.x = w + 12;
-      if (f.x > w + 16) f.x = -12;
+      if (f.x < -14) f.x = w + 10;
+      if (f.x > w + 14) f.x = -10;
 
       if (f.isCrystal) {
         drawCrystal(f.x, f.y, f.r, f.rot, f.color, f.alpha);
       } else {
-        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.9);
-        grad.addColorStop(0, `${f.color}${Math.min(0.95, f.alpha + 0.18).toFixed(2)})`);
-        grad.addColorStop(0.55, `${f.color}${(f.alpha * 0.55).toFixed(2)})`);
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.6);
+        grad.addColorStop(0, `${f.color}${(f.alpha + 0.08).toFixed(2)})`);
         grad.addColorStop(1, `${f.color}0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r * 1.9, 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, f.r * 1.6, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -2106,21 +2106,50 @@ document.addEventListener('DOMContentLoaded', () => {
   initCircuitCanvas('circuitCanvas');
   handleInitialRoute();
   loadOverview();
-  recordWebsiteVisit();
 
-  // Environment switchers & Back arrow
+  // Environment switchers & Step-by-Step Back
   document.querySelectorAll('[data-switch-env]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.switchEnv;
-      history.pushState({ env: target }, '', target === 'welcome' ? '#welcome' : `#${target}`);
-      switchEnvironment(target);
+      navigateToStep(target, target === 'about' ? '#who-we-are' : null, true);
     });
   });
 
-  document.getElementById('navBackBtn')?.addEventListener('click', goBackEnvironment);
+  // Track section anchor jumps as individual navigation steps (for Back -> previous step only)
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (!href || !ABOUT_ANCHORS.has(href)) return;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToStep('about', href, true);
+    });
+  });
 
-  window.addEventListener('popstate', () => {
-    handleInitialRoute();
+  document.getElementById('navBackBtn')?.addEventListener('click', goBackOneStep);
+
+  window.addEventListener('popstate', (e) => {
+    if (state.suppressNextPop) {
+      state.suppressNextPop = false;
+      return;
+    }
+    // If an overlay (Lightbox or Modal) was open and browser Back popped it, close ONLY the overlay
+    if (closeTopOverlayOnly()) {
+      return;
+    }
+
+    const st = e.state;
+    if (st && st.emcStep) {
+      if (state.stepStack.length > 1) state.stepStack.pop();
+      applyViewStep(st.env, st.anchor);
+      return;
+    }
+
+    const h = window.location.hash;
+    if (h === '#registrations') applyViewStep('registrations', null);
+    else if (h === '#recruitments') applyViewStep('recruitments', null);
+    else if (h === '#about') applyViewStep('about', '#who-we-are');
+    else if (ABOUT_ANCHORS.has(h)) applyViewStep('about', h);
+    else applyViewStep('welcome', null);
   });
 
   // Theme toggles (welcome + navbar)
@@ -2243,11 +2272,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('adminAuthGate')?.classList.toggle('hidden', isAdmin);
     document.getElementById('adminWorkspace')?.classList.toggle('hidden', !isAdmin);
     if (isAdmin) {
-      startVisitsListener();
       await loadRegistrations();
       renderAdminPanels();
-    } else {
-      stopVisitsListener();
     }
   });
 
@@ -2322,7 +2348,6 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.add('active');
       const map = {
         club: 'adminPanelClub',
-        visitors: 'adminPanelVisitors',
         presidents: 'adminPanelPresidents',
         stats: 'adminPanelStats',
         members: 'adminPanelMembers',
