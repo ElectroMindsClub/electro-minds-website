@@ -253,55 +253,98 @@ function getInitials(name) {
 function renderPresidentsHistory() {
   const list = state.data?.presidentsHistory || [];
   const badge = document.getElementById('presidentsCountBadge');
-  if (badge) {
-    badge.textContent = list.length ? `${list.length} President${list.length > 1 ? 's' : ''}` : 'Leadership Archive';
-  }
   const grid = document.getElementById('presidentsHistoryGrid');
   if (!grid) return;
+
   if (!list.length) {
+    if (badge) badge.textContent = 'Leadership Archive';
     grid.innerHTML = `
       <div class="spotlight-empty">
-        <strong>History of Presidents</strong>
-        Presidential mandates, rotations, and portraits are managed from the Electro Minds Administration panel.
+        <strong>History of Presidents &amp; Vice Presidents</strong>
+        Presidential rotations, President &amp; Vice President pairs, and portraits are managed from the Electro Minds Administration panel.
       </div>`;
     return;
   }
 
-  grid.innerHTML = list
-    .map(
-      (p, idx) => `
-      <article class="spotlight-card">
-        <div class="spotlight-photo-wrap">
-          ${p.photo
-            ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" data-pres-idx="${idx}" />`
-            : `<div class="spotlight-avatar-fallback">${esc(getInitials(p.name))}</div>`
-          }
-          ${p.rotation ? `<span class="spotlight-rotation">${esc(p.rotation)}</span>` : ''}
-        </div>
-        <div class="spotlight-body">
-          <span class="spotlight-role">President</span>
-          <h3 class="spotlight-name">${esc(p.name)}</h3>
-          ${p.note ? `<p class="spotlight-note">${esc(p.note)}</p>` : ''}
-        </div>
-      </article>`
-    )
-    .join('');
+  // Group entries by Rotation / Mandate into unified category cards
+  const groupsMap = new Map();
+  list.forEach((entry, rawIdx) => {
+    const rotLabel = String(entry.rotation || 'Rotation').trim();
+    const rotKey = rotLabel.toLowerCase();
+    if (!groupsMap.has(rotKey)) {
+      groupsMap.set(rotKey, { rotation: rotLabel, members: [] });
+    }
+    groupsMap.get(rotKey).members.push({
+      ...entry,
+      role: entry.role || 'President',
+      _rawIdx: rawIdx
+    });
+  });
+
+  const groups = Array.from(groupsMap.values());
+  if (badge) {
+    badge.textContent = `${groups.length} Rotation${groups.length > 1 ? 's' : ''}`;
+  }
 
   const lightboxItems = list
     .filter((p) => p.photo)
     .map((p) => ({
       url: p.photo,
-      title: p.name,
+      title: `${p.name} — ${p.role || 'President'}`,
       albumLabel: 'History of Presidents',
       date: p.rotation || '',
-      caption: p.note || 'Electro Minds Club President',
+      caption: p.note || `${p.role || 'President'} (${p.rotation || ''})`,
       credit: 'Electro Minds Club'
     }));
 
-  grid.querySelectorAll('[data-pres-idx]').forEach((img) => {
+  grid.innerHTML = groups
+    .map((grp) => {
+      // President always appears before Vice President inside the same rotation category
+      const sorted = [...grp.members].sort((a, b) => {
+        const ra = (a.role || '').toLowerCase().includes('vice') ? 1 : 0;
+        const rb = (b.role || '').toLowerCase().includes('vice') ? 1 : 0;
+        return ra - rb;
+      });
+      const singleCls = sorted.length === 1 ? ' single' : '';
+      const hasVice = sorted.some((m) => (m.role || '').toLowerCase().includes('vice'));
+      const subTag = hasVice && sorted.length > 1 ? 'President & Vice President' : (sorted[0]?.role || 'Leadership');
+
+      return `
+        <article class="pres-rotation-card">
+          <div class="pres-rotation-head">
+            <span class="pres-rotation-pill mono">${esc(grp.rotation)}</span>
+            <span class="pres-rotation-sub mono">${esc(subTag)}</span>
+          </div>
+          <div class="pres-pair-grid${singleCls}">
+            ${sorted
+              .map((m) => {
+                const isVice = (m.role || '').toLowerCase().includes('vice');
+                return `
+                  <div class="pres-member-tile">
+                    <div class="pres-member-photo">
+                      ${m.photo
+                        ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-pres-id="${esc(m.id || String(m._rawIdx))}" />`
+                        : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
+                      }
+                    </div>
+                    <div class="pres-member-info">
+                      <span class="pres-role-badge ${isVice ? 'is-vice' : 'is-pres'} mono">${esc(m.role || 'President')}</span>
+                      <h3 class="pres-member-name">${esc(m.name)}</h3>
+                      ${m.note ? `<p class="pres-member-note">${esc(m.note)}</p>` : ''}
+                    </div>
+                  </div>`;
+              })
+              .join('')}
+          </div>
+        </article>`;
+    })
+    .join('');
+
+  grid.querySelectorAll('[data-pres-id]').forEach((img) => {
     img.addEventListener('click', () => {
-      const target = list[Number(img.dataset.presIdx)];
-      const lbIdx = lightboxItems.findIndex((item) => item.url === target.photo && item.title === target.name);
+      const target = list.find((p, i) => (p.id || String(i)) === img.dataset.presId);
+      if (!target || !target.photo) return;
+      const lbIdx = lightboxItems.findIndex((item) => item.url === target.photo && item.title.startsWith(target.name));
       if (lbIdx !== -1) openLightboxFromList(lightboxItems, lbIdx);
     });
   });
@@ -895,7 +938,7 @@ function renderCompetitions() {
 }
 
 // ==========================================================================
-// 08: EVENTS (CLEAN PHOTO GALLERY GRID + FULLSCREEN LIGHTBOX)
+// 08: EVENTS (FRAMED PHOTO GALLERY + EXPANDABLE VIEW + FULLSCREEN LIGHTBOX)
 // ==========================================================================
 function renderEvents() {
   const groups = state.data.events || [];
@@ -905,7 +948,7 @@ function renderEvents() {
     photos.forEach((url) => {
       allPhotos.push({
         url,
-        albumLabel: 'Events',
+        albumLabel: 'Events Gallery',
         date: g.year || '2026',
         title: '',
         caption: '',
@@ -921,22 +964,72 @@ function renderEvents() {
     return;
   }
 
-  grid.innerHTML = `
-    <div class="ev-photo-gallery">
-      ${allPhotos
-        .map(
-          (p, idx) => `
-        <button type="button" class="ev-gallery-tile" data-ev-idx="${idx}" aria-label="View event photo ${idx + 1}">
-          <img src="${esc(p.url)}" alt="Electro Minds Club Event" loading="lazy" />
-        </button>`
-        )
-        .join('')}
-    </div>
-  `;
+  const initialLimit = window.innerWidth <= 640 ? 6 : 8;
+  let expanded = false;
 
-  grid.querySelectorAll('[data-ev-idx]').forEach((tile) => {
-    tile.addEventListener('click', () => openLightboxFromList(allPhotos, Number(tile.dataset.evIdx)));
-  });
+  const paintGallery = () => {
+    const visible = expanded ? allPhotos : allPhotos.slice(0, initialLimit);
+    const remaining = allPhotos.length - visible.length;
+
+    grid.innerHTML = `
+      <div class="ev-gallery-frame">
+        <div class="ev-gallery-topbar">
+          <div class="ev-gallery-topbar-left">
+            <span class="ev-gallery-kicker mono">PHOTO GALLERY</span>
+            <h3>Electro Minds Events Album</h3>
+          </div>
+          <div class="ev-gallery-topbar-right">
+            <span class="pill-count mono">${allPhotos.length} Photos</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="evOpenSlideshowBtn">View Slideshow</button>
+          </div>
+        </div>
+
+        <div class="ev-photo-gallery">
+          ${visible
+            .map((p, idx) => {
+              const isLastCollapsed = !expanded && remaining > 0 && idx === visible.length - 1;
+              return `
+                <button type="button" class="ev-gallery-tile" data-ev-idx="${idx}" ${isLastCollapsed ? 'data-ev-expand-tile="1"' : ''} aria-label="View event photo ${idx + 1}">
+                  <img src="${esc(p.url)}" alt="Electro Minds Club Event" loading="lazy" />
+                  ${isLastCollapsed ? `<span class="ev-more-overlay">+${remaining} Photos</span>` : ''}
+                </button>`;
+            })
+            .join('')}
+        </div>
+
+        ${allPhotos.length > initialLimit
+          ? `<div class="ev-gallery-footer">
+               <button type="button" class="btn btn-secondary btn-sm" id="evToggleGalleryBtn">
+                 ${expanded ? 'Show Fewer Photos' : `Open Full Gallery (${allPhotos.length} Photos)`}
+               </button>
+             </div>`
+          : ''
+        }
+      </div>
+    `;
+
+    document.getElementById('evOpenSlideshowBtn')?.addEventListener('click', () => {
+      openLightboxFromList(allPhotos, 0);
+    });
+
+    document.getElementById('evToggleGalleryBtn')?.addEventListener('click', () => {
+      expanded = !expanded;
+      paintGallery();
+    });
+
+    grid.querySelectorAll('[data-ev-idx]').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        if (tile.dataset.evExpandTile === '1') {
+          expanded = true;
+          paintGallery();
+          return;
+        }
+        openLightboxFromList(allPhotos, Number(tile.dataset.evIdx));
+      });
+    });
+  };
+
+  paintGallery();
 }
 
 // ==========================================================================
@@ -1187,10 +1280,15 @@ function renderAdminPanels() {
     });
   };
 
-  // 1B. History of Presidents (Admin Managed)
+  // 1B. History of Presidents & Vice Presidents (Admin Managed)
   const presList = document.getElementById('adminPresidentsList');
   if (presList) {
     const presidents = state.data.presidentsHistory || [];
+    const rotDatalist = document.getElementById('presRotationSuggestions');
+    if (rotDatalist) {
+      const uniqueRots = Array.from(new Set(presidents.map((p) => String(p.rotation || '').trim()).filter(Boolean)));
+      rotDatalist.innerHTML = uniqueRots.map((r) => `<option value="${esc(r)}"></option>`).join('');
+    }
     presList.innerHTML = presidents.length
       ? presidents
           .map(
@@ -1203,7 +1301,8 @@ function renderAdminPanels() {
                 : `<span class="admin-thumb-fallback">${esc(getInitials(p.name))}</span>`
               }
               <div style="min-width:0;">
-                <strong>${esc(p.name)}</strong> <span class="mono" style="color:var(--cyan); font-size:0.74rem;">(${esc(p.rotation || 'Rotation')})</span>
+                <span class="mono" style="color:${(p.role || '').toLowerCase().includes('vice') ? '#d97706' : 'var(--cyan)'}; font-size:0.7rem; font-weight:700; text-transform:uppercase;">${esc(p.role || 'President')}</span>
+                <div><strong>${esc(p.name)}</strong> <span class="mono" style="color:var(--text-dim); font-size:0.74rem;">(${esc(p.rotation || 'Rotation')})</span></div>
                 ${p.note ? `<div style="font-size:0.74rem; color:var(--text-muted);">${esc(p.note)}</div>` : ''}
               </div>
             </div>
@@ -1216,7 +1315,7 @@ function renderAdminPanels() {
           </div>`
           )
           .join('')
-      : `<div class="empty-state" style="padding:0.95rem;">No presidents added yet. Use the form below to add a president, rotation, and photo.</div>`;
+      : `<div class="empty-state" style="padding:0.95rem;">No presidents or vice presidents added yet. Use the form below to add them by rotation.</div>`;
 
     attachDragReorder(presList, (from, to) => {
       commitPortalUpdate((d) => { moveArrayItem(d.presidentsHistory, from, to); }, 'Presidents order saved.');
@@ -1238,12 +1337,13 @@ function renderAdminPanels() {
         const item = (state.data.presidentsHistory || []).find((p) => p.id === btn.dataset.editPres);
         if (!item) return;
         document.getElementById('adminPresEditId').value = item.id;
+        document.getElementById('adminPresRole').value = item.role || 'President';
         document.getElementById('adminPresName').value = item.name || '';
         document.getElementById('adminPresRotation').value = item.rotation || '';
         document.getElementById('adminPresNote').value = item.note || '';
         document.getElementById('adminPresPhotoFile').value = '';
-        document.getElementById('adminPresidentFormTitle').textContent = 'EDIT PRESIDENT';
-        document.getElementById('adminPresSubmitBtn').textContent = 'Save President Changes';
+        document.getElementById('adminPresidentFormTitle').textContent = 'EDIT PRESIDENT / VICE PRESIDENT';
+        document.getElementById('adminPresSubmitBtn').textContent = 'Save Changes';
         document.getElementById('adminPresCancelBtn').classList.remove('hidden');
         document.getElementById('adminPresName').focus();
       });
@@ -1251,7 +1351,7 @@ function renderAdminPanels() {
     presList.querySelectorAll('[data-del-pres]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.delPres;
-        commitPortalUpdate((d) => { d.presidentsHistory = (d.presidentsHistory || []).filter((p) => p.id !== id); }, 'President removed.');
+        commitPortalUpdate((d) => { d.presidentsHistory = (d.presidentsHistory || []).filter((p) => p.id !== id); }, 'Entry removed.');
       });
     });
   }
@@ -1926,16 +2026,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 'Club statistics saved to Cloud Firestore.');
   });
 
-  // Admin Form 1B: Add / Edit President (History of Presidents)
+  // Admin Form 1B: Add / Edit President or Vice President (History of Presidents)
   const resetPresidentForm = () => {
     const form = document.getElementById('adminPresidentForm');
     if (form) form.reset();
     const idEl = document.getElementById('adminPresEditId');
     if (idEl) idEl.value = '';
+    const roleEl = document.getElementById('adminPresRole');
+    if (roleEl) roleEl.value = 'President';
     const titleEl = document.getElementById('adminPresidentFormTitle');
-    if (titleEl) titleEl.textContent = 'ADD PRESIDENT';
+    if (titleEl) titleEl.textContent = 'ADD PRESIDENT / VICE PRESIDENT';
     const subBtn = document.getElementById('adminPresSubmitBtn');
-    if (subBtn) subBtn.textContent = 'Add President';
+    if (subBtn) subBtn.textContent = 'Add to History';
     document.getElementById('adminPresCancelBtn')?.classList.add('hidden');
   };
   document.getElementById('adminPresCancelBtn')?.addEventListener('click', resetPresidentForm);
@@ -1944,6 +2046,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const form = e.target;
     const editId = String(document.getElementById('adminPresEditId')?.value || '').trim();
+    const role = String(form.role?.value || 'President').trim();
     const name = String(form.name.value || '').trim();
     const rotation = String(form.rotation.value || '').trim();
     const note = String(form.note.value || '').trim();
@@ -1956,6 +2059,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (editId) {
           const existing = d.presidentsHistory.find((p) => p.id === editId);
           if (existing) {
+            existing.role = role;
             existing.name = name;
             existing.rotation = rotation;
             existing.note = note;
@@ -1964,16 +2068,17 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           d.presidentsHistory.push({
             id: `pres-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            role,
             name,
             rotation,
             note,
             photo: photoUrl || ''
           });
         }
-      }, editId ? 'President updated live.' : 'President added to History of Presidents.');
+      }, editId ? `${role} updated live.` : `${role} added to History of Presidents.`);
       if (ok) resetPresidentForm();
     } catch (err) {
-      showToast(err.message || 'Error processing president photo.');
+      showToast(err.message || 'Error processing photo.');
     }
   });
 

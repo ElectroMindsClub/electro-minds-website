@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=12" />
+  <link rel="stylesheet" href="/css/styles.css?v=13" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -363,13 +363,13 @@
             <span class="section-kicker mono">LEADERSHIP TIMELINE</span>
             <h2 class="section-title">History of Presidents</h2>
             <p class="section-subtitle">
-              Presidents who led Electro Minds Club across academic rotations since 2021/2022.
+              Presidents and Vice Presidents who led Electro Minds Club across each rotation since 2021/2022.
             </p>
           </div>
           <span class="pill-count mono" id="presidentsCountBadge">Leadership Archive</span>
         </div>
 
-        <div class="spotlight-grid" id="presidentsHistoryGrid"></div>
+        <div class="pres-rotations-grid" id="presidentsHistoryGrid"></div>
       </div>
     </section>
 
@@ -854,26 +854,37 @@
           </form>
         </div>
 
-        <!-- 1B. HISTORY OF PRESIDENTS (ADMIN MANAGED) -->
+        <!-- 1B. HISTORY OF PRESIDENTS (ADMIN MANAGED — PRESIDENT & VICE PRESIDENT BY ROTATION) -->
         <div class="admin-panel" id="adminPanelPresidents">
           <div class="admin-hint-bar">
-            <span>Add presidents, set their mandate / rotation, upload photos, and reorder with arrows or drag-and-drop.</span>
+            <span>Add a President and Vice President using the same Rotation (e.g. 2025 - 2026) to group them together in one category card. Reorder anytime with arrows or drag-and-drop.</span>
           </div>
           <div id="adminPresidentsList" class="admin-list"></div>
           <hr class="divider" />
-          <h4 class="mono" id="adminPresidentFormTitle" style="margin-bottom:10px;">ADD PRESIDENT</h4>
+          <h4 class="mono" id="adminPresidentFormTitle" style="margin-bottom:10px;">ADD PRESIDENT / VICE PRESIDENT</h4>
           <form id="adminPresidentForm" class="form-stack">
             <input type="hidden" name="editId" id="adminPresEditId" value="" />
             <div class="form-row">
-              <div class="form-group"><label>President Full Name *</label><input type="text" name="name" id="adminPresName" required placeholder="e.g. Grine Dikra" /></div>
-              <div class="form-group"><label>Rotation / Mandate *</label><input type="text" name="rotation" id="adminPresRotation" required placeholder="e.g. 2025 - 2026" /></div>
+              <div class="form-group">
+                <label>Role *</label>
+                <select name="role" id="adminPresRole" required>
+                  <option value="President">President</option>
+                  <option value="Vice President">Vice President</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Full Name *</label><input type="text" name="name" id="adminPresName" required placeholder="e.g. Grine Dikra" /></div>
+              <div class="form-group">
+                <label>Rotation / Mandate *</label>
+                <input type="text" name="rotation" id="adminPresRotation" list="presRotationSuggestions" required placeholder="e.g. 2025 - 2026" />
+                <datalist id="presRotationSuggestions"></datalist>
+              </div>
             </div>
             <div class="form-row">
               <div class="form-group"><label>Photo (JPG/PNG)</label><input type="file" name="photoFile" id="adminPresPhotoFile" accept="image/*" /></div>
               <div class="form-group"><label>Short Highlight / Note (optional)</label><input type="text" name="note" id="adminPresNote" placeholder="e.g. 3rd Club of the Year distinction" /></div>
             </div>
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-              <button type="submit" class="btn btn-primary btn-sm" id="adminPresSubmitBtn">Add President</button>
+              <button type="submit" class="btn btn-primary btn-sm" id="adminPresSubmitBtn">Add to History</button>
               <button type="button" class="btn btn-secondary btn-sm hidden" id="adminPresCancelBtn">Cancel Edit</button>
             </div>
           </form>
@@ -1110,6 +1121,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=12"></script>
+  <script type="module" src="/js/app.js?v=13"></script>
 </body>
 </html>
