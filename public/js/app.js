@@ -350,16 +350,39 @@ function renderPresidentsHistory() {
   });
 }
 
+function parseMomRotation(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return { folder: 'General Rotation', month: '' };
+  const rangeMatch = s.match(/(\d{4})\s*[-/]\s*(\d{4})/);
+  if (rangeMatch) {
+    const folder = `${rangeMatch[1]}-${rangeMatch[2]}`;
+    const month = s
+      .replace(rangeMatch[0], '')
+      .replace(/^[\s\-–—/,]+|[\s\-–—/,]+$/g, '')
+      .trim();
+    return { folder, month };
+  }
+  const yearMatch = s.match(/\b(20\d{2})\b/);
+  if (yearMatch) {
+    const folder = yearMatch[1];
+    const month = s
+      .replace(yearMatch[0], '')
+      .replace(/^[\s\-–—/,]+|[\s\-–—/,]+$/g, '')
+      .trim();
+    return { folder, month };
+  }
+  return { folder: s, month: '' };
+}
+
 function renderMembersOfMonth() {
   const list = state.data?.membersOfMonth || [];
   const badge = document.getElementById('momCountBadge');
-  if (badge) {
-    badge.textContent = list.length ? `${list.length} Honored` : 'Monthly Honors';
-  }
-  const grid = document.getElementById('membersOfMonthGrid');
-  if (!grid) return;
+  const container = document.getElementById('membersOfMonthGrid');
+  if (!container) return;
+
   if (!list.length) {
-    grid.innerHTML = `
+    if (badge) badge.textContent = 'Monthly Honors';
+    container.innerHTML = `
       <div class="spotlight-empty">
         <strong>Members of the Month</strong>
         Monthly recognized members, rotations, and portraits are published directly from Electro Minds Administration.
@@ -367,25 +390,30 @@ function renderMembersOfMonth() {
     return;
   }
 
-  grid.innerHTML = list
-    .map(
-      (m, idx) => `
-      <article class="spotlight-card">
-        <div class="spotlight-photo-wrap">
-          ${m.photo
-            ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-mom-idx="${idx}" />`
-            : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
-          }
-          ${m.rotation ? `<span class="spotlight-rotation">${esc(m.rotation)}</span>` : ''}
-        </div>
-        <div class="spotlight-body">
-          ${m.role ? `<span class="spotlight-role">${esc(m.role)}</span>` : '<span class="spotlight-role">Member of the Month</span>'}
-          <h3 class="spotlight-name">${esc(m.name)}</h3>
-          ${m.note ? `<p class="spotlight-note">${esc(m.note)}</p>` : ''}
-        </div>
-      </article>`
-    )
-    .join('');
+  // Group automatically into one folder per Rotation (e.g. 2026-2027)
+  const foldersMap = new Map();
+  list.forEach((m, rawIdx) => {
+    const parsed = parseMomRotation(m.rotation);
+    const key = parsed.folder.toLowerCase();
+    if (!foldersMap.has(key)) {
+      foldersMap.set(key, {
+        key,
+        folder: parsed.folder,
+        members: [],
+        months: []
+      });
+    }
+    const f = foldersMap.get(key);
+    f.members.push({ ...m, _month: parsed.month, _folder: parsed.folder, _rawIdx: rawIdx });
+    if (parsed.month && !f.months.includes(parsed.month)) {
+      f.months.push(parsed.month);
+    }
+  });
+
+  const folders = Array.from(foldersMap.values());
+  if (badge) {
+    badge.textContent = `${folders.length} Rotation Folder${folders.length > 1 ? 's' : ''} • ${list.length} Honored`;
+  }
 
   const lightboxItems = list
     .filter((m) => m.photo)
@@ -398,9 +426,101 @@ function renderMembersOfMonth() {
       credit: 'Electro Minds Club'
     }));
 
-  grid.querySelectorAll('[data-mom-idx]').forEach((img) => {
+  const FOLDER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>';
+  const CHEV_SVG = '<svg class="mom-folder-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18"><path d="m6 9 6 6 6-6"/></svg>';
+
+  container.innerHTML = folders
+    .map((f, fIdx) => {
+      const isOpen = fIdx === 0;
+      const metaSummary = f.months.length
+        ? `${f.months.length} Month${f.months.length > 1 ? 's' : ''} • ${f.members.length} Member${f.members.length > 1 ? 's' : ''}`
+        : `${f.members.length} Member${f.members.length > 1 ? 's' : ''}`;
+
+      const monthFiltersHtml = f.months.length > 1
+        ? `<div class="mom-month-tabs" data-mom-tabs="${fIdx}">
+             <button type="button" class="mom-month-pill active" data-mom-month="__all__">All (${f.members.length})</button>
+             ${f.months
+               .map((mo) => {
+                 const cnt = f.members.filter((x) => x._month === mo).length;
+                 return `<button type="button" class="mom-month-pill" data-mom-month="${esc(mo)}">${esc(mo)} (${cnt})</button>`;
+               })
+               .join('')}
+           </div>`
+        : '';
+
+      const cardsHtml = f.members
+        .map(
+          (m) => `
+          <article class="mom-member-card" data-card-month="${esc(m._month || '')}">
+            <div class="mom-member-photo">
+              ${m.photo
+                ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-mom-id="${esc(m.id || String(m._rawIdx))}" />`
+                : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
+              }
+              ${m._month ? `<span class="mom-month-badge mono">${esc(m._month)}</span>` : ''}
+            </div>
+            <div class="mom-member-body">
+              <span class="spotlight-role">${esc(m.role || 'Member of the Month')}</span>
+              <h4 class="mom-member-name">${esc(m.name)}</h4>
+              ${m.note ? `<p class="mom-member-note">${esc(m.note)}</p>` : ''}
+            </div>
+          </article>`
+        )
+        .join('');
+
+      return `
+        <div class="mom-folder-card ${isOpen ? 'open' : ''}" data-mom-folder="${fIdx}">
+          <button type="button" class="mom-folder-head" aria-expanded="${isOpen ? 'true' : 'false'}">
+            <div class="mom-folder-head-left">
+              <span class="mom-folder-icon">${FOLDER_SVG}</span>
+              <div>
+                <span class="mom-folder-kicker mono">ROTATION FOLDER</span>
+                <h3 class="mom-folder-title">Rotation ${esc(f.folder)}</h3>
+              </div>
+            </div>
+            <div class="mom-folder-head-right">
+              <span class="pill-count mono">${esc(metaSummary)}</span>
+              ${CHEV_SVG}
+            </div>
+          </button>
+          <div class="mom-folder-body">
+            ${monthFiltersHtml}
+            <div class="mom-members-grid">${cardsHtml}</div>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  // Folder open/close toggles
+  container.querySelectorAll('.mom-folder-head').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.mom-folder-card');
+      const nowOpen = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+    });
+  });
+
+  // Month filter pills inside each rotation folder
+  container.querySelectorAll('.mom-month-tabs').forEach((bar) => {
+    const folderCard = bar.closest('.mom-folder-card');
+    bar.querySelectorAll('.mom-month-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        bar.querySelectorAll('.mom-month-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        const target = pill.dataset.momMonth;
+        folderCard.querySelectorAll('.mom-member-card').forEach((card) => {
+          const show = target === '__all__' || card.dataset.cardMonth === target;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  });
+
+  // Lightbox zoom on photos
+  container.querySelectorAll('[data-mom-id]').forEach((img) => {
     img.addEventListener('click', () => {
-      const target = list[Number(img.dataset.momIdx)];
+      const target = list.find((m, i) => (m.id || String(i)) === img.dataset.momId);
+      if (!target || !target.photo) return;
       const lbIdx = lightboxItems.findIndex((item) => item.url === target.photo && item.title === target.name);
       if (lbIdx !== -1) openLightboxFromList(lightboxItems, lbIdx);
     });
@@ -1467,14 +1587,20 @@ function renderAdminPanels() {
     });
   });
 
-  // 3B. Members of the Month (Admin Managed)
+  // 3B. Members of the Month (Admin Managed — Auto-Grouped by Rotation Folder)
   const momList = document.getElementById('adminMomList');
   if (momList) {
     const moms = state.data.membersOfMonth || [];
+    const momRotDatalist = document.getElementById('momRotationSuggestions');
+    if (momRotDatalist) {
+      const uniqueMomRots = Array.from(new Set(moms.map((m) => String(m.rotation || '').trim()).filter(Boolean)));
+      momRotDatalist.innerHTML = uniqueMomRots.map((r) => `<option value="${esc(r)}"></option>`).join('');
+    }
     momList.innerHTML = moms.length
       ? moms
-          .map(
-            (m, i) => `
+          .map((m, i) => {
+            const parsed = parseMomRotation(m.rotation);
+            return `
           <div class="admin-row" draggable="true" data-idx="${i}">
             <div class="admin-row-main">
               <span class="admin-drag-handle" title="Drag to reorder">${DRAG_SVG}</span>
@@ -1483,8 +1609,9 @@ function renderAdminPanels() {
                 : `<span class="admin-thumb-fallback">${esc(getInitials(m.name))}</span>`
               }
               <div style="min-width:0;">
-                <strong>${esc(m.name)}</strong> <span class="mono" style="color:var(--cyan); font-size:0.74rem;">(${esc(m.rotation || 'Month')})</span>
-                ${m.role ? `<span class="mono" style="color:var(--text-dim); font-size:0.72rem;"> — ${esc(m.role)}</span>` : ''}
+                <span class="mono" style="color:#0284c7; font-size:0.68rem; font-weight:700;">FOLDER ${esc(parsed.folder)}</span>
+                <div><strong>${esc(m.name)}</strong> <span class="mono" style="color:var(--cyan); font-size:0.74rem;">(${esc(m.rotation || 'Month')})</span></div>
+                ${m.role ? `<div class="mono" style="color:var(--text-dim); font-size:0.72rem;">${esc(m.role)}</div>` : ''}
                 ${m.note ? `<div style="font-size:0.74rem; color:var(--text-muted);">${esc(m.note)}</div>` : ''}
               </div>
             </div>
@@ -1494,8 +1621,8 @@ function renderAdminPanels() {
               <button type="button" class="admin-edit-btn" data-edit-mom="${esc(m.id)}">Edit</button>
               <button type="button" class="btn-danger-sm" data-del-mom="${esc(m.id)}">Delete</button>
             </div>
-          </div>`
-          )
+          </div>`;
+          })
           .join('')
       : `<div class="empty-state" style="padding:0.95rem;">No Members of the Month added yet. Use the form below to publish one.</div>`;
 

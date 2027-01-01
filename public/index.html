@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=13" />
+  <link rel="stylesheet" href="/css/styles.css?v=15" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -481,7 +481,7 @@
           <span class="pill-count mono" id="momCountBadge">Monthly Honors</span>
         </div>
 
-        <div class="spotlight-grid" id="membersOfMonthGrid"></div>
+        <div class="mom-folders-wrap" id="membersOfMonthGrid"></div>
       </div>
     </section>
 
@@ -931,10 +931,10 @@
           </form>
         </div>
 
-        <!-- 3B. MEMBERS OF THE MONTH (ADMIN MANAGED) -->
+        <!-- 3B. MEMBERS OF THE MONTH (ADMIN MANAGED — AUTO-ORGANIZED BY ROTATION FOLDER) -->
         <div class="admin-panel" id="adminPanelMembersOfMonth">
           <div class="admin-hint-bar">
-            <span>Add Members of the Month with their rotation / month, role, photo, and reorder them anytime.</span>
+            <span>Members of the Month are automatically organized into one folder per rotation (e.g. November 2026-2027 and December 2026-2027 both go inside Folder 2026-2027).</span>
           </div>
           <div id="adminMomList" class="admin-list"></div>
           <hr class="divider" />
@@ -943,8 +943,12 @@
             <input type="hidden" name="editId" id="adminMomEditId" value="" />
             <div class="form-row">
               <div class="form-group"><label>Member Full Name *</label><input type="text" name="name" id="adminMomName" required placeholder="e.g. Boulakeur Malak" /></div>
-              <div class="form-group"><label>Month / Rotation *</label><input type="text" name="rotation" id="adminMomRotation" required placeholder="e.g. January 2026" /></div>
-              <div class="form-group"><label>Role / Pole (optional)</label><input type="text" name="role" id="adminMomRole" placeholder="e.g. Embedded Systems" /></div>
+              <div class="form-group">
+                <label>Month &amp; Rotation *</label>
+                <input type="text" name="rotation" id="adminMomRotation" list="momRotationSuggestions" required placeholder="e.g. November 2026-2027" />
+                <datalist id="momRotationSuggestions"></datalist>
+              </div>
+              <div class="form-group"><label>Role / Pole (optional)</label><input type="text" name="role" id="adminMomRole" placeholder="e.g. Technical Manager" /></div>
             </div>
             <div class="form-row">
               <div class="form-group"><label>Photo (JPG/PNG)</label><input type="file" name="photoFile" id="adminMomPhotoFile" accept="image/*" /></div>
@@ -1121,6 +1125,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=14"></script>
+  <script type="module" src="/js/app.js?v=15"></script>
 </body>
 </html>
