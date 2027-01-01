@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=20" />
+  <link rel="stylesheet" href="/css/styles.css?v=21" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -590,9 +590,15 @@
         <div class="reg-card">
           <h3 class="reg-card-title">New Member Form</h3>
           <form id="memberRegistrationForm" class="form-stack">
-            <div class="form-group">
-              <label for="regFullName">Full Name *</label>
-              <input type="text" id="regFullName" name="fullName" required placeholder="e.g. Mohamed Benali" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regFullName">Full Name *</label>
+                <input type="text" id="regFullName" name="fullName" required placeholder="e.g. Mohamed Benali" />
+              </div>
+              <div class="form-group">
+                <label for="regSerialNumber">Serial Number (Matricule) *</label>
+                <input type="text" id="regSerialNumber" name="serialNumber" required placeholder="e.g. 222234012345" />
+              </div>
             </div>
 
             <div class="form-row">
@@ -1106,6 +1112,7 @@
                 <tr>
                   <th>#</th>
                   <th>Full Name</th>
+                  <th>Serial Number</th>
                   <th>Year of Study</th>
                   <th>Specialty</th>
                   <th>Soft Skills</th>
@@ -1114,7 +1121,7 @@
                 </tr>
               </thead>
               <tbody id="adminRegistrationsBody">
-                <tr><td colspan="7" style="text-align:center; padding:1.2rem; color:var(--text-muted);">No registrations yet.</td></tr>
+                <tr><td colspan="8" style="text-align:center; padding:1.2rem; color:var(--text-muted);">No registrations yet.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1125,6 +1132,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=20"></script>
+  <script type="module" src="/js/app.js?v=21"></script>
 </body>
 </html>

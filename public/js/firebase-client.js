@@ -285,13 +285,14 @@ export async function savePortalData(fullData) {
   return hydrated;
 }
 
-export async function submitStudentRegistration({ fullName, studyYear, specialty, softSkills, email, phone }) {
+export async function submitStudentRegistration({ fullName, serialNumber, studyYear, specialty, softSkills, email, phone }) {
   const skills = Array.isArray(softSkills)
     ? softSkills.map((s) => String(s).trim()).filter(Boolean).slice(0, 15)
     : [];
 
   const payload = {
     fullName: String(fullName || '').trim().slice(0, 120),
+    serialNumber: String(serialNumber || '').trim().slice(0, 60),
     studyYear: String(studyYear || '').trim().slice(0, 60),
     specialty: String(specialty || '').trim().slice(0, 100),
     softSkills: skills.map((s) => s.slice(0, 80)),
@@ -328,11 +329,12 @@ export function buildOrganizedCsv(items) {
     const s = String(val == null ? '' : val).replace(/\r?\n/g, ' ').trim();
     return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const header = ['No', 'Registered At', 'Full Name', 'Year of Study', 'Specialty', 'Soft Skills', 'Email', 'Phone'];
+  const header = ['No', 'Registered At', 'Full Name', 'Serial Number', 'Year of Study', 'Specialty', 'Soft Skills', 'Email', 'Phone'];
   const rows = sorted.map((r, i) => [
     i + 1,
     r.createdAt || '',
     r.fullName || '',
+    r.serialNumber || '',
     r.studyYear || '',
     r.specialty || '',
     Array.isArray(r.softSkills) ? r.softSkills.join(' | ') : String(r.softSkills || ''),

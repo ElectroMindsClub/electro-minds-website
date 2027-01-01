@@ -49,9 +49,10 @@ rules_version = '2';
 //
 // Collection: registrations
 // Document ID: auto-generated or client-generated registration ID (1..128 chars)
-// Contains Student PII (fullName, email, phone) — NEVER publicly readable.
+// Contains Student PII (fullName, serialNumber, email, phone) — NEVER publicly readable.
 // Fields (exact schema enforced via hasOnly + hasAll):
 //   - fullName: string (required, 2..120 chars) - Applicant full name
+//   - serialNumber: string (optional, 0..60 chars) - Student matricule / serial number
 //   - studyYear: string (required, 2..60 chars) - Academic year (e.g. '1st Year (L1)')
 //   - specialty: string (required, 2..100 chars) - Field of study
 //   - softSkills: list<string> (required, 0..15 items, each string 1..80 chars)
@@ -191,6 +192,7 @@ service cloud.firestore {
     function isValidRegistration(data) {
       return hasOnlyAllowedFields([
           'fullName',
+          'serialNumber',
           'studyYear',
           'specialty',
           'softSkills',
@@ -208,6 +210,7 @@ service cloud.firestore {
           'createdAt'
         ])
         && isValidString(data.fullName, 2, 120)
+        && (!('serialNumber' in data) || isValidString(data.serialNumber, 0, 60))
         && isValidString(data.studyYear, 2, 60)
         && isValidString(data.specialty, 2, 100)
         && isValidSoftSkillsList(data.softSkills)
@@ -256,7 +259,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Student Club Registrations (contains PII: fullName, email, phone)
+    // Student Club Registrations (contains PII: fullName, serialNumber, email, phone)
     match /registrations/{regId} {
       // Public write-only submission for prospective students with strict validation.
       allow create: if regId.size() >= 1

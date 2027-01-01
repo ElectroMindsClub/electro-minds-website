@@ -14,7 +14,7 @@ import {
   signInAdmin,
   signOutAdmin,
   watchAdminAuth
-} from './firebase-client.js?v=20';
+} from './firebase-client.js?v=21';
 
 const state = {
   env: 'welcome',
@@ -309,7 +309,113 @@ function renderAll() {
   renderCompetitions();
   renderEvents();
   renderPortalLinks();
+  refreshMobileSwipePanels();
   if (state.isAdmin) renderAdminPanels();
+}
+
+// ==========================================================================
+// SMARTPHONE BLUE SWIPE INDICATOR PANELS FOR HORIZONTAL LISTS
+// ==========================================================================
+function attachMobileSwipePanel(container, labelText) {
+  if (!container || !container.parentNode) return;
+  const existing = container.nextElementSibling;
+  if (existing && existing.classList.contains('mobile-swipe-panel')) {
+    existing.remove();
+  }
+
+  const cards = Array.from(container.children).filter((el) => !el.classList.contains('spotlight-empty') && !el.classList.contains('empty-state'));
+  if (cards.length < 2) return;
+
+  const panel = document.createElement('div');
+  panel.className = 'mobile-swipe-panel';
+  panel.innerHTML = `
+    <button type="button" class="msp-arrow msp-prev" aria-label="Previous item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="15" height="15"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="msp-center">
+      <div class="msp-top-row">
+        <span class="msp-label">${esc(labelText)}</span>
+        <span class="msp-counter mono">1 / ${cards.length}</span>
+      </div>
+      <div class="msp-dots">
+        ${cards.map((_, i) => `<button type="button" class="msp-dot ${i === 0 ? 'active' : ''}" data-msp-idx="${i}" aria-label="Go to item ${i + 1}"></button>`).join('')}
+      </div>
+    </div>
+    <button type="button" class="msp-arrow msp-next" aria-label="Next item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="15" height="15"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  `;
+
+  container.insertAdjacentElement('afterend', panel);
+
+  const counterEl = panel.querySelector('.msp-counter');
+  const dots = Array.from(panel.querySelectorAll('.msp-dot'));
+  const prevBtn = panel.querySelector('.msp-prev');
+  const nextBtn = panel.querySelector('.msp-next');
+
+  const getCurrentIndex = () => {
+    const scrollLeft = container.scrollLeft;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    cards.forEach((card, i) => {
+      const dist = Math.abs(card.offsetLeft - container.offsetLeft - scrollLeft);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+    return bestIdx;
+  };
+
+  const scrollToIndex = (idx) => {
+    const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+    const target = cards[clamped];
+    if (!target) return;
+    container.scrollTo({ left: target.offsetLeft - container.offsetLeft, behavior: 'smooth' });
+  };
+
+  const syncIndicator = () => {
+    const idx = getCurrentIndex();
+    if (counterEl) counterEl.textContent = `${idx + 1} / ${cards.length}`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === cards.length - 1;
+  };
+
+  if (container._mspScrollHandler) {
+    container.removeEventListener('scroll', container._mspScrollHandler);
+  }
+  let rafId = null;
+  container._mspScrollHandler = () => {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      syncIndicator();
+    });
+  };
+  container.addEventListener('scroll', container._mspScrollHandler, { passive: true });
+
+  prevBtn?.addEventListener('click', () => scrollToIndex(getCurrentIndex() - 1));
+  nextBtn?.addEventListener('click', () => scrollToIndex(getCurrentIndex() + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => scrollToIndex(Number(dot.dataset.mspIdx)));
+  });
+
+  syncIndicator();
+}
+
+function refreshMobileSwipePanels() {
+  const targets = [
+    ['.charts-grid', 'Swipe charts'],
+    ['#presidentsHistoryGrid', 'Swipe rotations'],
+    ['#bootcampsGrid', 'Swipe bootcamps'],
+    ['#competitionsFeaturedGrid', 'Swipe competitions'],
+    ['#scientificTripsGrid', 'Swipe trips']
+  ];
+  targets.forEach(([sel, label]) => {
+    const el = document.querySelector(sel);
+    if (el) attachMobileSwipePanel(el, label);
+  });
 }
 
 function getInitials(name) {
@@ -1918,6 +2024,7 @@ function renderAdminPanels() {
             <tr>
               <td class="mono">${idx + 1}</td>
               <td>${esc(r.fullName)}</td>
+              <td class="mono" style="font-size:0.74rem;">${esc(r.serialNumber || '—')}</td>
               <td>${esc(r.studyYear)}</td>
               <td>${esc(r.specialty)}</td>
               <td>${esc((r.softSkills || []).join(', ') || '—')}</td>
@@ -1926,7 +2033,7 @@ function renderAdminPanels() {
             </tr>`
           )
           .join('')
-      : `<tr><td colspan="7" style="text-align:center; padding:1.2rem; color:var(--text-muted);">No registrations yet.</td></tr>`;
+      : `<tr><td colspan="8" style="text-align:center; padding:1.2rem; color:var(--text-muted);">No registrations yet.</td></tr>`;
 
     tbody.querySelectorAll('[data-del-reg]').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -2257,6 +2364,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       await submitStudentRegistration({
         fullName: form.fullName.value.trim(),
+        serialNumber: form.serialNumber.value.trim(),
         studyYear: form.studyYear.value.trim(),
         specialty: form.specialty.value.trim(),
         softSkills: selectedSkills,
