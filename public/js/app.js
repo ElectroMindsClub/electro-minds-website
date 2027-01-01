@@ -396,12 +396,10 @@ function monthOrderScore(monthLabel) {
 
 function renderMembersOfMonth() {
   const list = state.data?.membersOfMonth || [];
-  const badge = document.getElementById('momCountBadge');
   const container = document.getElementById('membersOfMonthGrid');
   if (!container) return;
 
   if (!list.length) {
-    if (badge) badge.textContent = 'Monthly Honors';
     container.innerHTML = `
       <div class="spotlight-empty">
         <strong>Members of the Month</strong>
@@ -410,7 +408,7 @@ function renderMembersOfMonth() {
     return;
   }
 
-  // Group automatically into one folder per Rotation (e.g. 2026-2027), synchronized by Month
+  // Group by Rotation automatically, synchronized directly by Month (clean, no bulky folder header bar)
   const foldersMap = new Map();
   list.forEach((m, rawIdx) => {
     const parsed = parseMomRotation(m.rotation);
@@ -438,10 +436,6 @@ function renderMembersOfMonth() {
     return { ...f, months };
   });
 
-  if (badge) {
-    badge.textContent = `${folders.length} Rotation Folder${folders.length > 1 ? 's' : ''} • ${list.length} Honored`;
-  }
-
   const lightboxItems = list
     .filter((m) => m.photo)
     .map((m) => ({
@@ -453,101 +447,89 @@ function renderMembersOfMonth() {
       credit: 'Electro Minds Club'
     }));
 
-  const FOLDER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>';
-  const CHEV_SVG = '<svg class="mom-folder-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18"><path d="m6 9 6 6 6-6"/></svg>';
+  let activeFolderIdx = 0;
 
-  container.innerHTML = folders
-    .map((f, fIdx) => {
-      const isOpen = fIdx === 0;
-      const defaultMonth = f.months[0] || 'General';
-      const metaSummary = `${f.months.length} Month${f.months.length > 1 ? 's' : ''} • ${f.members.length} Member${f.members.length > 1 ? 's' : ''}`;
+  const paintActiveRotation = () => {
+    const f = folders[activeFolderIdx] || folders[0];
+    const defaultMonth = f.months[0] || 'General';
 
-      const monthFiltersHtml = `<div class="mom-month-tabs" data-mom-tabs="${fIdx}">
-        ${f.months
-          .map((mo, mIdx) => {
-            const cnt = f.members.filter((x) => x._month === mo).length;
-            return `<button type="button" class="mom-month-pill ${mIdx === 0 ? 'active' : ''}" data-mom-month="${esc(mo)}">${esc(mo)} (${cnt})</button>`;
-          })
-          .join('')}
+    const rotationTabsHtml = folders.length > 1
+      ? `<div class="mom-rotation-switcher">
+           ${folders
+             .map(
+               (rot, idx) =>
+                 `<button type="button" class="mom-rot-pill ${idx === activeFolderIdx ? 'active' : ''}" data-mom-rot-idx="${idx}">${esc(rot.folder)}</button>`
+             )
+             .join('')}
+         </div>`
+      : '';
+
+    const monthFiltersHtml = `<div class="mom-month-tabs">
+      ${f.months
+        .map((mo, mIdx) => {
+          const cnt = f.members.filter((x) => x._month === mo).length;
+          return `<button type="button" class="mom-month-pill ${mIdx === 0 ? 'active' : ''}" data-mom-month="${esc(mo)}">${esc(mo)} (${cnt})</button>`;
+        })
+        .join('')}
+    </div>`;
+
+    const cardsHtml = f.members
+      .map((m) => {
+        const isVisible = m._month === defaultMonth;
+        return `
+        <article class="mom-member-card ${isVisible ? '' : 'hidden'}" data-card-month="${esc(m._month)}">
+          <div class="mom-member-photo">
+            ${m.photo
+              ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-mom-id="${esc(m.id || String(m._rawIdx))}" />`
+              : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
+            }
+            <span class="mom-month-badge mono">${esc(m._month)}</span>
+          </div>
+          <div class="mom-member-body">
+            <span class="spotlight-role">${esc(m.role || 'Member of the Month')}</span>
+            <h4 class="mom-member-name">${esc(m.name)}</h4>
+            ${m.note ? `<p class="mom-member-note">${esc(m.note)}</p>` : ''}
+          </div>
+        </article>`;
+      })
+      .join('');
+
+    container.innerHTML = `
+      <div class="mom-clean-shell">
+        ${rotationTabsHtml}
+        ${monthFiltersHtml}
+        <div class="mom-members-grid">${cardsHtml}</div>
       </div>`;
 
-      const cardsHtml = f.members
-        .map((m) => {
-          const isVisible = m._month === defaultMonth;
-          return `
-          <article class="mom-member-card ${isVisible ? '' : 'hidden'}" data-card-month="${esc(m._month)}">
-            <div class="mom-member-photo">
-              ${m.photo
-                ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-mom-id="${esc(m.id || String(m._rawIdx))}" />`
-                : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
-              }
-              <span class="mom-month-badge mono">${esc(m._month)}</span>
-            </div>
-            <div class="mom-member-body">
-              <span class="spotlight-role">${esc(m.role || 'Member of the Month')}</span>
-              <h4 class="mom-member-name">${esc(m.name)}</h4>
-              ${m.note ? `<p class="mom-member-note">${esc(m.note)}</p>` : ''}
-            </div>
-          </article>`;
-        })
-        .join('');
-
-      return `
-        <div class="mom-folder-card ${isOpen ? 'open' : ''}" data-mom-folder="${fIdx}">
-          <button type="button" class="mom-folder-head" aria-expanded="${isOpen ? 'true' : 'false'}">
-            <div class="mom-folder-head-left">
-              <span class="mom-folder-icon">${FOLDER_SVG}</span>
-              <div>
-                <span class="mom-folder-kicker mono">ROTATION FOLDER</span>
-                <h3 class="mom-folder-title">Rotation ${esc(f.folder)}</h3>
-              </div>
-            </div>
-            <div class="mom-folder-head-right">
-              <span class="pill-count mono">${esc(metaSummary)}</span>
-              ${CHEV_SVG}
-            </div>
-          </button>
-          <div class="mom-folder-body">
-            ${monthFiltersHtml}
-            <div class="mom-members-grid">${cardsHtml}</div>
-          </div>
-        </div>`;
-    })
-    .join('');
-
-  // Folder open/close toggles
-  container.querySelectorAll('.mom-folder-head').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.mom-folder-card');
-      const nowOpen = card.classList.toggle('open');
-      btn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+    container.querySelectorAll('[data-mom-rot-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFolderIdx = Number(btn.dataset.momRotIdx);
+        paintActiveRotation();
+      });
     });
-  });
 
-  // Synchronized Month tabs inside each rotation folder (no "All" tab)
-  container.querySelectorAll('.mom-month-tabs').forEach((bar) => {
-    const folderCard = bar.closest('.mom-folder-card');
-    bar.querySelectorAll('.mom-month-pill').forEach((pill) => {
+    container.querySelectorAll('.mom-month-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
-        bar.querySelectorAll('.mom-month-pill').forEach((p) => p.classList.remove('active'));
+        container.querySelectorAll('.mom-month-pill').forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
         const target = pill.dataset.momMonth;
-        folderCard.querySelectorAll('.mom-member-card').forEach((card) => {
+        container.querySelectorAll('.mom-member-card').forEach((card) => {
           card.classList.toggle('hidden', card.dataset.cardMonth !== target);
         });
       });
     });
-  });
 
-  // Lightbox zoom on photos
-  container.querySelectorAll('[data-mom-id]').forEach((img) => {
-    img.addEventListener('click', () => {
-      const target = list.find((m, i) => (m.id || String(i)) === img.dataset.momId);
-      if (!target || !target.photo) return;
-      const lbIdx = lightboxItems.findIndex((item) => item.url === target.photo && item.title === target.name);
-      if (lbIdx !== -1) openLightboxFromList(lightboxItems, lbIdx);
+    container.querySelectorAll('[data-mom-id]').forEach((img) => {
+      img.addEventListener('click', () => {
+        const target = list.find((m, i) => (m.id || String(i)) === img.dataset.momId);
+        if (!target || !target.photo) return;
+        const lbIdx = lightboxItems.findIndex((item) => item.url === target.photo && item.title === target.name);
+        if (lbIdx !== -1) openLightboxFromList(lightboxItems, lbIdx);
+      });
     });
-  });
+  };
+
+  paintActiveRotation();
 }
 
 // ==========================================================================
@@ -1917,9 +1899,118 @@ function initCircuitCanvas(canvasId) {
 }
 
 // ==========================================================================
+// INSTAGRAM-STYLE ICY-BLUE WINTER SNOWFALL OVERLAY
+// ==========================================================================
+function initWinterBlueSnow() {
+  const canvas = document.getElementById('winterSnowCanvas');
+  if (!canvas) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let w = 0;
+  let h = 0;
+  let flakes = [];
+
+  const PALETTE = [
+    'rgba(14, 165, 233, ',   // Vivid Sky Blue
+    'rgba(56, 189, 248, ',   // Icy Cyan Blue
+    'rgba(37, 99, 235, ',    // Royal Frost Blue
+    'rgba(125, 211, 252, ',  // Soft Ice Blue
+    'rgba(96, 165, 250, '    // Glacial Blue
+  ];
+
+  function createFlake(randomY = false) {
+    const isCrystal = Math.random() < 0.34;
+    const radius = isCrystal ? Math.random() * 4.4 + 3.4 : Math.random() * 3.1 + 1.5;
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -radius * 3,
+      r: radius,
+      vy: Math.random() * 1.15 + 0.45,
+      vx: (Math.random() - 0.5) * 0.42,
+      swayAmp: Math.random() * 0.65 + 0.2,
+      swaySpeed: Math.random() * 0.018 + 0.008,
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.025,
+      alpha: isCrystal ? Math.random() * 0.42 + 0.42 : Math.random() * 0.45 + 0.28,
+      color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+      isCrystal
+    };
+  }
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const targetCount = w <= 640 ? 46 : 82;
+    if (flakes.length !== targetCount) {
+      flakes = Array.from({ length: targetCount }, () => createFlake(true));
+    }
+  }
+
+  function drawCrystal(x, y, r, rot, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.strokeStyle = `${color}${alpha.toFixed(2)})`;
+    ctx.lineWidth = 1.15;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -r);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(-r * 0.28, -r * 0.8);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(r * 0.28, -r * 0.8);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.phase += f.swaySpeed;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.phase) * f.swayAmp;
+      f.rot += f.rotSpeed;
+
+      if (f.y > h + 16) {
+        flakes[i] = createFlake(false);
+        continue;
+      }
+      if (f.x < -16) f.x = w + 12;
+      if (f.x > w + 16) f.x = -12;
+
+      if (f.isCrystal) {
+        drawCrystal(f.x, f.y, f.r, f.rot, f.color, f.alpha);
+      } else {
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.9);
+        grad.addColorStop(0, `${f.color}${Math.min(0.95, f.alpha + 0.18).toFixed(2)})`);
+        grad.addColorStop(0.55, `${f.color}${(f.alpha * 0.55).toFixed(2)})`);
+        grad.addColorStop(1, `${f.color}0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  tick();
+}
+
+// ==========================================================================
 // INIT & EVENT LISTENERS
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+  initWinterBlueSnow();
   initCircuitCanvas('welcomeCanvas');
   initCircuitCanvas('circuitCanvas');
   handleInitialRoute();

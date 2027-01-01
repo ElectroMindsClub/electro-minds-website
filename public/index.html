@@ -9,10 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=15" />
+  <link rel="stylesheet" href="/css/styles.css?v=17" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
+  <canvas id="winterSnowCanvas" class="winter-snow-canvas" aria-hidden="true"></canvas>
 
   <!-- ======================================================================
        ENVIRONMENT 0: ANIMATED WELCOME PORTAL
@@ -478,7 +479,6 @@
               Recognizing outstanding members of Electro Minds Club across each rotation.
             </p>
           </div>
-          <span class="pill-count mono" id="momCountBadge">Monthly Honors</span>
         </div>
 
         <div class="mom-folders-wrap" id="membersOfMonthGrid"></div>
@@ -1125,6 +1125,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=16"></script>
+  <script type="module" src="/js/app.js?v=17"></script>
 </body>
 </html>
