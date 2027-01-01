@@ -12,8 +12,10 @@ import {
   buildOrganizedCsv,
   signInAdmin,
   signOutAdmin,
-  watchAdminAuth
-} from './firebase-client.js?v=14';
+  watchAdminAuth,
+  recordWebsiteVisit,
+  subscribeVisitsAdmin
+} from './firebase-client.js?v=18';
 
 const state = {
   env: 'welcome',
@@ -21,6 +23,8 @@ const state = {
   data: null,
   dataSource: 'firestore',
   registrations: null,
+  visitStats: null,
+  unsubscribeVisits: null,
   isAdmin: false,
   charts: {},
   lightboxList: [],
@@ -483,7 +487,6 @@ function renderMembersOfMonth() {
               ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-mom-id="${esc(m.id || String(m._rawIdx))}" />`
               : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
             }
-            <span class="mom-month-badge mono">${esc(m._month)}</span>
           </div>
           <div class="mom-member-body">
             <span class="spotlight-role">${esc(m.role || 'Member of the Month')}</span>
@@ -1307,6 +1310,94 @@ function renderRegistrationsSheet() {
     .join('');
 }
 
+function renderAdminVisitors() {
+  const stats = state.visitStats;
+  const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  if (!stats) return;
+
+  setText('visTotalCount', String(stats.totalVisits));
+  setText('visUniqueCount', String(stats.uniqueVisitors));
+  setText('visTodayCount', String(stats.todayVisits));
+  setText('visDeviceSplit', `${stats.mobile} / ${stats.desktop}`);
+  setText('adminVisitorsLiveState', `Live synced — ${stats.totalVisits} total visits`);
+
+  const daysEl = document.getElementById('adminVisDaysBars');
+  if (daysEl) {
+    const maxDay = Math.max(...stats.last7Days.map((d) => d.count), 1);
+    daysEl.innerHTML = stats.last7Days
+      .map((d) => {
+        const pct = Math.round((d.count / maxDay) * 100);
+        return `
+          <div class="vis-bar-row">
+            <span class="mono vis-bar-label">${esc(d.day.slice(5))}</span>
+            <div class="vis-bar-track"><div class="vis-bar-fill" style="width:${pct}%"></div></div>
+            <span class="mono vis-bar-num">${d.count}</span>
+          </div>`;
+      })
+      .join('');
+  }
+
+  const srcEl = document.getElementById('adminVisSourceBars');
+  if (srcEl) {
+    const maxSrc = Math.max(...stats.sources.map((s) => s.count), 1);
+    srcEl.innerHTML = stats.sources.length
+      ? stats.sources
+          .slice(0, 7)
+          .map((s) => {
+            const pct = Math.round((s.count / maxSrc) * 100);
+            return `
+              <div class="vis-bar-row">
+                <span class="mono vis-bar-label">${esc(s.label)}</span>
+                <div class="vis-bar-track"><div class="vis-bar-fill" style="width:${pct}%"></div></div>
+                <span class="mono vis-bar-num">${s.count}</span>
+              </div>`;
+          })
+          .join('')
+      : `<div style="font-size:0.78rem; color:var(--text-muted);">No visits recorded yet.</div>`;
+  }
+
+  const recEl = document.getElementById('adminVisRecentList');
+  if (recEl) {
+    recEl.innerHTML = stats.recent.length
+      ? stats.recent
+          .map(
+            (r) => `
+          <div class="admin-row" style="padding:0.48rem 0.72rem;">
+            <div><strong>${esc(r.referrer || 'Direct Link')}</strong> <span class="mono" style="color:var(--cyan); font-size:0.72rem;">[${esc(r.device || 'Device')}]</span></div>
+            <span class="mono" style="font-size:0.7rem; color:var(--text-muted);">${esc(r.createdAt || r.day || '')}</span>
+          </div>`
+          )
+          .join('')
+      : `<div style="font-size:0.78rem; color:var(--text-muted);">Waiting for first visitor...</div>`;
+  }
+}
+
+function startVisitsListener() {
+  if (state.unsubscribeVisits) {
+    state.unsubscribeVisits();
+    state.unsubscribeVisits = null;
+  }
+  state.unsubscribeVisits = subscribeVisitsAdmin(
+    (stats) => {
+      state.visitStats = stats;
+      renderAdminVisitors();
+    },
+    (err) => {
+      console.warn('[Analytics] Listener error:', err.message);
+      const st = document.getElementById('adminVisitorsLiveState');
+      if (st) st.textContent = 'Analytics unavailable';
+    }
+  );
+}
+
+function stopVisitsListener() {
+  if (state.unsubscribeVisits) {
+    state.unsubscribeVisits();
+    state.unsubscribeVisits = null;
+  }
+  state.visitStats = null;
+}
+
 // ==========================================================================
 // ADMIN CONTENT MANAGER (FULL TABLE OF CONTENTS)
 // ==========================================================================
@@ -2015,6 +2106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCircuitCanvas('circuitCanvas');
   handleInitialRoute();
   loadOverview();
+  recordWebsiteVisit();
 
   // Environment switchers & Back arrow
   document.querySelectorAll('[data-switch-env]').forEach((btn) => {
@@ -2151,8 +2243,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('adminAuthGate')?.classList.toggle('hidden', isAdmin);
     document.getElementById('adminWorkspace')?.classList.toggle('hidden', !isAdmin);
     if (isAdmin) {
+      startVisitsListener();
       await loadRegistrations();
       renderAdminPanels();
+    } else {
+      stopVisitsListener();
     }
   });
 
@@ -2227,6 +2322,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.add('active');
       const map = {
         club: 'adminPanelClub',
+        visitors: 'adminPanelVisitors',
         presidents: 'adminPanelPresidents',
         stats: 'adminPanelStats',
         members: 'adminPanelMembers',

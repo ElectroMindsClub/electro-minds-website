@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=17" />
+  <link rel="stylesheet" href="/css/styles.css?v=18" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -824,6 +824,7 @@
         </div>
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-admin-tab="club">Who We Are</button>
+          <button type="button" class="admin-tab" data-admin-tab="visitors">Live Visitors</button>
           <button type="button" class="admin-tab" data-admin-tab="stats">Stats</button>
           <button type="button" class="admin-tab" data-admin-tab="presidents">Presidents</button>
           <button type="button" class="admin-tab" data-admin-tab="events">Events</button>
@@ -852,6 +853,40 @@
             </div>
             <button type="submit" class="btn btn-primary">Save Who We Are Info</button>
           </form>
+        </div>
+
+        <!-- 1A. LIVE WEBSITE VISITORS ANALYTICS (REAL-TIME, ADMIN ONLY) -->
+        <div class="admin-panel" id="adminPanelVisitors">
+          <div class="admin-visitors-head">
+            <div>
+              <span class="mono" style="font-size:0.7rem; color:#10b981; font-weight:700; letter-spacing:0.06em;">LIVE REAL-TIME ANALYTICS</span>
+              <h4 style="font-family:var(--font-serif); font-size:1.25rem; margin:0.15rem 0 0;">Website Link Traffic</h4>
+            </div>
+            <span class="mono" id="adminVisitorsLiveState" style="font-size:0.72rem; color:var(--cyan);">Listening for live visits...</span>
+          </div>
+
+          <div class="admin-vis-kpis" id="adminVisitorsKpis">
+            <div class="admin-vis-kpi"><span>Total Link Visits</span><strong id="visTotalCount">0</strong></div>
+            <div class="admin-vis-kpi"><span>Unique Visitors</span><strong id="visUniqueCount">0</strong></div>
+            <div class="admin-vis-kpi"><span>Visits Today</span><strong id="visTodayCount">0</strong></div>
+            <div class="admin-vis-kpi"><span>Mobile / Desktop</span><strong id="visDeviceSplit">0 / 0</strong></div>
+          </div>
+
+          <div class="admin-vis-grid">
+            <div class="admin-vis-box">
+              <h5 class="mono">LAST 7 DAYS VISITS</h5>
+              <div id="adminVisDaysBars" class="admin-vis-bars"></div>
+            </div>
+            <div class="admin-vis-box">
+              <h5 class="mono">TRAFFIC SOURCES</h5>
+              <div id="adminVisSourceBars" class="admin-vis-bars"></div>
+            </div>
+          </div>
+
+          <div class="admin-vis-box" style="margin-top:0.85rem;">
+            <h5 class="mono">RECENT VISITS</h5>
+            <div id="adminVisRecentList" class="admin-list" style="max-height:180px;"></div>
+          </div>
         </div>
 
         <!-- 1B. HISTORY OF PRESIDENTS (ADMIN MANAGED — PRESIDENT & VICE PRESIDENT BY ROTATION) -->
@@ -1125,6 +1160,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=17"></script>
+  <script type="module" src="/js/app.js?v=18"></script>
 </body>
 </html>
