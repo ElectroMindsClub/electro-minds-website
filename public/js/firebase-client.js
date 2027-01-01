@@ -8,7 +8,8 @@ import {
   collection,
   addDoc,
   getDocs,
-  deleteDoc
+  deleteDoc,
+  onSnapshot
 } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
 import {
   getAuth,
@@ -245,6 +246,25 @@ export async function fetchPortalData() {
   const res = await fetch('/data/club-data.json');
   const seed = await res.json();
   return { source: 'seed', data: normalizePortalData(seed) };
+}
+
+export function subscribePortalData(onUpdate) {
+  return onSnapshot(
+    doc(db, 'portal', 'club-data'),
+    async (snap) => {
+      if (!snap.exists()) return;
+      try {
+        const normalized = normalizePortalData(snap.data());
+        await hydrateMediaInData(normalized);
+        onUpdate(normalized);
+      } catch (err) {
+        console.warn('[Firebase] Live sync hydrate error:', err.message);
+      }
+    },
+    (err) => {
+      console.warn('[Firebase] Live sync listener paused:', err.message);
+    }
+  );
 }
 
 export async function savePortalData(fullData) {

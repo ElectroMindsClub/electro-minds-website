@@ -5,6 +5,7 @@
 
 import {
   fetchPortalData,
+  subscribePortalData,
   savePortalData,
   submitStudentRegistration,
   fetchRegistrationsAdmin,
@@ -13,7 +14,7 @@ import {
   signInAdmin,
   signOutAdmin,
   watchAdminAuth
-} from './firebase-client.js?v=19';
+} from './firebase-client.js?v=20';
 
 const state = {
   env: 'welcome',
@@ -2106,6 +2107,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initCircuitCanvas('circuitCanvas');
   handleInitialRoute();
   loadOverview();
+
+  // Real-time Cloud Firestore auto-sync: any Admin update reflects automatically for everyone
+  subscribePortalData((liveData) => {
+    state.data = liveData;
+    state.dataSource = 'firestore';
+    renderAll();
+  });
 
   // Environment switchers & Step-by-Step Back
   document.querySelectorAll('[data-switch-env]').forEach((btn) => {
