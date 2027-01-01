@@ -16,6 +16,8 @@ import {
   watchAdminAuth
 } from './firebase-client.js?v=21';
 
+const APP_VERSION = '22';
+
 const state = {
   env: 'welcome',
   currentAnchor: null,
@@ -2216,10 +2218,91 @@ document.addEventListener('DOMContentLoaded', () => {
   loadOverview();
 
   // Real-time Cloud Firestore auto-sync: any Admin update reflects automatically for everyone
-  subscribePortalData((liveData) => {
+  let lastDataFingerprint = '';
+  const applyIncomingPortalData = (liveData) => {
+    const fp = JSON.stringify(liveData);
+    if (fp === lastDataFingerprint) return;
+    lastDataFingerprint = fp;
     state.data = liveData;
     state.dataSource = 'firestore';
-    renderAll();
+
+    // Avoid resetting inputs if Admin is actively typing inside the Admin modal
+    const activeEl = document.activeElement;
+    const typingInAdmin = Boolean(
+      activeEl &&
+      activeEl.closest &&
+      activeEl.closest('#adminModal') &&
+      /INPUT|TEXTAREA|SELECT/.test(activeEl.tagName)
+    );
+    if (typingInAdmin) {
+      renderHero();
+      renderPresidentsHistory();
+      renderStatistics();
+      renderMembers();
+      renderMembersOfMonth();
+      renderSocials();
+      renderOutings();
+      renderBootcamps();
+      renderCompetitions();
+      renderEvents();
+      renderPortalLinks();
+      refreshMobileSwipePanels();
+    } else {
+      renderAll();
+    }
+  };
+
+  subscribePortalData(applyIncomingPortalData);
+
+  // Automatic mobile/desktop live update watcher (auto-actualizes without clicking Refresh)
+  let pendingReload = false;
+  const isUserBusyTyping = () => {
+    const el = document.activeElement;
+    if (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) return true;
+    const adminOpen = document.getElementById('adminModal')?.classList.contains('open');
+    return Boolean(adminOpen);
+  };
+
+  const checkLiveAppVersion = async () => {
+    if (document.visibilityState === 'hidden') return;
+    try {
+      const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const meta = await res.json();
+      if (meta && meta.version && String(meta.version) !== APP_VERSION) {
+        if (isUserBusyTyping()) {
+          pendingReload = true;
+        } else {
+          window.location.reload();
+        }
+      }
+    } catch (_) {
+      // Ignore offline transient errors
+    }
+  };
+
+  const syncOnResume = async () => {
+    if (document.visibilityState === 'hidden') return;
+    await checkLiveAppVersion();
+    try {
+      const { data } = await fetchPortalData();
+      if (data) applyIncomingPortalData(data);
+    } catch (_) {}
+  };
+
+  setInterval(() => {
+    if (pendingReload && !isUserBusyTyping()) {
+      window.location.reload();
+      return;
+    }
+    checkLiveAppVersion();
+  }, 12000);
+
+  document.addEventListener('visibilitychange', syncOnResume);
+  window.addEventListener('focus', syncOnResume);
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) window.location.reload();
+    else syncOnResume();
   });
 
   // Environment switchers & Step-by-Step Back
