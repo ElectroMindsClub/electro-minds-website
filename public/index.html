@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=9" />
+  <link rel="stylesheet" href="/css/styles.css?v=10" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 <body data-env="welcome">
@@ -293,25 +293,9 @@
           </div>
         </aside>
       </div>
-
-      <!-- SUB-SECTION INSIDE WHO WE ARE: HISTORY OF PRESIDENTS -->
-      <div class="container presidents-subsection" id="presidents-history">
-        <div class="section-head" style="margin-bottom:1.65rem;">
-          <div>
-            <span class="section-kicker mono">LEADERSHIP TIMELINE</span>
-            <h2 class="section-title">History of Presidents</h2>
-            <p class="section-subtitle">
-              Presidents who led Electro Minds Club across academic rotations since 2021/2022.
-            </p>
-          </div>
-          <span class="pill-count mono" id="presidentsCountBadge">Leadership Archive</span>
-        </div>
-
-        <div class="spotlight-grid" id="presidentsHistoryGrid"></div>
-      </div>
     </section>
 
-    <!-- 02: CLUB STATISTICS -->
+    <!-- ABOUT 02: CLUB STATISTICS -->
     <section class="section section-alt" id="statistics">
       <div class="container">
         <div class="section-head">
@@ -371,8 +355,89 @@
       </div>
     </section>
 
-    <!-- 03: STAFF OF ELECTRO MINDS CLUB (MOVED RIGHT AFTER STATS) -->
-    <section class="section" id="members">
+    <!-- ABOUT 03: HISTORY OF PRESIDENTS -->
+    <section class="section" id="presidents-history">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">LEADERSHIP TIMELINE</span>
+            <h2 class="section-title">History of Presidents</h2>
+            <p class="section-subtitle">
+              Presidents who led Electro Minds Club across academic rotations since 2021/2022.
+            </p>
+          </div>
+          <span class="pill-count mono" id="presidentsCountBadge">Leadership Archive</span>
+        </div>
+
+        <div class="spotlight-grid" id="presidentsHistoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES 01: EVENTS -->
+    <section class="section section-alt" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Events</h2>
+          </div>
+        </div>
+
+        <div class="events-single-gallery" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES 02: BOOTCAMPS -->
+    <section class="section" id="bootcamps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Bootcamps</h2>
+          </div>
+          <span class="pill-count mono" id="bootcampsCountBadge">4 Bootcamps</span>
+        </div>
+
+        <div class="cards-grid bootcamps-grid" id="bootcampsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES 03: NATIONAL COMPETITIONS -->
+    <section class="section section-alt" id="competitions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Competitions</h2>
+          </div>
+          <span class="pill-count mono" id="competitionsCountBadge">11 National Competitions</span>
+        </div>
+
+        <div class="competitions-table-card">
+          <div class="competitions-table-head">
+            <span>#</span>
+            <span>Wilaya</span>
+            <span>Thematic</span>
+          </div>
+          <div class="competitions-table-body" id="competitionsRoster"></div>
+        </div>
+
+        <div class="cards-grid competitions-featured-grid" id="competitionsFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES 04: SCIENTIFIC TRIPS -->
+    <section class="section" id="scientific-trips">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Scientific Trips</h2>
+          </div>
+        </div>
+
+        <div class="cards-grid trips-grid" id="scientificTripsGrid"></div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY 01: MEMBERS (STAFF & VIP MEMBERS) -->
+    <section class="section section-alt" id="members">
       <div class="container">
         <div class="section-head">
           <div>
@@ -399,22 +464,28 @@
           </div>
           <div class="vip-grid" id="vipMembersGrid"></div>
         </div>
-
-        <!-- MEMBERS OF THE MONTH (COMMUNITY SUB-SECTION) -->
-        <div class="board-block mom-subsection" id="members-of-month">
-          <div class="board-head" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.75rem;">
-            <div>
-              <span class="section-kicker mono">COMMUNITY RECOGNITION</span>
-              <h3>Members of the Month</h3>
-            </div>
-            <span class="pill-count mono" id="momCountBadge">Monthly Honors</span>
-          </div>
-          <div class="spotlight-grid" id="membersOfMonthGrid"></div>
-        </div>
       </div>
     </section>
 
-    <!-- 04: OFFICIAL NETWORKS & CHANNELS -->
+    <!-- COMMUNITY 02: MEMBERS OF THE MONTH -->
+    <section class="section" id="members-of-month">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker mono">COMMUNITY RECOGNITION</span>
+            <h2 class="section-title">Members of the Month</h2>
+            <p class="section-subtitle">
+              Recognizing outstanding members of Electro Minds Club across each rotation.
+            </p>
+          </div>
+          <span class="pill-count mono" id="momCountBadge">Monthly Honors</span>
+        </div>
+
+        <div class="spotlight-grid" id="membersOfMonthGrid"></div>
+      </div>
+    </section>
+
+    <!-- SOCIALS: OFFICIAL NETWORKS & CLUB CONTACT -->
     <section class="section section-alt" id="socials">
       <div class="container">
         <div class="section-head">
@@ -428,71 +499,8 @@
         </div>
 
         <div class="socials-grid" id="socialsGrid"></div>
-      </div>
-    </section>
 
-    <!-- 05: SCIENTIFIC TRIPS -->
-    <section class="section" id="scientific-trips">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Scientific Trips</h2>
-          </div>
-        </div>
-
-        <div class="cards-grid trips-grid" id="scientificTripsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 06: BOOTCAMPS -->
-    <section class="section section-alt" id="bootcamps">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Bootcamps</h2>
-          </div>
-          <span class="pill-count mono" id="bootcampsCountBadge">4 Bootcamps</span>
-        </div>
-
-        <div class="cards-grid bootcamps-grid" id="bootcampsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 07: NATIONAL COMPETITIONS -->
-    <section class="section" id="competitions">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Competitions</h2>
-          </div>
-          <span class="pill-count mono" id="competitionsCountBadge">11 National Competitions</span>
-        </div>
-
-        <div class="competitions-table-card">
-          <div class="competitions-table-head">
-            <span>#</span>
-            <span>Wilaya</span>
-            <span>Thematic</span>
-          </div>
-          <div class="competitions-table-body" id="competitionsRoster"></div>
-        </div>
-
-        <div class="cards-grid competitions-featured-grid" id="competitionsFeaturedGrid"></div>
-      </div>
-    </section>
-
-    <!-- 08: EVENTS (LAST SECTION — CLEAN ORGANIZED PHOTO MOSAIC) -->
-    <section class="section section-alt" id="events">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Events</h2>
-          </div>
-        </div>
-
-        <div class="events-single-gallery" id="eventsGrid"></div>
-
-        <!-- CLUB LOCATION, OFFICIAL EMAIL & PHONE (AFTER EVENTS) -->
+        <!-- CLUB LOCATION, OFFICIAL EMAIL & PHONE -->
         <div class="hq-strip" style="margin-top:2.5rem;">
           <div class="hq-item">
             <span class="hq-icon">
@@ -544,15 +552,15 @@
         <div class="footer-col">
           <h4 class="mono">SECTIONS</h4>
           <a href="#who-we-are">Who We Are</a>
+          <a href="#statistics">Stats</a>
           <a href="#presidents-history">History of Presidents</a>
-          <a href="#statistics">Club Statistics</a>
-          <a href="#members">Staff &amp; VIP Members</a>
-          <a href="#members-of-month">Members of the Month</a>
-          <a href="#socials">Official Networks</a>
-          <a href="#scientific-trips">Scientific Trips</a>
+          <a href="#events">Events</a>
           <a href="#bootcamps">Bootcamps</a>
           <a href="#competitions">Competitions</a>
-          <a href="#events">Events</a>
+          <a href="#scientific-trips">Scientific Trips</a>
+          <a href="#members">Members</a>
+          <a href="#members-of-month">Members of the Month</a>
+          <a href="#socials">Socials</a>
         </div>
       </div>
       <div class="container footer-bottom">
@@ -567,10 +575,6 @@
        ====================================================================== -->
   <section class="env-view dedicated-env" id="env-registrations" aria-label="Member Registrations">
     <div class="container">
-      <div class="env-header-bar">
-        <button type="button" class="btn btn-secondary btn-sm" data-switch-env="welcome">&larr; Back to Welcome</button>
-      </div>
-
       <div class="reg-solo-wrap">
         <div class="section-head" style="margin-bottom:1.75rem;">
           <div>
@@ -669,10 +673,6 @@
        ====================================================================== -->
   <section class="env-view dedicated-env" id="env-recruitments" aria-label="Recruitments and VIP Upgrade Procedure">
     <div class="container">
-      <div class="env-header-bar">
-        <button type="button" class="btn btn-secondary btn-sm" data-switch-env="welcome">&larr; Back to Welcome</button>
-      </div>
-
       <div class="section-head" style="margin-bottom:2rem;">
         <div>
           <h2 class="section-title">Recruitments &amp; VIP Member Pathway</h2>
@@ -824,15 +824,15 @@
         </div>
         <div class="admin-tabs">
           <button type="button" class="admin-tab active" data-admin-tab="club">Who We Are</button>
-          <button type="button" class="admin-tab" data-admin-tab="presidents">Presidents</button>
           <button type="button" class="admin-tab" data-admin-tab="stats">Stats</button>
+          <button type="button" class="admin-tab" data-admin-tab="presidents">Presidents</button>
+          <button type="button" class="admin-tab" data-admin-tab="events">Events</button>
+          <button type="button" class="admin-tab" data-admin-tab="bootcamps">Bootcamps</button>
+          <button type="button" class="admin-tab" data-admin-tab="competitions">Competitions</button>
+          <button type="button" class="admin-tab" data-admin-tab="trips">Trips</button>
           <button type="button" class="admin-tab" data-admin-tab="members">Members</button>
           <button type="button" class="admin-tab" data-admin-tab="membersOfMonth">Members of Month</button>
           <button type="button" class="admin-tab" data-admin-tab="socials">Socials</button>
-          <button type="button" class="admin-tab" data-admin-tab="trips">Trips</button>
-          <button type="button" class="admin-tab" data-admin-tab="bootcamps">Bootcamps</button>
-          <button type="button" class="admin-tab" data-admin-tab="competitions">Competitions</button>
-          <button type="button" class="admin-tab" data-admin-tab="events">Events</button>
           <button type="button" class="admin-tab" data-admin-tab="portalLinks">Links &amp; Descriptions</button>
           <button type="button" class="admin-tab" data-admin-tab="registrations">Registrations CSV</button>
         </div>

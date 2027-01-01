@@ -3984,9 +3984,11 @@ body:not([data-env="about"]) .nav-sep { display: none; }
 
 @media (max-width: 1180px) {
   .nav-links {
+    top: 100% !important;
     align-items: stretch;
-    gap: 0.35rem;
-    max-height: calc(100vh - 76px);
+    gap: 0.45rem;
+    padding: 0.9rem 1rem 1.1rem;
+    max-height: calc(100vh - 70px);
     overflow-y: auto;
     box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
   }
@@ -4272,61 +4274,94 @@ body:not([data-env="about"]) .nav-sep { display: none; }
   background: rgba(14, 165, 233, 0.18);
 }
 
+/* Smooth anchor offset under sticky navbar & hide mobile menu outside About */
+#who-we-are,
+#statistics,
+#presidents-history,
+#events,
+#bootcamps,
+#competitions,
+#scientific-trips,
+#members,
+#members-of-month,
+#socials {
+  scroll-margin-top: 84px;
+}
+body:not([data-env="about"]) .mobile-menu-btn {
+  display: none !important;
+}
+
 /* Mobile Navbar & Admin Modal Overflow Fixes */
 .modal-header { padding-right: 2.6rem; }
 .pin-row input { min-width: 0; }
 
 @media (max-width: 640px) {
   .navbar .nav-inner {
+    height: 62px;
     gap: 0.4rem;
-    padding: 0 0.75rem;
+    padding: 0 0.7rem;
+    justify-content: space-between;
   }
   .nav-left-group {
+    flex: 1 1 auto;
     gap: 0.42rem;
     min-width: 0;
+    overflow: hidden;
   }
   .nav-brand-divider {
-    height: 18px;
+    display: none;
   }
   .nav-back-btn {
     height: 32px;
-    padding: 0 0.58rem 0 0.44rem;
+    padding: 0 0.52rem 0 0.38rem;
     font-size: 0.74rem;
     border-radius: 8px;
-    gap: 0.2rem;
+    gap: 0.14rem;
+    flex-shrink: 0;
   }
   .nav-back-btn svg {
     width: 13px;
     height: 13px;
   }
   .navbar .brand {
-    gap: 0.4rem;
+    flex: 0 1 auto;
+    gap: 0.38rem;
     min-width: 0;
+    overflow: hidden;
   }
   .navbar .brand-logo {
     width: 30px;
     height: 30px;
+    flex-shrink: 0;
+  }
+  .navbar .brand-text {
+    min-width: 0;
+    overflow: hidden;
   }
   .navbar .brand-name {
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .navbar .nav-actions {
     gap: 0.32rem;
     flex-shrink: 0;
   }
   .navbar .btn-admin {
-    padding: 0.36rem 0.62rem;
-    font-size: 0.74rem;
-    gap: 0.28rem;
+    padding: 0.34rem 0.6rem;
+    font-size: 0.73rem;
+    gap: 0.25rem;
+    white-space: nowrap;
   }
   .navbar .btn-admin svg {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
   .navbar .mobile-menu-btn {
-    width: 34px;
-    height: 34px;
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
   }
   .modal-dialog {
     padding: 1.25rem;
