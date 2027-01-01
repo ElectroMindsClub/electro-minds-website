@@ -374,6 +374,26 @@ function parseMomRotation(raw) {
   return { folder: s, month: '' };
 }
 
+const ACADEMIC_MONTH_RANK = {
+  september: 1, septembre: 1, sep: 1, sept: 1,
+  october: 2, octobre: 2, oct: 2,
+  november: 3, novembre: 3, nov: 3,
+  december: 4, decembre: 4, décembre: 4, dec: 4, déc: 4,
+  january: 5, janvier: 5, jan: 5, janv: 5,
+  february: 6, fevrier: 6, février: 6, feb: 6, fev: 6, fév: 6,
+  march: 7, mars: 7, mar: 7,
+  april: 8, avril: 8, apr: 8, avr: 8,
+  may: 9, mai: 9,
+  june: 10, juin: 10, jun: 10,
+  july: 11, juillet: 11, jul: 11, juil: 11,
+  august: 12, aout: 12, août: 12, aug: 12
+};
+
+function monthOrderScore(monthLabel) {
+  const firstWord = String(monthLabel || '').trim().toLowerCase().split(/\s+/)[0];
+  return ACADEMIC_MONTH_RANK[firstWord] || 99;
+}
+
 function renderMembersOfMonth() {
   const list = state.data?.membersOfMonth || [];
   const badge = document.getElementById('momCountBadge');
@@ -390,27 +410,34 @@ function renderMembersOfMonth() {
     return;
   }
 
-  // Group automatically into one folder per Rotation (e.g. 2026-2027)
+  // Group automatically into one folder per Rotation (e.g. 2026-2027), synchronized by Month
   const foldersMap = new Map();
   list.forEach((m, rawIdx) => {
     const parsed = parseMomRotation(m.rotation);
     const key = parsed.folder.toLowerCase();
+    const monthLabel = parsed.month || 'General';
     if (!foldersMap.has(key)) {
       foldersMap.set(key, {
         key,
         folder: parsed.folder,
         members: [],
-        months: []
+        monthsMap: new Map()
       });
     }
     const f = foldersMap.get(key);
-    f.members.push({ ...m, _month: parsed.month, _folder: parsed.folder, _rawIdx: rawIdx });
-    if (parsed.month && !f.months.includes(parsed.month)) {
-      f.months.push(parsed.month);
+    const mKey = monthLabel.toLowerCase();
+    if (!f.monthsMap.has(mKey)) {
+      f.monthsMap.set(mKey, monthLabel);
     }
+    const canonicalMonth = f.monthsMap.get(mKey);
+    f.members.push({ ...m, _month: canonicalMonth, _folder: parsed.folder, _rawIdx: rawIdx });
   });
 
-  const folders = Array.from(foldersMap.values());
+  const folders = Array.from(foldersMap.values()).map((f) => {
+    const months = Array.from(f.monthsMap.values()).sort((a, b) => monthOrderScore(a) - monthOrderScore(b));
+    return { ...f, months };
+  });
+
   if (badge) {
     badge.textContent = `${folders.length} Rotation Folder${folders.length > 1 ? 's' : ''} • ${list.length} Honored`;
   }
@@ -432,40 +459,37 @@ function renderMembersOfMonth() {
   container.innerHTML = folders
     .map((f, fIdx) => {
       const isOpen = fIdx === 0;
-      const metaSummary = f.months.length
-        ? `${f.months.length} Month${f.months.length > 1 ? 's' : ''} • ${f.members.length} Member${f.members.length > 1 ? 's' : ''}`
-        : `${f.members.length} Member${f.members.length > 1 ? 's' : ''}`;
+      const defaultMonth = f.months[0] || 'General';
+      const metaSummary = `${f.months.length} Month${f.months.length > 1 ? 's' : ''} • ${f.members.length} Member${f.members.length > 1 ? 's' : ''}`;
 
-      const monthFiltersHtml = f.months.length > 1
-        ? `<div class="mom-month-tabs" data-mom-tabs="${fIdx}">
-             <button type="button" class="mom-month-pill active" data-mom-month="__all__">All (${f.members.length})</button>
-             ${f.months
-               .map((mo) => {
-                 const cnt = f.members.filter((x) => x._month === mo).length;
-                 return `<button type="button" class="mom-month-pill" data-mom-month="${esc(mo)}">${esc(mo)} (${cnt})</button>`;
-               })
-               .join('')}
-           </div>`
-        : '';
+      const monthFiltersHtml = `<div class="mom-month-tabs" data-mom-tabs="${fIdx}">
+        ${f.months
+          .map((mo, mIdx) => {
+            const cnt = f.members.filter((x) => x._month === mo).length;
+            return `<button type="button" class="mom-month-pill ${mIdx === 0 ? 'active' : ''}" data-mom-month="${esc(mo)}">${esc(mo)} (${cnt})</button>`;
+          })
+          .join('')}
+      </div>`;
 
       const cardsHtml = f.members
-        .map(
-          (m) => `
-          <article class="mom-member-card" data-card-month="${esc(m._month || '')}">
+        .map((m) => {
+          const isVisible = m._month === defaultMonth;
+          return `
+          <article class="mom-member-card ${isVisible ? '' : 'hidden'}" data-card-month="${esc(m._month)}">
             <div class="mom-member-photo">
               ${m.photo
                 ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy" data-mom-id="${esc(m.id || String(m._rawIdx))}" />`
                 : `<div class="spotlight-avatar-fallback">${esc(getInitials(m.name))}</div>`
               }
-              ${m._month ? `<span class="mom-month-badge mono">${esc(m._month)}</span>` : ''}
+              <span class="mom-month-badge mono">${esc(m._month)}</span>
             </div>
             <div class="mom-member-body">
               <span class="spotlight-role">${esc(m.role || 'Member of the Month')}</span>
               <h4 class="mom-member-name">${esc(m.name)}</h4>
               ${m.note ? `<p class="mom-member-note">${esc(m.note)}</p>` : ''}
             </div>
-          </article>`
-        )
+          </article>`;
+        })
         .join('');
 
       return `
@@ -500,7 +524,7 @@ function renderMembersOfMonth() {
     });
   });
 
-  // Month filter pills inside each rotation folder
+  // Synchronized Month tabs inside each rotation folder (no "All" tab)
   container.querySelectorAll('.mom-month-tabs').forEach((bar) => {
     const folderCard = bar.closest('.mom-folder-card');
     bar.querySelectorAll('.mom-month-pill').forEach((pill) => {
@@ -509,8 +533,7 @@ function renderMembersOfMonth() {
         pill.classList.add('active');
         const target = pill.dataset.momMonth;
         folderCard.querySelectorAll('.mom-member-card').forEach((card) => {
-          const show = target === '__all__' || card.dataset.cardMonth === target;
-          card.classList.toggle('hidden', !show);
+          card.classList.toggle('hidden', card.dataset.cardMonth !== target);
         });
       });
     });
