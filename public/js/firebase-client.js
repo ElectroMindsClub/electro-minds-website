@@ -100,11 +100,144 @@ function normalizePortalData(raw) {
   return clone;
 }
 
+const MEDIA_REF_PREFIX = 'fs-media:';
+const mediaUrlCache = new Map();
+const dataUrlToRef = new Map();
+
+function isMediaRef(val) {
+  return typeof val === 'string' && val.startsWith(MEDIA_REF_PREFIX);
+}
+
+function isInlineImage(val) {
+  return typeof val === 'string' && val.startsWith('data:image/');
+}
+
+export async function uploadMediaPhoto(dataUrl, category = 'general') {
+  if (!isInlineImage(dataUrl)) return dataUrl;
+  const existing = dataUrlToRef.get(dataUrl);
+  if (existing) return existing;
+
+  const mediaId = `img-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,/);
+  const contentType = match ? match[1].slice(0, 40) : 'image/jpeg';
+
+  await setDoc(doc(db, 'media', mediaId), {
+    dataUrl,
+    contentType,
+    category: String(category || 'general').slice(0, 40),
+    createdAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+  });
+
+  const ref = `${MEDIA_REF_PREFIX}${mediaId}`;
+  mediaUrlCache.set(mediaId, dataUrl);
+  dataUrlToRef.set(dataUrl, ref);
+  return ref;
+}
+
+const IMAGE_SECTIONS = [
+  'presidentsHistory',
+  'membersOfMonth',
+  'events',
+  'bootcamps',
+  'outings',
+  'competitions'
+];
+
+async function dehydrateMediaInData(data) {
+  for (const sec of IMAGE_SECTIONS) {
+    const arr = data[sec];
+    if (!Array.isArray(arr)) continue;
+    for (const item of arr) {
+      if (!item || typeof item !== 'object') continue;
+      if (isInlineImage(item.photo)) {
+        item.photo = await uploadMediaPhoto(item.photo, sec);
+      }
+      if (isInlineImage(item.cover)) {
+        item.cover = await uploadMediaPhoto(item.cover, sec);
+      }
+      if (Array.isArray(item.photos)) {
+        for (let i = 0; i < item.photos.length; i++) {
+          if (isInlineImage(item.photos[i])) {
+            item.photos[i] = await uploadMediaPhoto(item.photos[i], sec);
+          }
+        }
+      }
+    }
+  }
+  return data;
+}
+
+function collectMediaIds(data) {
+  const ids = new Set();
+  for (const sec of IMAGE_SECTIONS) {
+    const arr = data[sec];
+    if (!Array.isArray(arr)) continue;
+    for (const item of arr) {
+      if (!item || typeof item !== 'object') continue;
+      if (isMediaRef(item.photo)) ids.add(item.photo.slice(MEDIA_REF_PREFIX.length));
+      if (isMediaRef(item.cover)) ids.add(item.cover.slice(MEDIA_REF_PREFIX.length));
+      if (Array.isArray(item.photos)) {
+        for (const p of item.photos) {
+          if (isMediaRef(p)) ids.add(p.slice(MEDIA_REF_PREFIX.length));
+        }
+      }
+    }
+  }
+  return Array.from(ids);
+}
+
+function applyHydratedMedia(data) {
+  const resolveVal = (v) => {
+    if (!isMediaRef(v)) return v;
+    const id = v.slice(MEDIA_REF_PREFIX.length);
+    return mediaUrlCache.get(id) || '';
+  };
+  for (const sec of IMAGE_SECTIONS) {
+    const arr = data[sec];
+    if (!Array.isArray(arr)) continue;
+    for (const item of arr) {
+      if (!item || typeof item !== 'object') continue;
+      if (isMediaRef(item.photo)) item.photo = resolveVal(item.photo);
+      if (isMediaRef(item.cover)) item.cover = resolveVal(item.cover);
+      if (Array.isArray(item.photos)) {
+        item.photos = item.photos.map(resolveVal).filter(Boolean);
+      }
+    }
+  }
+  return data;
+}
+
+async function hydrateMediaInData(data) {
+  const ids = collectMediaIds(data);
+  const missing = ids.filter((id) => !mediaUrlCache.has(id));
+  if (missing.length) {
+    await Promise.all(
+      missing.map(async (id) => {
+        try {
+          const snap = await getDoc(doc(db, 'media', id));
+          if (snap.exists()) {
+            const url = snap.data()?.dataUrl;
+            if (url) {
+              mediaUrlCache.set(id, url);
+              dataUrlToRef.set(url, `${MEDIA_REF_PREFIX}${id}`);
+            }
+          }
+        } catch (err) {
+          console.warn('[Firebase Media] Failed to load', id, err.message);
+        }
+      })
+    );
+  }
+  return applyHydratedMedia(data);
+}
+
 export async function fetchPortalData() {
   try {
     const snap = await getDoc(doc(db, 'portal', 'club-data'));
     if (snap.exists()) {
-      return { source: 'firestore', data: normalizePortalData(snap.data()) };
+      const normalized = normalizePortalData(snap.data());
+      await hydrateMediaInData(normalized);
+      return { source: 'firestore', data: normalized };
     }
   } catch (err) {
     console.warn('[Firebase] Falling back to static seed:', err.message);
@@ -116,13 +249,20 @@ export async function fetchPortalData() {
 
 export async function savePortalData(fullData) {
   const clean = normalizePortalData(fullData);
+  // Extract any inline base64 photos into dedicated Firestore media/{id} docs
+  // so portal/club-data stays tiny (< 100 KB) and never hits Firestore's 1 MiB doc limit.
+  await dehydrateMediaInData(clean);
+
   // Strip derived liveSummary before saving so Firestore stores clean canonical JSON
   if (clean.statistics && clean.statistics.liveSummary) {
     const { liveSummary, ...restStats } = clean.statistics;
     clean.statistics = restStats;
   }
   await setDoc(doc(db, 'portal', 'club-data'), clean);
-  return normalizePortalData(clean);
+
+  const hydrated = normalizePortalData(clean);
+  applyHydratedMedia(hydrated);
+  return hydrated;
 }
 
 export async function submitStudentRegistration({ fullName, studyYear, specialty, softSkills, email, phone }) {

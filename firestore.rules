@@ -12,6 +12,7 @@ rules_version = '2';
 //       logo, foundingPhoto). Must NEVER contain 'adminPin' or private secrets.
 //   - boardMembers: list (optional, max 100 items) - Executive board roster
 //   - vipMembers: list (optional, max 500 items) - VIP member directory
+//   - presidentsHistory: list (optional, max 200 items) - Past & current presidents
 //   - socials: list (optional, max 50 items) - Official club social links
 //   - events: list (optional, max 500 items) - Club events archive
 //   - competitions: list (optional, max 200 items) - Competitions archive
@@ -28,8 +29,26 @@ rules_version = '2';
 //   - list: Admin only.
 //   - create, update, delete: Admin only, strictly scoped to docId == 'club-data'.
 //
+// Collection: media
+// Document ID: generated or admin-assigned media ID (1..128 chars), referenced
+//   from portal/club-data via 'fs-media:<mediaId>' to keep portal/club-data
+//   well below Firestore's 1 MiB document size limit.
+// Contains ONLY public club media assets (NO PII).
+// Fields (exact schema enforced via hasOnly + hasAll):
+//   - dataUrl: string (required, 21..900000 chars, matches
+//       '^data:image/(jpeg|jpg|png|webp);base64,.*') - Base64-encoded raster image
+//   - createdAt: string (required, 1..40 chars) - Upload timestamp string
+//   - contentType: string (optional, 0..40 chars) - Image MIME type
+//   - category: string (optional, 0..40 chars) - Asset category (e.g. 'presidents',
+//       'members', 'events')
+// Access:
+//   - get: Public (unauthenticated visitors fetch individual images by ID).
+//   - list: Admin only (prevents public enumeration of media documents).
+//   - create, update: Admin only, with strict schema & size validation.
+//   - delete: Admin only.
+//
 // Collection: registrations
-// Document ID: auto-generated or client-generated registration ID (max 128 chars)
+// Document ID: auto-generated or client-generated registration ID (1..128 chars)
 // Contains Student PII (fullName, email, phone) — NEVER publicly readable.
 // Fields (exact schema enforced via hasOnly + hasAll):
 //   - fullName: string (required, 2..120 chars) - Applicant full name
@@ -65,23 +84,6 @@ service cloud.firestore {
     function isAdmin() {
       return isAuthenticated()
         && request.auth.token.email == 'electro.minds@univ-bba.dz';
-    }
-
-    // Check if user owns a user-scoped document
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
-    }
-
-    // Verify UID hasn't been spoofed on create
-    function uidUnchanged() {
-      return !('uid' in request.resource.data)
-        || (isAuthenticated() && request.resource.data.uid == request.auth.uid);
-    }
-
-    // Ensure UID field is immutable on update
-    function uidNotModified() {
-      return !('uid' in request.resource.data)
-        || request.resource.data.uid == resource.data.uid;
     }
 
     // Validate that all required keys exist on the incoming document
@@ -150,6 +152,7 @@ service cloud.firestore {
         && (!('phone' in data.club) || isValidString(data.club.phone, 0, 40))
         && (!('boardMembers' in data) || isValidList(data.boardMembers, 100))
         && (!('vipMembers' in data) || isValidList(data.vipMembers, 500))
+        && (!('presidentsHistory' in data) || isValidList(data.presidentsHistory, 200))
         && (!('socials' in data) || isValidList(data.socials, 50))
         && (!('events' in data) || isValidList(data.events, 500))
         && (!('competitions' in data) || isValidList(data.competitions, 200))
@@ -161,6 +164,27 @@ service cloud.firestore {
         && (!('photos' in data) || isValidList(data.photos, 1000))
         && (!('statistics' in data) || data.statistics is map)
         && (!('portalLinks' in data) || data.portalLinks is map);
+    }
+
+    // Validate admin-uploaded media document stored in /media/{mediaId}
+    function isValidMediaDoc(data) {
+      return data.keys().hasOnly([
+          'dataUrl',
+          'contentType',
+          'createdAt',
+          'category'
+        ])
+        && data.keys().hasAll([
+          'dataUrl',
+          'createdAt'
+        ])
+        && data.dataUrl is string
+        && data.dataUrl.size() > 20
+        && data.dataUrl.size() <= 900000
+        && data.dataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,.*')
+        && isValidString(data.createdAt, 1, 40)
+        && (!('contentType' in data) || isValidString(data.contentType, 0, 40))
+        && (!('category' in data) || isValidString(data.category, 0, 40));
     }
 
     // Validate prospective student registration document (strict schema + size bounds)
@@ -214,6 +238,22 @@ service cloud.firestore {
 
       allow delete: if docId == 'club-data'
         && isAdmin();
+    }
+
+    // Admin-Uploaded Public Media Assets (referenced via fs-media:<mediaId>)
+    match /media/{mediaId} {
+      // Public visitors may fetch individual media docs referenced by portal/club-data.
+      allow get: if true;
+      // Only the admin may list all media documents (prevents public enumeration).
+      allow list: if isAdmin();
+
+      // Only the admin may create or update media docs, with strict validation on both.
+      allow create, update: if isAdmin()
+        && mediaId.size() >= 1
+        && mediaId.size() <= 128
+        && isValidMediaDoc(request.resource.data);
+
+      allow delete: if isAdmin();
     }
 
     // Student Club Registrations (contains PII: fullName, email, phone)

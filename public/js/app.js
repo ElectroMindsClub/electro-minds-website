@@ -13,7 +13,7 @@ import {
   signInAdmin,
   signOutAdmin,
   watchAdminAuth
-} from './firebase-client.js?v=9';
+} from './firebase-client.js?v=14';
 
 const state = {
   env: 'welcome',
